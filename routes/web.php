@@ -100,7 +100,7 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     // Route::middleware(['kibi.session', 'auth:kibi', 'email.verified'])->group(function () {
     Route::middleware(['auth:kibi'])->group(function () {
         Route::get('dashboard', function () {
-            return view('KIBI.admin.dashboard.contactos-solicitudes.contacts');
+            return view('KIBI.admin.dashboard');
         })->name('dashboard');
 
         // Rutas de artículos de KIBI (requieren autenticación - accesibles para todos)

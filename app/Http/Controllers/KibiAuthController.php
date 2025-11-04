@@ -89,9 +89,7 @@ class KibiAuthController extends Controller
         // Iniciar sesión
         Auth::guard('kibi')->login($user);
 
-        // Redirigir a la página de verificación requerida
-        return redirect()->route('kibi.email.verification.required')
-            ->with('status', 'Se ha enviado un enlace de verificación a tu correo electrónico.');
+        return redirect()->route('kibi.dashboard');
     }
 
     /**

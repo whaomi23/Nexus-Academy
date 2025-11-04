@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('kibi_contacts', function (Blueprint $table) {
-            $table->string('asunto')->nullable()->change();
+            //
         });
     }
 
@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('kibi_contacts', function (Blueprint $table) {
-            $table->string('asunto')->nullable(false)->change();
+            //
         });
     }
 };

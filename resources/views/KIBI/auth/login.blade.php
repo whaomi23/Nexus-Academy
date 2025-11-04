@@ -227,7 +227,6 @@
                                     </div>
                                 </div>
 
-                                {{-- Botón de Google - Comentado hasta implementar autenticación con Google
                                 <div class="mb-6">
                                     <a href="{{ route('auth.google') }}" 
                                         class="w-full group relative px-6 py-4 bg-white/80 backdrop-blur-sm hover:bg-white text-slate-800 font-semibold rounded-xl transition-all duration-300 border border-slate-200 hover:border-slate-300 flex items-center justify-center gap-3 transform hover:scale-[1.02] hover:shadow-lg">
@@ -240,7 +239,6 @@
                                         <span>Continuar con Google</span>
                                     </a>
                                 </div>
-                                --}}
 
                                 <div class="text-center">
                                     <p class="text-slate-600 text-sm">¿No tienes cuenta?

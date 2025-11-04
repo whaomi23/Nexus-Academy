@@ -24,13 +24,13 @@
                         <!-- Left Side - Hero Section -->
                         <div class="p-8 lg:p-12 flex flex-col justify-center relative overflow-hidden" id="heroSection">
                             <!-- Background Images -->
-                            <div class="absolute inset-0 transition-all duration-1000 ease-in-out" id="bgImage1"
+                            <div class="absolute inset-0 transition-all duration-1000 ease-in-out" id="bgImage1" 
                                 style="background: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80'); background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 1;"></div>
-                            <div class="absolute inset-0 transition-all duration-1000 ease-in-out" id="bgImage2"
+                            <div class="absolute inset-0 transition-all duration-1000 ease-in-out" id="bgImage2" 
                                 style="background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80'); background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0;"></div>
-                            <div class="absolute inset-0 transition-all duration-1000 ease-in-out" id="bgImage3"
+                            <div class="absolute inset-0 transition-all duration-1000 ease-in-out" id="bgImage3" 
                                 style="background: url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80'); background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0;"></div>
-
+                            
                             <!-- Animated Background Overlay -->
                             <div class="absolute inset-0">
                                 <div class="absolute inset-0 bg-black/30"></div>
@@ -59,7 +59,7 @@
                                         <span id="mainSubtitle">Únete a nuestra plataforma educativa y comienza tu viaje de aprendizaje</span>
                                     </p>
                                 </div>
-
+                                
                                 <div class="space-y-6 animate-fade-in-up delay-300">
                                     <div class="flex items-center gap-4 group">
                                         <div class="w-12 h-12 bg-emerald-500/30 backdrop-blur-sm rounded-xl flex items-center justify-center group-hover:bg-emerald-500/40 transition-all duration-300">
@@ -113,7 +113,7 @@
                                                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                                     <span class="material-icons text-lg text-slate-600">person</span>
                                                 </div>
-                                                <input id="name" name="name" type="text" value="{{ old('name') }}" required placeholder="Juan"
+                                                <input id="name" name="name" type="text" value="{{ old('name') }}" required placeholder="Juan" 
                                                     class="w-full pl-12 pr-4 py-4 bg-white/80 backdrop-blur-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 text-slate-900 placeholder-slate-400 transition-all duration-300 hover:bg-white hover:border-slate-300" />
                                             </div>
                                         </div>
@@ -124,7 +124,7 @@
                                                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                                     <span class="material-icons text-lg text-slate-600">person</span>
                                                 </div>
-                                                <input id="apellido_paterno" name="apellido_paterno" type="text" value="{{ old('apellido_paterno') }}" required placeholder="Pérez"
+                                                <input id="apellido_paterno" name="apellido_paterno" type="text" value="{{ old('apellido_paterno') }}" required placeholder="Pérez" 
                                                     class="w-full pl-12 pr-4 py-4 bg-white/80 backdrop-blur-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 text-slate-900 placeholder-slate-400 transition-all duration-300 hover:bg-white hover:border-slate-300" />
                                             </div>
                                         </div>
@@ -137,7 +137,7 @@
                                                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                                     <span class="material-icons text-lg text-slate-600">person</span>
                                                 </div>
-                                                <input id="apellido_materno" name="apellido_materno" type="text" value="{{ old('apellido_materno') }}" required placeholder="González"
+                                                <input id="apellido_materno" name="apellido_materno" type="text" value="{{ old('apellido_materno') }}" required placeholder="González" 
                                                     class="w-full pl-12 pr-4 py-4 bg-white/80 backdrop-blur-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 text-slate-900 placeholder-slate-400 transition-all duration-300 hover:bg-white hover:border-slate-300" />
                                             </div>
                                         </div>
@@ -147,7 +147,7 @@
                                                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                                     <span class="material-icons text-lg text-slate-600">email</span>
                                                 </div>
-                                                <input id="email" name="email" type="email" value="{{ old('email') }}" required placeholder="tu@email.com"
+                                                <input id="email" name="email" type="email" value="{{ old('email') }}" required placeholder="tu@email.com" 
                                                     class="w-full pl-12 pr-4 py-4 bg-white/80 backdrop-blur-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 text-slate-900 placeholder-slate-400 transition-all duration-300 hover:bg-white hover:border-slate-300" />
                                             </div>
                                         </div>
@@ -160,7 +160,7 @@
                                                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                                     <span class="material-icons text-lg text-slate-600">lock</span>
                                                 </div>
-                                                <input id="password" name="password" type="password" required placeholder="••••••••"
+                                                <input id="password" name="password" type="password" required placeholder="••••••••" 
                                                     class="w-full pl-12 pr-12 py-4 bg-white/80 backdrop-blur-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 text-slate-900 placeholder-slate-400 transition-all duration-300 hover:bg-white hover:border-slate-300" />
                                                 <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 transition-colors">
                                                     <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -177,7 +177,7 @@
                                                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                                     <span class="material-icons text-lg text-slate-600">lock</span>
                                                 </div>
-                                                <input id="password_confirmation" name="password_confirmation" type="password" required placeholder="••••••••"
+                                                <input id="password_confirmation" name="password_confirmation" type="password" required placeholder="••••••••" 
                                                     class="w-full pl-12 pr-12 py-4 bg-white/80 backdrop-blur-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 text-slate-900 placeholder-slate-400 transition-all duration-300 hover:bg-white hover:border-slate-300" />
                                                 <button type="button" id="togglePasswordConfirmation" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 transition-colors">
                                                     <svg id="eyeIconConfirmation" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -191,7 +191,7 @@
 
                                     <div class="flex items-start space-x-3">
                                         <div class="flex items-center h-5">
-                                            <input id="terms" name="terms" type="checkbox" required
+                                            <input id="terms" name="terms" type="checkbox" required 
                                                 class="w-4 h-4 text-purple-600 bg-white border-slate-300 rounded focus:ring-purple-500 focus:ring-2 transition-all">
                                         </div>
                                         <div class="text-sm">
@@ -202,7 +202,7 @@
                                     </div>
 
                                     <div class="pt-4">
-                                        <button type="submit" id="submitBtn"
+                                        <button type="submit" id="submitBtn" 
                                             class="w-full group relative px-6 py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-[1.02] hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
                                             <div class="relative flex items-center justify-center gap-3">
                                                 <svg id="loadingSpinner" class="w-5 h-5 animate-spin hidden" fill="none" viewBox="0 0 24 24">
@@ -227,9 +227,8 @@
                                     </div>
                                 </div>
 
-                                {{-- Botón de Google - Comentado hasta implementar autenticación con Google
                                 <div class="mb-6">
-                                    <a href="{{ route('auth.google') }}"
+                                    <a href="{{ route('auth.google') }}" 
                                         class="w-full group relative px-6 py-4 bg-white/80 backdrop-blur-sm hover:bg-white text-slate-800 font-semibold rounded-xl transition-all duration-300 border border-slate-200 hover:border-slate-300 flex items-center justify-center gap-3 transform hover:scale-[1.02] hover:shadow-lg">
                                         <svg class="w-5 h-5" viewBox="0 0 24 24">
                                             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -240,11 +239,10 @@
                                         <span>Registrarse con Google</span>
                                     </a>
                                 </div>
-                                --}}
 
                                 <div class="text-center">
                                     <p class="text-slate-600 text-sm">¿Ya tienes cuenta?
-                                        <a href="{{ route('kibi.login') }}"
+                                        <a href="{{ route('kibi.login') }}" 
                                             class="ml-1 text-purple-600 hover:text-purple-700 font-semibold transition-colors hover:underline">
                                             Inicia sesión
                                         </a>
@@ -269,23 +267,23 @@
                 transform: translateY(0);
             }
         }
-
+        
         .animate-fade-in-up {
             animation: fade-in-up 0.6s ease-out forwards;
         }
-
+        
         .delay-300 {
             animation-delay: 0.3s;
         }
-
+        
         .delay-500 {
             animation-delay: 0.5s;
         }
-
+        
         .delay-700 {
             animation-delay: 0.7s;
         }
-
+        
         .delay-1000 {
             animation-delay: 1s;
         }
@@ -333,7 +331,7 @@
             // Function to update content
             function updateContent(slideIndex) {
                 const content = registerContent[slideIndex];
-
+                
                 // Update text content with fade effect
                 const elements = {
                     badgeText: content.badge,
@@ -364,10 +362,10 @@
             function changeBackgroundImage() {
                 // Hide current image
                 document.getElementById(`bgImage${currentSlide + 1}`).style.opacity = '0';
-
+                
                 // Move to next slide
                 currentSlide = (currentSlide + 1) % totalSlides;
-
+                
                 // Show next image
                 setTimeout(() => {
                     document.getElementById(`bgImage${currentSlide + 1}`).style.opacity = '1';
@@ -387,7 +385,7 @@
                 toggleBtn.addEventListener('click', function () {
                     const isPassword = passwordInput.type === 'password';
                     passwordInput.type = isPassword ? 'text' : 'password';
-
+                    
                     if (isPassword) {
                         eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>`;
                     } else {
@@ -405,7 +403,7 @@
                 toggleBtnConfirmation.addEventListener('click', function () {
                     const isPassword = passwordConfirmationInput.type === 'password';
                     passwordConfirmationInput.type = isPassword ? 'text' : 'password';
-
+                    
                     if (isPassword) {
                         eyeIconConfirmation.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>`;
                     } else {
@@ -417,13 +415,13 @@
             // Form submission with loading state
             const form = document.getElementById('registerForm');
             const submitBtn = document.getElementById('submitBtn');
-
+            
             if (form && submitBtn) {
                 form.addEventListener('submit', function () {
                     const spinner = document.getElementById('loadingSpinner');
                     const registerIcon = document.getElementById('registerIcon');
                     const buttonText = document.getElementById('buttonText');
-
+                    
                     if (spinner && registerIcon && buttonText) {
                         spinner.classList.remove('hidden');
                         registerIcon.classList.add('hidden');
@@ -439,7 +437,7 @@
                 input.addEventListener('focus', function() {
                     this.parentElement.classList.add('ring-2', 'ring-purple-500/20');
                 });
-
+                
                 input.addEventListener('blur', function() {
                     this.parentElement.classList.remove('ring-2', 'ring-purple-500/20');
                 });

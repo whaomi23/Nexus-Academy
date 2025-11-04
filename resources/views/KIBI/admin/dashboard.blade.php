@@ -262,12 +262,12 @@
                             <h3 class="text-xl font-semibold text-slate-900 mb-2 animate-fadeInUp animate-delay-500">Artículos</h3>
                             <p class="text-slate-600 mb-4 animate-fadeInUp animate-delay-600">Lee artículos recientes y recursos educativos actualizados.</p>
                             <div class="flex space-x-3">
-                        <a href="{{ route('kibi.articulos.catalogo') }}" 
+                        <a href="{{ route('kibi.articulos.catalogo') }}"
                                    class="flex-1 px-4 py-2 bg-white/80 hover:bg-white border border-emerald-200 hover:border-emerald-300 text-emerald-700 hover:text-emerald-800 rounded-xl transition-all duration-200 font-medium text-sm text-center animate-bounceIn animate-delay-700 hover-lift">
                             Ver Artículos
                         </a>
                         @if(auth('kibi')->check() && (auth('kibi')->user()->isMarketing() || auth('kibi')->user()->isAdmin()))
-                        <a href="{{ route('kibi.articulos.admin') }}" 
+                        <a href="{{ route('kibi.articulos.admin') }}"
                                    class="flex-1 px-4 py-2 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white rounded-xl transition-all duration-200 font-medium text-sm text-center transform hover:scale-105 animate-bounceIn animate-delay-800 hover-lift">
                             Administrar
                         </a>
@@ -518,11 +518,11 @@ async function verSolicitudesMarketing() {
                                 <p class="text-xs text-slate-500 mt-1">Solicitado: ${fecha}</p>
                             </div>
                             <div class="flex space-x-2">
-                                <button onclick="aprobarSolicitudMarketing(${solicitud.id})" 
+                                <button onclick="aprobarSolicitudMarketing(${solicitud.id})"
                                         class="px-3 py-1 bg-green-600 hover:bg-green-700 text-white text-xs rounded-lg transition-colors">
                                     Aprobar
                                 </button>
-                                <button onclick="rechazarSolicitudMarketing(${solicitud.id})" 
+                                <button onclick="rechazarSolicitudMarketing(${solicitud.id})"
                                         class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white text-xs rounded-lg transition-colors">
                                     Rechazar
                                 </button>
@@ -561,15 +561,15 @@ async function verSolicitudesMarketing() {
                 confirmButtonColor: '#3b82f6'
             });
         }
-    } catch (error) {
-        Swal.fire({
-            title: 'Error',
-            text: 'Hubo un problema al cargar las solicitudes.',
-            icon: 'error',
-            confirmButtonColor: '#ef4444'
-        });
+        } catch (error) {
+            Swal.fire({
+                title: 'Error',
+                text: 'Hubo un problema al cargar las solicitudes.',
+                icon: 'error',
+                confirmButtonColor: '#ef4444'
+            });
+        }
     }
-}
 
 async function aprobarSolicitudMarketing(usuarioId) {
     const { value: comentario } = await Swal.fire({
@@ -589,7 +589,7 @@ async function aprobarSolicitudMarketing(usuarioId) {
 
     if (comentario !== undefined) {
         try {
-            const response = await fetch(`{{ url('kibi/solicitudes-marketing') }}/${usuarioId}/aprobar`, {
+            const response = await fetch(`{{ route('kibi.solicitudes.marketing.aprobar', ':id') }}`.replace(':id', usuarioId), {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -651,7 +651,7 @@ async function rechazarSolicitudMarketing(usuarioId) {
 
     if (motivo) {
         try {
-            const response = await fetch(`{{ url('kibi/solicitudes-marketing') }}/${usuarioId}/rechazar`, {
+            const response = await fetch(`{{ route('kibi.solicitudes.marketing.rechazar', ':id') }}`.replace(':id', usuarioId), {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

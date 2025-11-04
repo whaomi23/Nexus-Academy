@@ -273,5 +273,12 @@
         @if (Route::has('login'))
             <div class="h-14.5 hidden lg:block"></div>
         @endif
+
+        {{-- Redirigir al dashboard de KIBI si está autenticado --}}
+        @if(auth('kibi')->check())
+            <script>
+                window.location.href = '{{ route("kibi.dashboard") }}';
+            </script>
+        @endif
     </body>
 </html>

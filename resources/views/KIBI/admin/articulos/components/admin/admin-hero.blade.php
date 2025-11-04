@@ -24,13 +24,13 @@
 
         <!-- Rol -->
         @php
-            $user = auth()->user();
-            $tipoUsuario = $user->tipoUsuario->nombre ?? 'Usuario';
+            $user = auth('kibi')->user();
+            $nombreRol = $user ? $user->nombre_rol : 'Usuario';
         @endphp
         <div data-aos="fade-up" data-aos-delay="250" class="mb-14">
             <span class="inline-flex items-center px-6 py-2 bg-kibi-primary/10 backdrop-blur-lg border border-kibi-primary/20 rounded-full text-kibi-primary shadow-lg">
                 <span class="material-icons text-kibi-primary text-sm mr-2">admin_panel_settings</span>
-                {{ ucfirst($tipoUsuario) }} – Panel KIBI
+                {{ $nombreRol }} – Panel KIBI
             </span>
         </div>
 

@@ -120,32 +120,38 @@ document.addEventListener('DOMContentLoaded', function() {
             // Verificar si el botón está dentro del contenedor KIBI
             const isKIBIButton = button.closest('.kibi-category-filters') || button.closest('[class*="KIBI"]');
             
-            if (isKIBIButton) {
-                // Para botones KIBI: usar colores KIBI
-                if (isActive) {
-                    // Estado activo: gradiente KIBI
-                    button.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-200', 'hover:bg-gray-50');
-                    button.classList.add('text-white', 'shadow-lg');
-                    button.style.background = 'linear-gradient(135deg, #02AFC9 0%, #6D9F3E 100%)';
-                    button.style.border = 'none';
-                } else {
-                    // Estado inactivo: fondo blanco
-                    button.classList.remove('text-white', 'shadow-lg');
-                    button.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-200', 'hover:bg-gray-50');
-                    button.style.background = '';
-                    button.style.border = '';
+            // Para todos los botones: usar fondo blanco cuando no están seleccionados
+            if (isActive) {
+                // Estado activo: mantener el gradiente que ya tiene (KIBI o azul-púrpura)
+                // Asegurar que tenga texto blanco y gradiente
+                button.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-200', 'hover:bg-gray-50');
+                button.classList.add('text-white', 'shadow-lg');
+                if (!button.classList.contains('bg-gradient-to-r')) {
+                    // Si no tiene gradiente, agregar el gradiente KIBI
+                    button.classList.add('bg-gradient-to-r', 'from-kibi-primary', 'to-kibi-accent', 'shadow-kibi-primary/25');
                 }
+                // Forzar estilos inline para asegurar texto blanco y gradiente
+                button.style.background = 'linear-gradient(to right, #02AFC9, #6D9F3E)';
+                button.style.color = 'white';
+                button.style.border = 'none';
+                // Asegurar que los iconos y texto también sean blancos
+                const icons = button.querySelectorAll('.material-icons, span');
+                icons.forEach(icon => {
+                    icon.style.color = 'white';
+                });
             } else {
-                // Para botones no-KIBI: usar colores originales azul-púrpura
-                if (isActive) {
-                    // Estado activo: gradiente azul-púrpura original
-                    button.classList.remove('bg-white/80', 'dark:bg-slate-800/80', 'text-gray-700', 'dark:text-gray-300', 'border', 'border-gray-200/50', 'dark:border-slate-700/50');
-                    button.classList.add('bg-gradient-to-r', 'from-blue-500', 'to-purple-600', 'text-white', 'shadow-lg', 'shadow-blue-500/25');
-                } else {
-                    // Estado inactivo: fondo blanco/gris original
-                    button.classList.remove('bg-gradient-to-r', 'from-blue-500', 'to-purple-600', 'text-white', 'shadow-lg', 'shadow-blue-500/25');
-                    button.classList.add('bg-white/80', 'dark:bg-slate-800/80', 'text-gray-700', 'dark:text-gray-300', 'border', 'border-gray-200/50', 'dark:border-slate-700/50');
-                }
+                // Estado inactivo: fondo blanco siempre, sin dark mode
+                button.classList.remove('bg-gradient-to-r', 'from-blue-500', 'to-purple-600', 'from-kibi-primary', 'to-kibi-accent', 'text-white', 'shadow-lg', 'shadow-blue-500/25', 'shadow-kibi-primary/25');
+                button.classList.remove('dark:bg-slate-800', 'dark:bg-slate-800/80', 'dark:text-gray-300', 'dark:border-slate-700', 'dark:border-slate-700/50');
+                button.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-200', 'hover:bg-gray-50');
+                button.style.background = 'white';
+                button.style.border = '1px solid #e5e7eb';
+                button.style.color = '#374151';
+                // Asegurar que los iconos también sean grises
+                const icons = button.querySelectorAll('.material-icons, span');
+                icons.forEach(icon => {
+                    icon.style.color = '#374151';
+                });
             }
         });
     }
@@ -320,6 +326,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     initCarousel();
+    
+    // Inicializar estados de los botones de filtro al cargar la página
+    const url = new URL(window.location);
+    const categoria = url.searchParams.get('categoria');
+    updateFilterButtons(categoria || '');
 
     // ===== COUNTER ANIMATION FUNCTIONALITY =====
     // Función de easing para animación suave (cúbica hacia afuera)

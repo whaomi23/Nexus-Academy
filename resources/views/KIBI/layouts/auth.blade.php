@@ -329,7 +329,7 @@
                             </div>
                             <div class="text-left hidden sm:block">
                                 <p class="text-sm font-semibold text-slate-800 group-hover:text-cyan-700 transition-colors">{{ auth('kibi')->user()->name }} {{ auth('kibi')->user()->apellido_paterno ?? '' }}</p>
-                                <p class="text-xs text-slate-500">{{ optional(auth('kibi')->user()->tipoUsuario)->nombre ?? 'Usuario' }}</p>
+                                <p class="text-xs text-slate-500">{{ auth('kibi')->user()->nombre_rol }}</p>
                             </div>
                             <span class="material-icons text-slate-500 text-sm transition-transform group-hover:rotate-180">expand_more</span>
                         </button>
@@ -344,7 +344,7 @@
                                         <div>
                                             <h3 class="text-sm font-bold text-slate-900">{{ auth('kibi')->user()->name }} {{ auth('kibi')->user()->apellido_paterno ?? '' }}</h3>
                                             <p class="text-xs text-slate-500">{{ auth('kibi')->user()->email }}</p>
-                                            <p class="text-xs font-medium text-cyan-600 mt-0.5">{{ optional(auth('kibi')->user()->tipoUsuario)->nombre ?? 'Usuario' }}</p>
+                                            <p class="text-xs font-medium text-cyan-600 mt-0.5">{{ auth('kibi')->user()->nombre_rol }}</p>
                                         </div>
                                     </div>
                                 </div>

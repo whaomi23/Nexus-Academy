@@ -13,19 +13,27 @@ return new class extends Migration
     {
         Schema::create('articulos', function (Blueprint $table) {
             $table->id();
-            $table->string('titulo');
-            $table->string('slug')->unique();
-            $table->string('categoria');
-            $table->text('contenido');
-            $table->string('imagen_portada')->nullable();
-            $table->boolean('publicado')->default(false);
-            $table->integer('tiempo_lectura')->default(1);
+            $table->string('titulo', 255);
+            $table->string('subtitulo', 255)->nullable();
+            $table->enum('nivel_dificultad', [
+                'Básico / Introductorio',
+                'Fácil',
+                'Intermedio bajo',
+                'Intermedio',
+                'Intermedio alto',
+                'Avanzado',
+                'Experto',
+                'Investigación / Académico',
+                'Crítico / Analítico',
+                'Práctico / Aplicado'
+            ])->default('Básico / Introductorio');
+            $table->text('contenido')->nullable();
+            $table->string('url_imagen', 255)->nullable();
+            $table->string('url_imagen_banner', 255)->nullable();
+            $table->string('slug', 255)->unique();
+            $table->enum('status', ['publicado','borrador','archivado'])->default('borrador');
             $table->foreignId('autor_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
-            
-            $table->index('slug');
-            $table->index('categoria');
-            $table->index('publicado');
         });
     }
 

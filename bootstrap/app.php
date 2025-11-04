@@ -11,9 +11,42 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Registrar middleware de roles
+        $middleware->alias([
+            'role' => \App\Http\Middleware\CheckRole::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Redirigir a kibi.login cuando el usuario no está autenticado en el guard kibi
+        $exceptions->render(function (\Illuminate\Auth\AuthenticationException $e, $request) {
+            // Verificar si es una ruta de kibi
+            $isKibiRoute = $request->is('kibi/*') || $request->is('kibi');
+            
+            // Verificar los guards que fallaron
+            $guards = $e->guards();
+            $isKibiGuard = in_array('kibi', $guards);
+            
+            // Si es una ruta de kibi o el guard es kibi, redirigir a kibi.login
+            if ($isKibiRoute || $isKibiGuard || (empty($guards) && $isKibiRoute)) {
+                // Usar reflection para modificar la ruta de redirección en la excepción
+                try {
+                    $reflection = new \ReflectionClass($e);
+                    if ($reflection->hasProperty('redirectTo')) {
+                        $property = $reflection->getProperty('redirectTo');
+                        $property->setAccessible(true);
+                        $property->setValue($e, route('kibi.login'));
+                    }
+                } catch (\Exception $reflectionException) {
+                    // Si falla la reflexión, simplemente redirigir
+                }
+                
+                return redirect()->route('kibi.login')->with('error', 'Debes iniciar sesión para acceder a esta página.');
+            }
+            
+            // Para otras rutas, usar el comportamiento predeterminado
+            return null;
+        });
+        
         // Sanitize exception messages to prevent UTF-8 encoding errors
         $exceptions->render(function (\Throwable $e, $request) {
             // Sanitize the exception message before rendering

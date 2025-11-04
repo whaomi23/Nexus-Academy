@@ -6,7 +6,7 @@
 
     <!-- Newsletter Image -->
     <div class="mb-6">
-        <img src="{{ asset('images/education/image.png') }}" alt="Educación" style="border-radius: 15px;">
+        <img src="{{ asset('image/education/image.png') }}" alt="Educación" style="border-radius: 15px;">
     </div>
 
 </div>

@@ -33,7 +33,22 @@ class KibiAuthController extends Controller
         if (Auth::guard('kibi')->attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('kibi.dashboard'));
+            $user = Auth::guard('kibi')->user();
+
+            // Verificar si el email está verificado
+            if (!$user->hasVerifiedEmail()) {
+                return redirect()->route('kibi.email.verification.required')
+                    ->with('status', 'Por favor verifica tu correo electrónico para continuar.');
+            }
+
+            // Redirigir según el rol
+            if ($user->isMarketing()) {
+                // Marketing va a gestión de contactos
+                return redirect()->intended(route('kibi.contacts.index'));
+            } else {
+                // Administrador y Empleado van al dashboard
+                return redirect()->intended(route('kibi.dashboard'));
+            }
         }
 
         throw ValidationException::withMessages([
@@ -64,11 +79,19 @@ class KibiAuthController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
+            'rol' => 'empleado', // Rol por defecto
+            'status' => 'activo', // Estado por defecto
         ]);
 
+        // Enviar email de verificación (usa la notificación personalizada)
+        $user->sendEmailVerificationNotification();
+
+        // Iniciar sesión
         Auth::guard('kibi')->login($user);
 
-        return redirect()->route('kibi.contacts.index');
+        // Redirigir a la página de verificación requerida
+        return redirect()->route('kibi.email.verification.required')
+            ->with('status', 'Se ha enviado un enlace de verificación a tu correo electrónico.');
     }
 
     /**

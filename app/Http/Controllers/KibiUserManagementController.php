@@ -16,10 +16,13 @@ class KibiUserManagementController extends Controller
         $query = User::query();
 
         // Filtros
-        if ($request->filled('search')) {
-            $query->where(function($q) use ($request) {
-                $q->where('name', 'like', '%' . $request->search . '%')
-                  ->orWhere('email', 'like', '%' . $request->search . '%');
+        if ($request->filled('q') || $request->filled('search')) {
+            $searchTerm = $request->input('q') ?: $request->input('search');
+            $query->where(function($q) use ($searchTerm) {
+                $q->where('name', 'like', '%' . $searchTerm . '%')
+                  ->orWhere('email', 'like', '%' . $searchTerm . '%')
+                  ->orWhere('apellido_paterno', 'like', '%' . $searchTerm . '%')
+                  ->orWhere('apellido_materno', 'like', '%' . $searchTerm . '%');
             });
         }
 
@@ -27,8 +30,9 @@ class KibiUserManagementController extends Controller
             $query->where('rol', $request->rol);
         }
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
+        if ($request->filled('status') || $request->filled('estado')) {
+            $status = $request->input('status') ?: $request->input('estado');
+            $query->where('status', $status);
         }
 
         $usuarios = $query->latest()->paginate(15);
@@ -54,7 +58,7 @@ class KibiUserManagementController extends Controller
     public function updateRole(Request $request, User $usuario)
     {
         $validated = $request->validate([
-            'rol' => ['required', 'in:usuario,marketing,administrador'],
+            'rol' => ['required', 'in:empleado,marketing,administrador'],
         ]);
 
         $rolAnterior = $usuario->rol;
@@ -178,6 +182,39 @@ class KibiUserManagementController extends Controller
         ]);
 
         return back()->with('success', "Usuario {$nuevoStatus} correctamente");
+    }
+
+    /**
+     * Obtener detalles de la solicitud de marketing de un usuario
+     */
+    public function getSolicitudMarketing(User $usuario)
+    {
+        if (!$usuario->solicitud_marketing) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Este usuario no tiene una solicitud de marketing',
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'solicitud' => [
+                'usuario' => [
+                    'id' => $usuario->id,
+                    'name' => $usuario->name,
+                    'apellido_paterno' => $usuario->apellido_paterno,
+                    'apellido_materno' => $usuario->apellido_materno,
+                    'email' => $usuario->email,
+                ],
+                'solicitud_marketing' => $usuario->solicitud_marketing,
+                'motivo_solicitud_marketing' => $usuario->motivo_solicitud_marketing,
+                'experiencia_solicitud_marketing' => $usuario->experiencia_solicitud_marketing,
+                'comentario_solicitud_marketing' => $usuario->comentario_solicitud_marketing,
+                'motivo_rechazo_marketing' => $usuario->motivo_rechazo_marketing,
+                'created_at' => $usuario->created_at?->format('d/m/Y H:i'),
+                'updated_at' => $usuario->updated_at?->format('d/m/Y H:i'),
+            ],
+        ]);
     }
 }
 

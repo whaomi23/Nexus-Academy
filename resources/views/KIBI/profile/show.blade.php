@@ -57,11 +57,11 @@
                     <div class="relative mt-6 grid grid-cols-2 gap-3 text-sm">
                         <div class="rounded-xl border border-slate-200 p-3 bg-slate-50">
                             <div class="text-slate-500">Rol</div>
-                            <div class="text-slate-900 font-medium">{{ optional(auth('kibi')->user()->tipoUsuario)->nombre ?? 'Usuario' }}</div>
+                            <div class="text-slate-900 font-medium">{{ auth('kibi')->user()->nombre_rol }}</div>
                         </div>
                         <div class="rounded-xl border border-slate-200 p-3 bg-slate-50">
                             <div class="text-slate-500">Estado</div>
-                            <div class="text-emerald-700 font-medium">Activo</div>
+                            <div class="text-emerald-700 font-medium">{{ ucfirst(auth('kibi')->user()->status ?? 'activo') }}</div>
                         </div>
                     </div>
 
@@ -73,7 +73,7 @@
                             !empty($user->apellido_paterno),
                             !empty($user->apellido_materno),
                             !empty($user->email),
-                            !empty(optional($user->tipoUsuario)->nombre),
+                            !empty($user->rol),
                         ];
                         $completed = (int) (array_sum($fields) / count($fields) * 100);
                     @endphp
@@ -88,8 +88,8 @@
                         <p class="mt-2 text-[11px] text-slate-500">Completa tus apellidos y rol para mejorar tu experiencia educativa.</p>
                     </div>
 
-                    <!-- Solicitar Rol Marketing Section (para usuarios normales) -->
-                    @if(auth('kibi')->check() && !auth('kibi')->user()->isMarketing() && !auth('kibi')->user()->isAdmin())
+                    <!-- Solicitar Rol Marketing Section (para empleados) -->
+                    @if(auth('kibi')->check() && auth('kibi')->user()->isEmpleado())
                         <div class="relative mt-6 overflow-hidden rounded-2xl border border-pink-200 bg-gradient-to-br from-pink-50 to-purple-50 shadow-sm">
                             <div class="absolute inset-0 bg-gradient-to-r from-pink-600/5 to-purple-600/5"></div>
                             <div class="relative p-5">

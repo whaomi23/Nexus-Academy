@@ -168,6 +168,10 @@
                                             ['value' => 'UI/UX Design', 'icon' => 'design_services', 'color' => 'pink'],
                                             ['value' => 'Gaming', 'icon' => 'sports_esports', 'color' => 'lime'],
                                             ['value' => 'Redes', 'icon' => 'router', 'color' => 'amber'],
+                                            ['value' => 'Base de Datos', 'icon' => 'storage', 'color' => 'emerald'],
+                                            ['value' => 'Testing', 'icon' => 'bug_report', 'color' => 'rose'],
+                                            ['value' => 'Microservicios', 'icon' => 'account_tree', 'color' => 'violet'],
+                                            ['value' => 'API Development', 'icon' => 'api', 'color' => 'sky'],
                                         ];
                                     @endphp
                                     @foreach($categoriasDisponibles as $categoria)

@@ -40,9 +40,6 @@
 
             <!-- Articles Grid -->
             @include('KIBI.admin.articulos.components.admin.admin-articles-grid', ['articulos' => $articulos])
-
-            <!-- Pagination -->
-            @include('KIBI.admin.articulos.components.shared.pagination', ['paginator' => $articulos, 'class' => 'mt-12'])
         </div>
     </div>
 

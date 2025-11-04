@@ -173,5 +173,27 @@ class KibiAuthController extends Controller
 
         return redirect()->route('kibi.login');
     }
+
+    /**
+     * Redirect to Google OAuth
+     * TODO: Implement Google OAuth using Laravel Socialite
+     * Install: composer require laravel/socialite
+     * Configure: Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to .env
+     */
+    public function redirectToGoogle()
+    {
+        // Placeholder - implement with Laravel Socialite
+        return redirect()->route('kibi.login')->with('error', 'Autenticación con Google no está disponible actualmente. Por favor, use el formulario de inicio de sesión.');
+    }
+
+    /**
+     * Handle Google OAuth callback
+     * TODO: Implement Google OAuth callback using Laravel Socialite
+     */
+    public function handleGoogleCallback()
+    {
+        // Placeholder - implement with Laravel Socialite
+        return redirect()->route('kibi.login')->with('error', 'Autenticación con Google no está disponible actualmente. Por favor, use el formulario de inicio de sesión.');
+    }
 }
 

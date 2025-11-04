@@ -202,15 +202,12 @@
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Contenido superior -->
-        <div class="text-center mb-16 relative z-20">
+        <div class="text-center mb-16 relative z-20 max-w-5xl mx-auto">
             <div class="space-y-4">
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white uppercase" style="font-family: 'Piala', sans-serif; font-style: normal;">
-                    TU ESCUELA PODRÍA
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white uppercase leading-tight" style="font-family: 'Piala', sans-serif; font-style: normal;">
+                    TU ESCUELA PODRÍA SER LA PRÓXIMA EN VIVIR LA
                 </h2>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white uppercase" style="font-family: 'Piala', sans-serif; font-style: normal;">
-                    SER LA PRÓXIMA EN VIVIR LA
-                </h2>
-                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-white uppercase" style="font-family: 'Piala Outline', sans-serif;">
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-white uppercase" style="font-family: 'Piala Outline', sans-serif;">
                     EXPERIENCIA
                 </h1>
                 <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-300 uppercase" style="font-family: 'Piala', sans-serif; font-style: italic;">

@@ -35,6 +35,12 @@ Route::prefix('soluciones')->group(function () {
     })->name('soluciones.track-safe');
 });
 
+// Google OAuth authentication routes (outside kibi prefix to match route name expectations)
+Route::prefix('kibi')->group(function () {
+    Route::get('auth/google', [KibiAuthController::class, 'redirectToGoogle'])->name('auth.google');
+    Route::get('auth/google/callback', [KibiAuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
+});
+
 // Rutas de KIBI (Sistema Educativo)
 Route::prefix('kibi')->as('kibi.')->group(function () {
     // Página "Sobre nosotros" de KIBI

@@ -37,17 +37,11 @@
         <!-- Contenido principal -->
         <div class="text-center mb-16">
             <!-- Título principal -->
-            <div class="space-y-4 mb-8">
-                <h2 class="text-4xl lg:text-5xl font-bold text-white uppercase" style="font-family: 'Piala', sans-serif; font-style: italic;">
-                    KIBI ES UNA
+            <div class="space-y-4 mb-8 max-w-5xl mx-auto">
+                <h2 class="text-4xl lg:text-5xl xl:text-6xl font-bold text-white uppercase leading-tight" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                    KIBI ES UNA PLATAFORMA MULTIFUNCIONAL
                 </h2>
-                <h3 class="text-5xl lg:text-6xl font-bold text-white uppercase" style="font-family: 'Piala', sans-serif; font-style: italic;">
-                    PLATAFORMA
-                </h3>
-                <h4 class="text-5xl lg:text-6xl font-bold text-gray-300 uppercase" style="font-family: 'Piala', sans-serif; font-style: italic;">
-                    MULTIFUNCIONAL
-                </h4>
-                <p class="text-2xl lg:text-3xl text-white uppercase" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <p class="text-2xl lg:text-3xl text-white uppercase mt-4" style="font-family: 'Piala', sans-serif; font-style: italic;">
                     CON 2 GRANDES FUNCIONALIDADES:
                 </p>
             </div>

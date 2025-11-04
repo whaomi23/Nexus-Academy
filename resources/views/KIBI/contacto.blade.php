@@ -364,6 +364,19 @@
                     </div>
                 </div>
 
+                <!-- Tipo de Solicitud -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">¿Qué deseas?</h3>
+                    <div>
+                        <select id="tipo_solicitud" name="tipo_solicitud" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-kibi-primary focus:border-transparent">
+                            <option value="">Selecciona una opción</option>
+                            <option value="experiencia_vr">Experiencia VR</option>
+                            <option value="demo">Demo</option>
+                        </select>
+                    </div>
+                </div>
+
                 <!-- Mensaje -->
                 <div>
                     <label for="mensaje" class="block text-sm font-semibold text-gray-700 mb-2">

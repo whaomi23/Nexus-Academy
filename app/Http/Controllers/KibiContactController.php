@@ -27,6 +27,7 @@ class KibiContactController extends Controller
             'telefono' => ['nullable', 'string', 'max:20'],
             'asunto' => ['required', 'string', 'max:255'],
             'mensaje' => ['required', 'string', 'max:5000'],
+            'tipo_solicitud' => ['required', 'in:experiencia_vr,demo'],
         ]);
 
         KibiContact::create([
@@ -35,6 +36,7 @@ class KibiContactController extends Controller
             'telefono' => $validated['telefono'] ?? null,
             'asunto' => $validated['asunto'],
             'mensaje' => $validated['mensaje'],
+            'tipo_solicitud' => $validated['tipo_solicitud'],
             'status' => 'pendiente',
         ]);
 

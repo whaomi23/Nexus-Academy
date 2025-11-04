@@ -15,6 +15,7 @@ class KibiContact extends Model
         'telefono',
         'asunto',
         'mensaje',
+        'tipo_solicitud',
         'status',
         'contacted_at',
     ];

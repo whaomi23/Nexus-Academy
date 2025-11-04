@@ -526,14 +526,8 @@
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
         <!-- Título principal mejorado -->
         <div class="mb-12">
-            <h2 class="text-white text-4xl sm:text-5xl lg:text-6xl font-bold uppercase mb-2 drop-shadow-2xl tracking-tight" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);">
-                CONOCE
-            </h2>
-            <h1 class="text-white text-5xl sm:text-6xl lg:text-7xl font-bold uppercase leading-none mb-2 drop-shadow-2xl tracking-tight" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);">
-                NUESTROS
-            </h1>
-            <h1 class="text-white text-5xl sm:text-6xl lg:text-7xl font-bold uppercase leading-none mb-6 drop-shadow-2xl tracking-tight" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);">
-                PLANES
+            <h1 class="text-white text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold uppercase mb-6 drop-shadow-2xl tracking-tight leading-tight" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);">
+                CONOCE NUESTROS PLANES
             </h1>
             <p class="mt-4 text-white text-lg sm:text-xl max-w-2xl mx-auto opacity-95 font-medium" style="font-family: 'Piala', sans-serif; font-style: italic; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">
                 Revisa qué plan se adapta mejor a las necesidades de tu institución

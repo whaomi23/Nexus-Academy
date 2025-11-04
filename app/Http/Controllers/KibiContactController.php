@@ -25,7 +25,7 @@ class KibiContactController extends Controller
             'nombre' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'telefono' => ['nullable', 'string', 'max:20'],
-            'asunto' => ['required', 'string', 'max:255'],
+            'asunto' => ['nullable', 'string', 'max:255'],
             'mensaje' => ['required', 'string', 'max:5000'],
         ]);
 
@@ -33,7 +33,7 @@ class KibiContactController extends Controller
             'nombre' => $validated['nombre'],
             'email' => $validated['email'],
             'telefono' => $validated['telefono'] ?? null,
-            'asunto' => $validated['asunto'],
+            'asunto' => $validated['asunto'] ?? null,
             'mensaje' => $validated['mensaje'],
             'status' => 'pendiente',
         ]);

@@ -68,7 +68,7 @@ class KibiAuthController extends Controller
 
         Auth::guard('kibi')->login($user);
 
-        return redirect()->route('kibi.dashboard');
+        return redirect()->route('kibi.contacts.index');
     }
 
     /**

@@ -560,21 +560,35 @@ async function aprobarSolicitudMarketing(usuarioId) {
 
     if (comentario !== undefined) {
         try {
-            const response = await fetch(`{{ route('kibi.solicitudes.marketing.aprobar', ':id') }}`.replace(':id', usuarioId), {
+            const response = await fetch(`{{ url('kibi/solicitudes-marketing') }}/${usuarioId}/aprobar`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
                 },
-                body: JSON.stringify({ comentario: comentario })
+                body: JSON.stringify({ 
+                    comentario: comentario || null 
+                })
             });
+
+            // Verificar si la respuesta es exitosa
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({
+                    success: false,
+                    message: `Error ${response.status}: ${response.statusText}`
+                }));
+                
+                throw new Error(errorData.message || `Error ${response.status}: ${response.statusText}`);
+            }
 
             const data = await response.json();
 
             if (data.success) {
                 Swal.fire({
                     title: '¡Aprobado!',
-                    text: 'El usuario ahora tiene el rol de marketing.',
+                    text: data.message || 'El usuario ahora tiene el rol de marketing.',
                     icon: 'success',
                     confirmButtonColor: '#10b981'
                 }).then(() => {
@@ -589,9 +603,10 @@ async function aprobarSolicitudMarketing(usuarioId) {
                 });
             }
         } catch (error) {
+            console.error('Error al aprobar solicitud:', error);
             Swal.fire({
                 title: 'Error',
-                text: 'Hubo un problema al aprobar la solicitud.',
+                text: error.message || 'Hubo un problema al aprobar la solicitud. Por favor, intenta nuevamente.',
                 icon: 'error',
                 confirmButtonColor: '#ef4444'
             });

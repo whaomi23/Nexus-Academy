@@ -251,17 +251,29 @@ async function editarRol(usuarioId, rolActual) {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
                 },
                 body: JSON.stringify({ rol: nuevoRol })
             });
+
+            // Verificar si la respuesta es exitosa
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({
+                    success: false,
+                    message: `Error ${response.status}: ${response.statusText}`
+                }));
+                
+                throw new Error(errorData.message || `Error ${response.status}: ${response.statusText}`);
+            }
 
             const data = await response.json();
 
             if (data.success) {
                 Swal.fire({
                     title: '¡Actualizado!',
-                    text: data.message,
+                    text: data.message || 'Rol actualizado correctamente.',
                     icon: 'success',
                     confirmButtonColor: '#9333ea'
                 }).then(() => {
@@ -276,9 +288,10 @@ async function editarRol(usuarioId, rolActual) {
                 });
             }
         } catch (error) {
+            console.error('Error al actualizar rol:', error);
             Swal.fire({
                 title: 'Error',
-                text: 'Hubo un problema al actualizar el rol.',
+                text: error.message || 'Hubo un problema al actualizar el rol. Por favor, intenta nuevamente.',
                 icon: 'error',
                 confirmButtonColor: '#ef4444'
             });
@@ -305,17 +318,31 @@ async function aprobarSolicitudMarketing(usuarioId) {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
                 },
-                body: JSON.stringify({ comentario: comentario })
+                body: JSON.stringify({ 
+                    comentario: comentario || null 
+                })
             });
+
+            // Verificar si la respuesta es exitosa
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({
+                    success: false,
+                    message: `Error ${response.status}: ${response.statusText}`
+                }));
+                
+                throw new Error(errorData.message || `Error ${response.status}: ${response.statusText}`);
+            }
 
             const data = await response.json();
 
             if (data.success) {
                 Swal.fire({
                     title: '¡Aprobado!',
-                    text: 'El usuario ahora tiene el rol de marketing.',
+                    text: data.message || 'El usuario ahora tiene el rol de marketing.',
                     icon: 'success',
                     confirmButtonColor: '#10b981'
                 }).then(() => {
@@ -330,9 +357,10 @@ async function aprobarSolicitudMarketing(usuarioId) {
                 });
             }
         } catch (error) {
+            console.error('Error al aprobar solicitud:', error);
             Swal.fire({
                 title: 'Error',
-                text: 'Hubo un problema al aprobar la solicitud.',
+                text: error.message || 'Hubo un problema al aprobar la solicitud. Por favor, intenta nuevamente.',
                 icon: 'error',
                 confirmButtonColor: '#ef4444'
             });
@@ -364,17 +392,29 @@ async function rechazarSolicitudMarketing(usuarioId) {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
                 },
                 body: JSON.stringify({ motivo: motivo })
             });
+
+            // Verificar si la respuesta es exitosa
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({
+                    success: false,
+                    message: `Error ${response.status}: ${response.statusText}`
+                }));
+                
+                throw new Error(errorData.message || `Error ${response.status}: ${response.statusText}`);
+            }
 
             const data = await response.json();
 
             if (data.success) {
                 Swal.fire({
                     title: 'Rechazada',
-                    text: 'La solicitud ha sido rechazada.',
+                    text: data.message || 'La solicitud ha sido rechazada.',
                     icon: 'success',
                     confirmButtonColor: '#ef4444'
                 }).then(() => {
@@ -389,9 +429,10 @@ async function rechazarSolicitudMarketing(usuarioId) {
                 });
             }
         } catch (error) {
+            console.error('Error al rechazar solicitud:', error);
             Swal.fire({
                 title: 'Error',
-                text: 'Hubo un problema al rechazar la solicitud.',
+                text: error.message || 'Hubo un problema al rechazar la solicitud. Por favor, intenta nuevamente.',
                 icon: 'error',
                 confirmButtonColor: '#ef4444'
             });

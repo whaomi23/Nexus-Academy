@@ -129,13 +129,26 @@
                                     </div>
                                 @endif
 
-                                @if(auth('kibi')->user()->solicitud_marketing !== 'pendiente' && auth('kibi')->user()->solicitud_marketing !== 'aprobada')
+                                @php
+                                    $usuario = auth('kibi')->user();
+                                    $puedeSolicitar = $usuario->solicitud_marketing !== 'pendiente' && 
+                                                    ($usuario->solicitud_marketing !== 'aprobada' || $usuario->rol !== 'marketing');
+                                @endphp
+                                @if($puedeSolicitar)
                                 <button onclick="solicitarRolMarketing()"
                                        class="mt-4 w-full px-4 py-2.5 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white rounded-xl transition-all duration-200 font-semibold text-xs text-center transform hover:scale-105 shadow-md hover:shadow-lg flex items-center justify-center space-x-2">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                                     </svg>
-                                    <span>{{ auth('kibi')->user()->solicitud_marketing === 'rechazada' ? 'Solicitar Nuevamente' : 'Solicitar Rol' }}</span>
+                                    <span>
+                                        @if($usuario->solicitud_marketing === 'rechazada')
+                                            Solicitar Nuevamente
+                                        @elseif($usuario->solicitud_marketing === 'aprobada' && $usuario->rol !== 'marketing')
+                                            Solicitar Nuevamente
+                                        @else
+                                            Solicitar Rol
+                                        @endif
+                                    </span>
                                 </button>
                                 @endif
                             </div>

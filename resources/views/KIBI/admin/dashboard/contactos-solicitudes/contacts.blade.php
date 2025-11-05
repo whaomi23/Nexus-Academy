@@ -271,6 +271,20 @@
                                             <span class="text-sm text-gray-600 leading-tight">{{ $contacto->celular }}</span>
                                         </div>
                                         <div class="flex items-center flex-wrap gap-2 pt-1">
+                                            @if($contacto->tipo_solicitud)
+                                                <span class="inline-flex items-center px-2 py-1 rounded-lg text-xs font-bold {{ $contacto->tipo_solicitud === 'experiencia_vr' ? 'bg-gradient-to-r from-blue-500 to-cyan-600 text-white' : 'bg-gradient-to-r from-green-500 to-emerald-600 text-white' }}">
+                                                    @if($contacto->tipo_solicitud === 'experiencia_vr')
+                                                        <svg class="w-3 h-3 mr-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                            <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path>
+                                                        </svg>
+                                                    @else
+                                                        <svg class="w-3 h-3 mr-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                            <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path>
+                                                        </svg>
+                                                    @endif
+                                                    {{ $contacto->tipo_solicitud_formateado }}
+                                                </span>
+                                            @endif
                                             @if($contacto->whatsapp)
                                                 <span class="inline-flex items-center px-2 py-1 rounded-lg text-xs font-medium bg-green-100 text-green-700">
                                                     <svg class="w-3 h-3 mr-1 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
@@ -314,7 +328,7 @@
                                         <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                                         </svg>
-                                        <span class="whitespace-nowrap leading-tight">{{ $contacto->created_at->format('d/m/Y H:i') }}</span>
+                                        <span class="whitespace-nowrap leading-tight">{{ $contacto->created_at->setTimezone('America/Mexico_City')->format('d/m/Y H:i') }}</span>
                                     </div>
                                 </td>
                                 <td class="px-6 py-5 align-middle">

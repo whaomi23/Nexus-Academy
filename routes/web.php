@@ -15,7 +15,7 @@ use App\Http\Controllers\KibiUserManagementController;
 Route::get('/', function () {
     // Si el usuario está autenticado en KIBI, mostrar el dashboard
     if (auth('kibi')->check()) {
-        return view('KIBI.admin.dashboard');
+        return app(\App\Http\Controllers\KibiContactManagementController::class)->dashboard(request());
     }
     return view('KIBI.home.home');
 });

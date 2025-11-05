@@ -18,10 +18,12 @@ class KibiContact extends Model
         'tipo_solicitud',
         'status',
         'contacted_at',
+        'informacion_adicional',
     ];
 
     protected $casts = [
         'contacted_at' => 'datetime',
+        'informacion_adicional' => 'array',
     ];
 
     /**
@@ -30,6 +32,62 @@ class KibiContact extends Model
     public function getNombreCompletoAttribute()
     {
         return $this->nombre;
+    }
+
+    /**
+     * Accessors para información adicional almacenada en JSON
+     */
+    public function getApellidosAttribute()
+    {
+        return $this->informacion_adicional['apellidos'] ?? null;
+    }
+
+    public function getInstitucionAttribute()
+    {
+        return $this->informacion_adicional['institucion'] ?? null;
+    }
+
+    public function getPuestoAttribute()
+    {
+        return $this->informacion_adicional['puesto'] ?? null;
+    }
+
+    public function getCiudadAttribute()
+    {
+        return $this->informacion_adicional['ciudad'] ?? null;
+    }
+
+    public function getEstadoAttribute()
+    {
+        return $this->informacion_adicional['estado'] ?? null;
+    }
+
+    public function getSitioWebAttribute()
+    {
+        return $this->informacion_adicional['sitio_web'] ?? null;
+    }
+
+    public function getWhatsappAttribute()
+    {
+        return $this->informacion_adicional['whatsapp'] ?? false;
+    }
+
+    public function getEmailContactAttribute()
+    {
+        return $this->informacion_adicional['email_contact'] ?? false;
+    }
+
+    public function getCelularAttribute()
+    {
+        return $this->telefono;
+    }
+
+    /**
+     * Obtener el tipo de solicitud formateado
+     */
+    public function getTipoSolicitudFormateadoAttribute()
+    {
+        return $this->tipo_solicitud === 'experiencia_vr' ? 'Experiencia VR' : 'Demo';
     }
 
     /**

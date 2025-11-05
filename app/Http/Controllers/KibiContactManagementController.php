@@ -13,8 +13,19 @@ class KibiContactManagementController extends Controller
      */
     public function dashboard(Request $request)
     {
-        // Retornar la vista del dashboard principal
-        return view('KIBI.admin.dashboard');
+        // Calcular estadísticas de contactos
+        $contactStats = [
+            'total' => KibiContact::count(),
+            'este_mes' => KibiContact::whereMonth('created_at', now()->month)
+                ->whereYear('created_at', now()->year)
+                ->count(),
+            'pendientes' => KibiContact::whereIn('status', ['pendiente', 'nuevo'])->count(),
+        ];
+        
+        // Retornar la vista del dashboard principal con estadísticas
+        return view('KIBI.admin.dashboard', [
+            'contactStats' => $contactStats
+        ]);
     }
 
     /**
@@ -61,7 +72,7 @@ class KibiContactManagementController extends Controller
     {
         $contacto = KibiContact::findOrFail($contacto);
         
-        return view('KIBI.admin.contacts.show', [
+        return view('KIBI.admin.dashboard.contactos-solicitudes.contact-detail', [
             'contacto' => $contacto,
         ]);
     }

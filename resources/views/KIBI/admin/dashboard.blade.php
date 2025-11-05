@@ -379,15 +379,15 @@
                                     </div>
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
                                         <div class="text-center p-4 bg-blue-50/50 rounded-xl animate-bounceIn animate-delay-900 hover-lift">
-                                            <p class="text-2xl font-bold text-blue-600 animate-pulse-slow">0</p>
+                                            <p class="text-2xl font-bold text-blue-600 animate-pulse-slow">{{ $contactStats['total'] ?? 0 }}</p>
                                             <p class="text-sm text-blue-600">Total Contactos</p>
                                         </div>
                                         <div class="text-center p-4 bg-blue-50/50 rounded-xl animate-bounceIn animate-delay-1000 hover-lift">
-                                            <p class="text-2xl font-bold text-blue-600 animate-pulse-slow">0</p>
+                                            <p class="text-2xl font-bold text-blue-600 animate-pulse-slow">{{ $contactStats['este_mes'] ?? 0 }}</p>
                                             <p class="text-sm text-blue-600">Este Mes</p>
                                         </div>
                                         <div class="text-center p-4 bg-blue-50/50 rounded-xl animate-bounceIn animate-delay-1100 hover-lift">
-                                            <p class="text-2xl font-bold text-blue-600 animate-pulse-slow">0</p>
+                                            <p class="text-2xl font-bold text-blue-600 animate-pulse-slow">{{ $contactStats['pendientes'] ?? 0 }}</p>
                                             <p class="text-sm text-blue-600">Pendientes</p>
                                         </div>
                                     </div>

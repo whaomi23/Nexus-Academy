@@ -176,3 +176,20 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     });
     // }); // Fin de middlewares de rutas protegidas
 });
+
+// Rutas de prueba para ver las vistas de error
+Route::get('error/404', function () {
+    abort(404);
+});
+
+Route::get('error/500', function () {
+    abort(500);
+});
+
+Route::get('error/403', function () {
+    abort(403);
+});
+
+Route::get('error/419', function () {
+    abort(419);
+});

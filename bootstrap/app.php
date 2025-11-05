@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Registrar middleware de roles
         $middleware->alias([
             'role' => \App\Http\Middleware\CheckRole::class,
+            'verified.kibi' => \App\Http\Middleware\EnsureEmailIsVerifiedKibi::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

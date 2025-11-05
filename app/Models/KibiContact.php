@@ -77,6 +77,12 @@ class KibiContact extends Model
         return $this->informacion_adicional['email_contact'] ?? false;
     }
 
+    public function getTipoSolicitudAttribute()
+    {
+        // Primero intentar leer de la columna, si no existe, leer de informacion_adicional (backward compatibility)
+        return $this->attributes['tipo_solicitud'] ?? $this->informacion_adicional['tipo_solicitud'] ?? null;
+    }
+
     public function getCelularAttribute()
     {
         return $this->telefono;
@@ -87,7 +93,8 @@ class KibiContact extends Model
      */
     public function getTipoSolicitudFormateadoAttribute()
     {
-        return $this->tipo_solicitud === 'experiencia_vr' ? 'Experiencia VR' : 'Demo';
+        $tipo = $this->tipo_solicitud;
+        return $tipo === 'experiencia_vr' ? 'Experiencia VR' : ($tipo === 'demo' ? 'Demo' : 'Contacto');
     }
 
     /**

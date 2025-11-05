@@ -68,7 +68,7 @@ class KibiContactController extends Controller
         // Verificar si el usuario está autenticado y tiene los permisos necesarios
         $user = auth('kibi')->user();
         $isAuthorized = $user && ($user->isMarketing() || $user->isAdmin());
-        
+
         // Si es una petición AJAX
         if ($request->expectsJson() || $request->ajax()) {
             // Solo redirigir a gestión de contactos si el usuario está autenticado Y tiene rol marketing o admin
@@ -79,7 +79,7 @@ class KibiContactController extends Controller
                     'redirect' => route('kibi.contacts.index')
                 ]);
             }
-            
+
             // Para usuarios no autenticados o sin permisos, redirigir a página de éxito
             return response()->json([
                 'success' => true,
@@ -87,7 +87,7 @@ class KibiContactController extends Controller
                 'redirect' => route('kibi.contact.success')
             ]);
         }
-        
+
         // Si no es AJAX, redirección normal
         // Solo redirigir a gestión de contactos si el usuario está autenticado Y tiene rol marketing o admin
         if ($isAuthorized) {

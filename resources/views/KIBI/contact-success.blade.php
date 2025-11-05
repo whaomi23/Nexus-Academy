@@ -1,4 +1,4 @@
-@extends('kibi.layouts.auth')
+@extends('KIBI.layouts.auth')
 
 @section('title', 'KIBI - Solicitud Enviada')
 
@@ -24,7 +24,7 @@
                     <span>Inicio</span>
                     <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-teal-300 group-hover:w-full transition-all duration-300"></span>
                 </a>
-                <a href="{{ route('soluciones.kibi') }}" class="hover:text-teal-300 transition-all duration-300 hover:scale-110 transform relative group">
+                <a href="{{ route('kibi.home') }}" class="hover:text-teal-300 transition-all duration-300 hover:scale-110 transform relative group">
                     <span>KIBI</span>
                     <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-teal-300 group-hover:w-full transition-all duration-300"></span>
                 </a>
@@ -110,7 +110,7 @@
 
             <!-- BOTONES DE ACCIÓN -->
             <div class="flex flex-col sm:flex-row justify-center gap-5 mb-14 animate-fadeInUp animation-delay-1000">
-                <a href="{{ route('soluciones.kibi') }}"
+                <a href="{{ route('kibi.home') }}"
                    class="group relative px-10 py-4 bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 text-white font-semibold rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 text-center overflow-hidden">
                     <span class="relative z-10 flex items-center justify-center space-x-2">
                         <span>Volver a KIBI</span>

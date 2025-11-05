@@ -386,7 +386,7 @@
                                         <table role="presentation" cellspacing="0" cellpadding="0" border="0">
                                             <tr>
                                                 <td style="padding: 0 15px;">
-                                                    <a href="{{ route('soluciones.kibi') }}" style="color: #02AFC9; text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.3s;">
+                                                    <a href="{{ route('kibi.home') }}" style="color: #02AFC9; text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.3s;">
                                                         🌐 Sitio Web
                                                     </a>
                                                 </td>

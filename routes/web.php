@@ -25,17 +25,6 @@ Route::get('/sobre-nosotros', function () {
     return view('pages.sobre-nosotros');
 })->name('sobre-nosotros');
 
-// Soluciones
-Route::prefix('soluciones')->group(function () {
-    Route::get('kibi', function () {
-        return view('KIBI.home.home');
-    })->name('soluciones.kibi');
-
-    Route::get('track-safe', function () {
-        return view('pages.soluciones.track-safe');
-    })->name('soluciones.track-safe');
-});
-
 // Google OAuth authentication routes (outside kibi prefix to match route name expectations)
 Route::prefix('kibi')->group(function () {
     Route::get('auth/google', [KibiAuthController::class, 'redirectToGoogle'])->name('auth.google');

@@ -207,7 +207,7 @@
 </head>
 <body class="bg-white text-gray-900">
     <!-- Loader Component - Solo en home -->
-    @if(request()->is('soluciones/kibi'))
+    @if(request()->is('kibi'))
         @include('KIBI.home.components.loader')
     @endif
 

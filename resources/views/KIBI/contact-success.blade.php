@@ -13,12 +13,26 @@
 
     <div class="w-full max-w-4xl bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl border border-gray-200/50 overflow-hidden transition-all duration-500 hover:shadow-3xl hover:scale-[1.01] relative z-10 animate-fadeInUp">
         <!-- HEADER -->
-        <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-800 text-white px-8 py-6 flex items-center justify-center relative overflow-hidden">
+        <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-800 text-white px-8 py-6 flex flex-col sm:flex-row items-center justify-between relative overflow-hidden">
             <div class="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-transparent"></div>
             <div class="flex items-center space-x-3 relative z-10">
-                <img src="{{ asset('kibbi-images/kibi-logo.webp') }}" alt="KIBI Logo" class="h-8 w-auto">
-                <span class="text-2xl font-bold tracking-wide">KIBI</span>
+                <div class="w-11 h-11 bg-gradient-to-br from-teal-400 to-teal-300 rounded-lg flex items-center justify-center shadow-lg font-bold text-blue-900 text-lg transform hover:rotate-12 transition-transform duration-300">S</div>
+                <span class="text-2xl font-bold tracking-wide">SoftLinkIA</span>
             </div>
+            <nav class="flex space-x-6 text-sm font-medium mt-4 sm:mt-0 relative z-10">
+                <a href="{{ route('home') }}" class="hover:text-teal-300 transition-all duration-300 hover:scale-110 transform relative group">
+                    <span>Inicio</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-teal-300 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="{{ route('soluciones.kibi') }}" class="hover:text-teal-300 transition-all duration-300 hover:scale-110 transform relative group">
+                    <span>KIBI</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-teal-300 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#" class="hover:text-teal-300 transition-all duration-300 hover:scale-110 transform relative group">
+                    <span>Contacto</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-teal-300 group-hover:w-full transition-all duration-300"></span>
+                </a>
+            </nav>
         </header>
 
         <!-- CONTENIDO PRINCIPAL -->
@@ -103,6 +117,16 @@
                         <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                         </svg>
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                </a>
+                <a href="{{ route('home') }}"
+                   class="group relative px-10 py-4 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-800 hover:to-gray-900 text-white font-semibold rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 text-center overflow-hidden">
+                    <span class="relative z-10 flex items-center justify-center space-x-2">
+                        <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path>
+                        </svg>
+                        <span>Ir al Inicio</span>
                     </span>
                     <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
                 </a>

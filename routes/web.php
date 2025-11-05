@@ -15,7 +15,7 @@ use App\Http\Controllers\KibiUserManagementController;
 Route::get('/', function () {
     // Si el usuario está autenticado en KIBI, mostrar el dashboard
     if (auth('kibi')->check()) {
-        return app(\App\Http\Controllers\KibiContactManagementController::class)->dashboard(request());
+        return view('KIBI.admin.dashboard');
     }
     return view('KIBI.home.home');
 });
@@ -106,6 +106,9 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
                 return view('KIBI.profile.edit');
             })->name('profile.edit');
 
+            Route::put('profile', [KibiAuthController::class, 'updateProfile'])->name('profile.update');
+            Route::put('profile/password', [KibiAuthController::class, 'updatePassword'])->name('profile.password.update');
+
             // Dashboard (requiere email verificado)
             Route::get('dashboard', [KibiContactManagementController::class, 'dashboard'])->name('dashboard');
 
@@ -180,21 +183,4 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
         // Logout (no requiere verificación de email)
         Route::post('logout', [KibiAuthController::class, 'logout'])->name('logout');
     });
-});
-
-// Rutas de prueba para ver las vistas de error
-Route::get('error/404', function () {
-    abort(404);
-});
-
-Route::get('error/500', function () {
-    abort(500);
-});
-
-Route::get('error/403', function () {
-    abort(403);
-});
-
-Route::get('error/419', function () {
-    abort(419);
 });

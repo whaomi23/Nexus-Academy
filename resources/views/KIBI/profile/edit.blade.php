@@ -55,7 +55,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('profile.update') }}" class="space-y-4">
+                <form method="POST" action="{{ route('kibi.profile.update') }}" class="space-y-4">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="redirect_to" value="kibi.profile.show" />
@@ -109,7 +109,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('profile.password.update') }}" class="space-y-4">
+                <form method="POST" action="{{ route('kibi.profile.password.update') }}" class="space-y-4">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="redirect_to" value="kibi.profile.show" />

@@ -75,7 +75,7 @@ class MarketingController extends Controller
     public function ver(Articulo $articulo)
     {
         $articulo->load('autor');
-        
+
         // Parsear contenido para mostrar secciones
         [$introHtml, $sections, $outroHtml] = $this->parseContenido($articulo->contenido);
         $lecturaMin = $this->computeReadingTime($articulo->contenido);
@@ -100,7 +100,14 @@ class MarketingController extends Controller
      */
     public function adminIndex(Request $request)
     {
-        $query = Articulo::with('autor')->latest();
+        $query = Articulo::where('autor_id', auth('kibi')->id())
+            ->with(['autor'])
+            ->latest();
+
+        // Filtro por estado si se proporciona
+        if ($request->has('status') && $request->status) {
+            $query->where('status', $request->status);
+        }
 
         // Filtro por categoría
         if ($request->filled('categoria')) {
@@ -109,17 +116,17 @@ class MarketingController extends Controller
 
         // Filtro por búsqueda
         if ($request->filled('search')) {
-            $query->where(function($q) use ($request) {
-                $q->where('titulo', 'like', '%' . $request->search . '%')
-                  ->orWhere('subtitulo', 'like', '%' . $request->search . '%')
-                  ->orWhere('contenido', 'like', '%' . $request->search . '%')
-                  ->orWhere('categoria', 'like', '%' . $request->search . '%');
+            $searchTerm = $request->search;
+            $query->where(function($q) use ($searchTerm) {
+                $q->where('titulo', 'like', "%{$searchTerm}%")
+                  ->orWhere('contenido', 'like', "%{$searchTerm}%")
+                  ->orWhere('subtitulo', 'like', "%{$searchTerm}%");
             });
         }
 
-        $articulos = $query->paginate(9);
+        $articulos = $query->paginate(12);
         $categorias = self::getCategorias();
-        
+
         // Categorías disponibles para el modal (con iconos y colores)
         $categoriasDisponibles = [
             ['value' => 'Desarrollo Web', 'icon' => 'language', 'color' => 'blue'],
@@ -139,7 +146,7 @@ class MarketingController extends Controller
             ['value' => 'Microservicios', 'icon' => 'view_module', 'color' => 'violet'],
             ['value' => 'API Development', 'icon' => 'api', 'color' => 'sky'],
         ];
-        
+
         $nivelesDificultad = Articulo::getNivelesDificultad();
 
         return view('KIBI.admin.articulos.index', compact('articulos', 'categorias', 'categoriasDisponibles', 'nivelesDificultad'));
@@ -163,7 +170,7 @@ class MarketingController extends Controller
         ]);
 
         $validated['autor_id'] = auth('kibi')->id();
-        
+
         // Convertir categorías múltiples a una cadena separada por comas
         $validated['categoria'] = implode(', ', $validated['categorias']);
         unset($validated['categorias']);
@@ -210,19 +217,22 @@ class MarketingController extends Controller
      */
     public function edit(Articulo $articulo)
     {
+        // Verificar que el usuario sea el autor del artículo
+        if ($articulo->autor_id !== auth('kibi')->id()) {
+            abort(403, 'No tienes permisos para editar este artículo.');
+        }
+
+        $articulo->load('autor');
+
+        // Convertir categorías de string a array
+        $categorias = $articulo->categoria ? array_map('trim', explode(',', $articulo->categoria)) : [];
+
         // Si es una petición AJAX, devolver JSON
         if (request()->ajax()) {
-            // Separar las categorías si están unidas por comas
-            $categorias = $articulo->categoria ? explode(', ', $articulo->categoria) : [];
             return response()->json([
-                'titulo' => $articulo->titulo,
-                'subtitulo' => $articulo->subtitulo,
-                'nivel_dificultad' => $articulo->nivel_dificultad,
-                'categoria' => $categorias,
-                'contenido' => $articulo->contenido,
-                'status' => $articulo->status,
-                'url_imagen_banner' => $articulo->url_imagen_banner,
-                'url_imagen' => $articulo->url_imagen,
+                'success' => true,
+                'articulo' => $articulo,
+                'categorias' => $categorias
             ]);
         }
 
@@ -238,6 +248,11 @@ class MarketingController extends Controller
      */
     public function update(Request $request, Articulo $articulo)
     {
+        // Verificar que el usuario sea el autor del artículo
+        if ($articulo->autor_id !== auth('kibi')->id()) {
+            abort(403, 'No tienes permisos para editar este artículo.');
+        }
+
         $validated = $request->validate([
             'titulo'            => 'required|string|max:255',
             'subtitulo'         => 'nullable|string|max:255',
@@ -249,7 +264,7 @@ class MarketingController extends Controller
             'url_imagen'        => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'url_imagen_banner' => 'nullable|url|max:255',
         ]);
-        
+
         // Convertir categorías múltiples a una cadena separada por comas
         $validated['categoria'] = implode(', ', $validated['categorias']);
         unset($validated['categorias']);
@@ -279,7 +294,7 @@ class MarketingController extends Controller
         }
 
         $articulo->update($validated);
-        
+
         // Recargar el artículo para obtener el slug actualizado (por si cambió el título)
         $articulo->refresh();
 
@@ -302,10 +317,22 @@ class MarketingController extends Controller
      */
     public function destroy(Articulo $articulo)
     {
-        // Eliminar todas las imágenes asociadas antes de eliminar el artículo
-        $this->deleteArticuloImages($articulo);
+        // Verificar que el usuario sea el autor del artículo
+        if ($articulo->autor_id !== auth('kibi')->id()) {
+            abort(403, 'No tienes permisos para eliminar este artículo.');
+        }
 
-        $articulo->delete();
+        try {
+            // Eliminar todas las imágenes asociadas antes de eliminar el artículo
+            $this->deleteArticuloImages($articulo);
+
+            $articulo->delete();
+        } catch (\Throwable $e) {
+            if (request()->ajax()) {
+                return response()->json(['success' => false, 'message' => 'No se pudo eliminar el artículo', 'error' => $e->getMessage()], 422);
+            }
+            throw $e;
+        }
 
         // Si es una petición AJAX, devolver JSON
         if (request()->ajax()) {
@@ -335,17 +362,17 @@ class MarketingController extends Controller
 
         $autorId = auth('kibi')->id();
         $articulo = null;
-        
+
         // Intentar encontrar el artículo por ID o slug
         if ($request->has('articulo_id') && $request->articulo_id) {
             // Puede ser un ID numérico o un slug
             $articuloIdOrSlug = $request->articulo_id;
-            
+
             // Intentar como ID primero
             if (is_numeric($articuloIdOrSlug)) {
                 $articulo = Articulo::find($articuloIdOrSlug);
             }
-            
+
             // Si no se encontró como ID, intentar como slug
             if (!$articulo) {
                 $articulo = Articulo::where('slug', $articuloIdOrSlug)->first();
@@ -353,7 +380,7 @@ class MarketingController extends Controller
         } elseif ($request->has('articulo_slug') && $request->articulo_slug) {
             $articulo = Articulo::where('slug', $request->articulo_slug)->first();
         }
-        
+
         // Si se encontró el artículo, usar su estructura
         if ($articulo) {
             // Verificar que el usuario tenga permisos sobre este artículo
@@ -363,7 +390,7 @@ class MarketingController extends Controller
                     'error' => 'No tienes permisos para subir imágenes a este artículo'
                 ], 403);
             }
-            
+
             // Usar la estructura del artículo específico
             $categoriaPrincipal = trim(explode(',', $articulo->categoria)[0] ?? 'general');
             $categoriaSlug = Str::slug($categoriaPrincipal ?: 'general');
@@ -384,10 +411,10 @@ class MarketingController extends Controller
         // Guardar la imagen
         try {
             $imagePath = $request->file('image')->store($imagenesDir, 'public');
-            
+
             // Retornar la URL pública de la imagen
             $imageUrl = asset('storage/' . $imagePath);
-            
+
             return response()->json([
                 'success' => true,
                 'url' => $imageUrl
@@ -412,16 +439,16 @@ class MarketingController extends Controller
 
         $autorId = auth('kibi')->id();
         $imageUrl = $request->image_url;
-        
+
         // Extraer la ruta del archivo desde la URL
         $parsedUrl = parse_url($imageUrl);
         if (!$parsedUrl || !isset($parsedUrl['path'])) {
             return response()->json(['error' => 'URL de imagen inválida'], 400);
         }
-        
+
         // Remover '/storage/' del path para obtener la ruta relativa
         $relativePath = str_replace('/storage/', '', $parsedUrl['path']);
-        
+
         // Verificar que la imagen pertenece a la estructura de artículos del usuario
         if (!str_starts_with($relativePath, "articulos/{$autorId}/")) {
             // Si hay un artículo específico, verificar permisos
@@ -434,7 +461,7 @@ class MarketingController extends Controller
                 return response()->json(['error' => 'No tienes permisos para eliminar esta imagen'], 403);
             }
         }
-        
+
         // Eliminar el archivo físico
         if (Storage::disk('public')->exists($relativePath)) {
             Storage::disk('public')->delete($relativePath);
@@ -558,12 +585,12 @@ class MarketingController extends Controller
         $categoriaSlug = Str::slug($categoriaPrincipal ?: 'general');
         $tituloSlug = Str::slug($articulo->titulo);
         $articuloDir = "articulos/{$autorId}/{$categoriaSlug}/{$tituloSlug}";
-        
+
         // Eliminar toda la carpeta del artículo (incluye banner/ e imagenes/)
         if (Storage::disk('public')->exists($articuloDir)) {
             Storage::disk('public')->deleteDirectory($articuloDir);
         }
-        
+
         // También eliminar carpetas temporales si existen
         $temporalDir = "articulos/{$autorId}/temporal/nuevo-articulo";
         if (Storage::disk('public')->exists($temporalDir)) {

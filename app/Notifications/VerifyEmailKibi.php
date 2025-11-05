@@ -39,6 +39,8 @@ class VerifyEmailKibi extends VerifyEmail
             ->view('KIBI.emails.verify-email', [
                 'verificationUrl' => $verificationUrl,
                 'userName' => $notifiable->name ?? 'Usuario',
+                'apellido_paterno' => $notifiable->apellido_paterno ?? '',
+                'apellido_materno' => $notifiable->apellido_materno ?? '',
                 'expiresAt' => Carbon::now()->addMinutes(60)->format('d/m/Y H:i'),
             ]);
     }

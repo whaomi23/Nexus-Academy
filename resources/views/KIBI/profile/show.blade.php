@@ -57,11 +57,11 @@
                     <div class="relative mt-6 grid grid-cols-2 gap-3 text-sm">
                         <div class="rounded-xl border border-slate-200 p-3 bg-slate-50">
                             <div class="text-slate-500">Rol</div>
-                            <div class="text-slate-900 font-medium">{{ optional(auth('kibi')->user()->tipoUsuario)->nombre ?? 'Usuario' }}</div>
+                            <div class="text-slate-900 font-medium">{{ auth('kibi')->user()->nombre_rol }}</div>
                         </div>
                         <div class="rounded-xl border border-slate-200 p-3 bg-slate-50">
                             <div class="text-slate-500">Estado</div>
-                            <div class="text-emerald-700 font-medium">Activo</div>
+                            <div class="text-emerald-700 font-medium">{{ ucfirst(auth('kibi')->user()->status ?? 'activo') }}</div>
                         </div>
                     </div>
 
@@ -73,7 +73,7 @@
                             !empty($user->apellido_paterno),
                             !empty($user->apellido_materno),
                             !empty($user->email),
-                            !empty(optional($user->tipoUsuario)->nombre),
+                            !empty($user->rol),
                         ];
                         $completed = (int) (array_sum($fields) / count($fields) * 100);
                     @endphp
@@ -88,8 +88,8 @@
                         <p class="mt-2 text-[11px] text-slate-500">Completa tus apellidos y rol para mejorar tu experiencia educativa.</p>
                     </div>
 
-                    <!-- Solicitar Rol Marketing Section (para usuarios normales) -->
-                    @if(auth('kibi')->check() && !auth('kibi')->user()->isMarketing() && !auth('kibi')->user()->isAdmin())
+                    <!-- Solicitar Rol Marketing Section (para empleados) -->
+                    @if(auth('kibi')->check() && auth('kibi')->user()->isEmpleado())
                         <div class="relative mt-6 overflow-hidden rounded-2xl border border-pink-200 bg-gradient-to-br from-pink-50 to-purple-50 shadow-sm">
                             <div class="absolute inset-0 bg-gradient-to-r from-pink-600/5 to-purple-600/5"></div>
                             <div class="relative p-5">
@@ -129,13 +129,26 @@
                                     </div>
                                 @endif
 
-                                @if(auth('kibi')->user()->solicitud_marketing !== 'pendiente' && auth('kibi')->user()->solicitud_marketing !== 'aprobada')
+                                @php
+                                    $usuario = auth('kibi')->user();
+                                    $puedeSolicitar = $usuario->solicitud_marketing !== 'pendiente' && 
+                                                    ($usuario->solicitud_marketing !== 'aprobada' || $usuario->rol !== 'marketing');
+                                @endphp
+                                @if($puedeSolicitar)
                                 <button onclick="solicitarRolMarketing()"
                                        class="mt-4 w-full px-4 py-2.5 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white rounded-xl transition-all duration-200 font-semibold text-xs text-center transform hover:scale-105 shadow-md hover:shadow-lg flex items-center justify-center space-x-2">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                                     </svg>
-                                    <span>{{ auth('kibi')->user()->solicitud_marketing === 'rechazada' ? 'Solicitar Nuevamente' : 'Solicitar Rol' }}</span>
+                                    <span>
+                                        @if($usuario->solicitud_marketing === 'rechazada')
+                                            Solicitar Nuevamente
+                                        @elseif($usuario->solicitud_marketing === 'aprobada' && $usuario->rol !== 'marketing')
+                                            Solicitar Nuevamente
+                                        @else
+                                            Solicitar Rol
+                                        @endif
+                                    </span>
                                 </button>
                                 @endif
                             </div>

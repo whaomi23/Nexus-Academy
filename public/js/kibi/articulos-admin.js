@@ -157,7 +157,11 @@ function openEditModal(articleSlug) {
                 if (preview) {
                     const img = preview.querySelector('img');
                     if (img) {
-                        img.src = `/storage/${articulo.url_imagen}`;
+                        // Construir la URL completa de la imagen
+                        const imageUrl = articulo.url_imagen.startsWith('http') 
+                            ? articulo.url_imagen 
+                            : `/storage/${articulo.url_imagen}`;
+                        img.src = imageUrl;
                         preview.classList.remove('hidden');
                     }
                 }
@@ -168,7 +172,7 @@ function openEditModal(articleSlug) {
                 }
             }
             
-            // Configurar el formulario
+            // Configurar el formulario con la ruta correcta usando el slug
             document.getElementById('editForm').action = `${baseUrl}/${articleSlug}`;
             
             // Mostrar el modal con animación
@@ -181,7 +185,8 @@ function openEditModal(articleSlug) {
                 
                 // Establecer categorías usando el nuevo sistema de chips
                 setTimeout(() => {
-                    const categorias = data.categorias || (articulo.categoria ? articulo.categoria.split(',').map(c => c.trim()) : []);
+                    // El servidor devuelve 'categoria' como array, no 'categorias'
+                    const categorias = data.categoria || data.categorias || (articulo.categoria ? (Array.isArray(articulo.categoria) ? articulo.categoria : articulo.categoria.split(',').map(c => c.trim())) : []);
                     console.log('Categorías a establecer:', categorias);
                     
                     // Usar el nuevo sistema de chips para establecer categorías
@@ -811,6 +816,9 @@ function submitEditForm(event) {
         formData.append('categorias[]', category);
     });
     
+    // Agregar método PUT para Laravel
+    formData.append('_method', 'PUT');
+    
     // Mostrar loading
     submitButton.disabled = true;
     submitButton.innerHTML = `
@@ -825,7 +833,8 @@ function submitEditForm(event) {
         method: 'POST',
         body: formData,
         headers: {
-            'X-Requested-With': 'XMLHttpRequest'
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept': 'application/json'
         }
     })
     .then(response => {
@@ -1026,17 +1035,17 @@ function updateFilterButtons(selectedCategoria) {
         const categoria = onclick.match(/filterByCategory\('([^']*)'\)/)?.[1] || '';
         
         if (categoria === selectedCategoria) {
-            // Botón activo
-            button.className = button.className.replace(
-                /bg-white\/80 dark:bg-slate-800\/80 text-gray-700 dark:text-gray-300 border border-gray-200\/50 dark:border-slate-700\/50/,
-                'bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg shadow-blue-500/25'
-            );
+            // Botón activo: gradiente azul-púrpura
+            button.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-200', 'hover:bg-gray-50');
+            button.classList.add('bg-gradient-to-r', 'from-blue-500', 'to-purple-600', 'text-white', 'shadow-lg', 'shadow-blue-500/25');
+            button.style.background = 'linear-gradient(to right, #3b82f6, #9333ea)';
+            button.style.border = 'none';
         } else {
-            // Botón inactivo
-            button.className = button.className.replace(
-                /bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg shadow-blue-500\/25/,
-                'bg-white/80 dark:bg-slate-800/80 text-gray-700 dark:text-gray-300 border border-gray-200/50 dark:border-slate-700/50'
-            );
+            // Botón inactivo: fondo blanco siempre
+            button.classList.remove('bg-gradient-to-r', 'from-blue-500', 'to-purple-600', 'text-white', 'shadow-lg', 'shadow-blue-500/25');
+            button.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-200', 'hover:bg-gray-50');
+            button.style.background = '';
+            button.style.border = '';
         }
     });
 }
@@ -1142,7 +1151,11 @@ function initializeCategoryChips(prefix) {
         'IoT': 'teal',
         'UI/UX Design': 'pink',
         'Gaming': 'lime',
-        'Redes': 'amber'
+        'Redes': 'amber',
+        'Base de Datos': 'emerald',
+        'Testing': 'rose',
+        'Microservicios': 'violet',
+        'API Development': 'sky'
     };
     
     const iconMap = {
@@ -1157,7 +1170,11 @@ function initializeCategoryChips(prefix) {
         'IoT': 'devices',
         'UI/UX Design': 'design_services',
         'Gaming': 'sports_esports',
-        'Redes': 'router'
+        'Redes': 'router',
+        'Base de Datos': 'storage',
+        'Testing': 'bug_report',
+        'Microservicios': 'account_tree',
+        'API Development': 'api'
     };
     
     // Función para actualizar la visualización
@@ -1305,7 +1322,11 @@ function initializeCategorySelector(prefix) {
         { value: 'IoT', icon: 'devices', color: 'teal' },
         { value: 'UI/UX Design', icon: 'design_services', color: 'pink' },
         { value: 'Gaming', icon: 'sports_esports', color: 'lime' },
-        { value: 'Redes', icon: 'router', color: 'amber' }
+        { value: 'Redes', icon: 'router', color: 'amber' },
+        { value: 'Base de Datos', icon: 'storage', color: 'emerald' },
+        { value: 'Testing', icon: 'bug_report', color: 'rose' },
+        { value: 'Microservicios', icon: 'account_tree', color: 'violet' },
+        { value: 'API Development', icon: 'api', color: 'sky' }
     ];
     
     // Función para crear los checkboxes dinámicamente (solo si no existen)
@@ -1431,10 +1452,10 @@ function initializeCategorySelector(prefix) {
                         'UI/UX Design': 'pink',
                         'Gaming': 'red',
                         'Redes': 'blue',
-                        'Base de Datos': 'green',
-                        'Testing': 'purple',
-                        'Microservicios': 'indigo',
-                        'API Development': 'orange'
+                        'Base de Datos': 'emerald',
+                        'Testing': 'rose',
+                        'Microservicios': 'violet',
+                        'API Development': 'sky'
                     };
                     
                     return `

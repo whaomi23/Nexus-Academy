@@ -14,10 +14,10 @@
         'UI/UX Design' => ['icon' => 'palette', 'color' => 'pink'],
         'Gaming' => ['icon' => 'videogame_asset', 'color' => 'lime'],
         'Redes' => ['icon' => 'hub', 'color' => 'amber'],
-        'Base de Datos' => ['icon' => 'storage', 'color' => 'brown'],
-        'Testing' => ['icon' => 'bug_report', 'color' => 'deep-orange'],
-        'Microservicios' => ['icon' => 'view_module', 'color' => 'grey'],
-        'API Development' => ['icon' => 'api', 'color' => 'light-blue'],
+        'Base de Datos' => ['icon' => 'storage', 'color' => 'emerald'],
+        'Testing' => ['icon' => 'bug_report', 'color' => 'rose'],
+        'Microservicios' => ['icon' => 'view_module', 'color' => 'violet'],
+        'API Development' => ['icon' => 'api', 'color' => 'sky'],
     ];
     
     $iconData = $categoriasConIconos[$categoria] ?? ['icon' => 'category', 'color' => 'gray'];

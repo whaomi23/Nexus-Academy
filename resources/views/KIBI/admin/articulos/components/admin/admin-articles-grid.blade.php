@@ -179,3 +179,6 @@
         </div>
     @endforelse
 </div>
+
+<!-- Pagination -->
+@include('KIBI.admin.articulos.components.shared.pagination', ['paginator' => $articulos, 'class' => 'mt-12'])

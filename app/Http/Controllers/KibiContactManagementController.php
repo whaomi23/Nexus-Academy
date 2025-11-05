@@ -9,28 +9,48 @@ use App\Models\KibiContact;
 class KibiContactManagementController extends Controller
 {
     /**
+     * Dashboard principal con estadísticas
+     */
+    public function dashboard(Request $request)
+    {
+        // Retornar la vista del dashboard principal
+        return view('KIBI.admin.dashboard');
+    }
+
+    /**
      * Mostrar lista de contactos
      */
     public function index(Request $request)
     {
-        $contactos = KibiContact::query();
+        $contactosQuery = KibiContact::query();
         
         // Filtros
         if ($request->filled('status')) {
-            $contactos->where('status', $request->status);
+            $contactosQuery->where('status', $request->status);
         }
 
         if ($request->filled('search')) {
-            $contactos->where(function($q) use ($request) {
+            $contactosQuery->where(function($q) use ($request) {
                 $q->where('nombre', 'like', '%' . $request->search . '%')
-                  ->orWhere('email', 'like', '%' . $request->search . '%');
+                  ->orWhere('email', 'like', '%' . $request->search . '%')
+                  ->orWhere('institucion', 'like', '%' . $request->search . '%');
             });
         }
 
-        $contactos = $contactos->latest()->paginate(15);
+        $contactos = $contactosQuery->latest()->paginate(15);
 
-        return view('KIBI.admin.contacts.index', [
+        // Calcular estadísticas
+        $stats = [
+            'total' => KibiContact::count(),
+            'nuevos' => KibiContact::whereIn('status', ['nuevo', 'pendiente'])->count(),
+            'contactados' => KibiContact::where('status', 'contactado')->count(),
+            'interesados' => KibiContact::where('status', 'interesado')->count(),
+            'convertidos' => KibiContact::whereIn('status', ['convertido', 'resuelto'])->count(),
+        ];
+
+        return view('KIBI.admin.dashboard.contactos-solicitudes.contacts', [
             'contactos' => $contactos,
+            'stats' => $stats,
         ]);
     }
 

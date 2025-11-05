@@ -16,10 +16,13 @@ class KibiUserManagementController extends Controller
         $query = User::query();
 
         // Filtros
-        if ($request->filled('search')) {
-            $query->where(function($q) use ($request) {
-                $q->where('name', 'like', '%' . $request->search . '%')
-                  ->orWhere('email', 'like', '%' . $request->search . '%');
+        if ($request->filled('q') || $request->filled('search')) {
+            $searchTerm = $request->input('q') ?: $request->input('search');
+            $query->where(function($q) use ($searchTerm) {
+                $q->where('name', 'like', '%' . $searchTerm . '%')
+                  ->orWhere('email', 'like', '%' . $searchTerm . '%')
+                  ->orWhere('apellido_paterno', 'like', '%' . $searchTerm . '%')
+                  ->orWhere('apellido_materno', 'like', '%' . $searchTerm . '%');
             });
         }
 
@@ -27,8 +30,9 @@ class KibiUserManagementController extends Controller
             $query->where('rol', $request->rol);
         }
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
+        if ($request->filled('status') || $request->filled('estado')) {
+            $status = $request->input('status') ?: $request->input('estado');
+            $query->where('status', $status);
         }
 
         $usuarios = $query->latest()->paginate(15);
@@ -53,28 +57,79 @@ class KibiUserManagementController extends Controller
      */
     public function updateRole(Request $request, User $usuario)
     {
-        $validated = $request->validate([
-            'rol' => ['required', 'in:usuario,marketing,administrador'],
-        ]);
-
-        $rolAnterior = $usuario->rol;
-        $usuario->update(['rol' => $validated['rol']]);
-
-        Log::info('Rol actualizado', [
-            'usuario_id' => $usuario->id,
-            'rol_anterior' => $rolAnterior,
-            'rol_nuevo' => $validated['rol'],
-            'actualizado_por' => auth('kibi')->id(),
-        ]);
-
-        if ($request->expectsJson()) {
-            return response()->json([
-                'success' => true,
-                'message' => 'Rol actualizado correctamente',
+        try {
+            $validated = $request->validate([
+                'rol' => ['required', 'in:empleado,marketing,administrador'],
             ]);
-        }
 
-        return back()->with('success', 'Rol actualizado correctamente');
+            $rolAnterior = $usuario->rol;
+            
+            // Validar que el nuevo rol sea diferente al actual
+            if ($rolAnterior === $validated['rol']) {
+                if ($request->expectsJson() || $request->ajax()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'El usuario ya tiene el rol seleccionado.',
+                    ], 400);
+                }
+                return back()->with('warning', 'El usuario ya tiene el rol seleccionado.');
+            }
+
+            // Si el usuario tenía rol de marketing y se le cambia a otro rol,
+            // resetear el estado de la solicitud para permitir solicitar nuevamente
+            $updateData = ['rol' => $validated['rol']];
+            if ($rolAnterior === 'marketing' && $validated['rol'] !== 'marketing') {
+                $updateData['solicitud_marketing'] = null;
+                $updateData['comentario_solicitud_marketing'] = null;
+                Log::info('Solicitud de marketing reseteada al cambiar rol', [
+                    'usuario_id' => $usuario->id,
+                    'rol_anterior' => $rolAnterior,
+                    'rol_nuevo' => $validated['rol'],
+                ]);
+            }
+
+            $usuario->update($updateData);
+
+            Log::info('Rol actualizado', [
+                'usuario_id' => $usuario->id,
+                'rol_anterior' => $rolAnterior,
+                'rol_nuevo' => $validated['rol'],
+                'actualizado_por' => auth('kibi')->id(),
+            ]);
+
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Rol actualizado correctamente.',
+                ]);
+            }
+
+            return back()->with('success', 'Rol actualizado correctamente');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error de validación: ' . $e->getMessage(),
+                    'errors' => $e->errors(),
+                ], 422);
+            }
+            return back()->withErrors($e->errors())->withInput();
+        } catch (\Exception $e) {
+            Log::error('Error al actualizar rol de usuario', [
+                'usuario_id' => $usuario->id ?? null,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error al actualizar el rol: ' . $e->getMessage(),
+                ], 500);
+            }
+
+            return back()->with('error', 'Error al actualizar el rol. Por favor, intenta nuevamente.');
+        }
     }
 
     /**
@@ -82,30 +137,85 @@ class KibiUserManagementController extends Controller
      */
     public function aprobarSolicitudMarketing(Request $request, User $usuario)
     {
-        $validated = $request->validate([
-            'comentario' => ['nullable', 'string', 'max:500'],
-        ]);
+        try {
+            // Validar que el usuario tenga una solicitud pendiente
+            if (!$usuario->solicitud_marketing || $usuario->solicitud_marketing !== 'pendiente') {
+                if ($request->expectsJson() || $request->ajax()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Este usuario no tiene una solicitud de marketing pendiente.',
+                    ], 400);
+                }
+                return back()->with('error', 'Este usuario no tiene una solicitud de marketing pendiente.');
+            }
 
-        $usuario->update([
-            'rol' => 'marketing',
-            'solicitud_marketing' => 'aprobada',
-            'comentario_solicitud_marketing' => $validated['comentario'] ?? null,
-        ]);
+            // Validar comentario - puede venir como null, string vacío, o string válido
+            $comentario = null;
+            if ($request->has('comentario')) {
+                $comentarioInput = $request->input('comentario');
+                if (is_string($comentarioInput) && trim($comentarioInput) !== '') {
+                    $validated = $request->validate([
+                        'comentario' => ['string', 'max:500'],
+                    ]);
+                    $comentario = trim($validated['comentario']);
+                }
+            }
 
-        Log::info('Solicitud de marketing aprobada', [
-            'usuario_id' => $usuario->id,
-            'aprobado_por' => auth('kibi')->id(),
-            'comentario' => $validated['comentario'] ?? null,
-        ]);
+            // Actualizar el usuario
+            try {
+                $usuario->update([
+                    'rol' => 'marketing',
+                    'solicitud_marketing' => 'aprobada',
+                    'comentario_solicitud_marketing' => $comentario,
+                ]);
+            } catch (\Exception $updateException) {
+                Log::error('Error al actualizar usuario en aprobarSolicitudMarketing', [
+                    'usuario_id' => $usuario->id,
+                    'error' => $updateException->getMessage(),
+                    'trace' => $updateException->getTraceAsString(),
+                ]);
+                throw $updateException;
+            }
 
-        if ($request->expectsJson()) {
-            return response()->json([
-                'success' => true,
-                'message' => 'Solicitud aprobada correctamente',
+            Log::info('Solicitud de marketing aprobada', [
+                'usuario_id' => $usuario->id,
+                'aprobado_por' => auth('kibi')->id(),
+                'comentario' => $comentario,
             ]);
-        }
 
-        return back()->with('success', 'Solicitud aprobada correctamente');
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Solicitud aprobada correctamente. El usuario ahora tiene el rol de marketing.',
+                ]);
+            }
+
+            return back()->with('success', 'Solicitud aprobada correctamente');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error de validación: ' . $e->getMessage(),
+                    'errors' => $e->errors(),
+                ], 422);
+            }
+            return back()->withErrors($e->errors())->withInput();
+        } catch (\Exception $e) {
+            Log::error('Error al aprobar solicitud de marketing', [
+                'usuario_id' => $usuario->id ?? null,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error al aprobar la solicitud: ' . $e->getMessage(),
+                ], 500);
+            }
+
+            return back()->with('error', 'Error al aprobar la solicitud. Por favor, intenta nuevamente.');
+        }
     }
 
     /**
@@ -113,29 +223,67 @@ class KibiUserManagementController extends Controller
      */
     public function rechazarSolicitudMarketing(Request $request, User $usuario)
     {
-        $validated = $request->validate([
-            'motivo' => ['required', 'string', 'max:500'],
-        ]);
+        try {
+            // Validar que el usuario tenga una solicitud pendiente
+            if (!$usuario->solicitud_marketing || $usuario->solicitud_marketing !== 'pendiente') {
+                if ($request->expectsJson() || $request->ajax()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Este usuario no tiene una solicitud de marketing pendiente.',
+                    ], 400);
+                }
+                return back()->with('error', 'Este usuario no tiene una solicitud de marketing pendiente.');
+            }
 
-        $usuario->update([
-            'solicitud_marketing' => 'rechazada',
-            'motivo_rechazo_marketing' => $validated['motivo'],
-        ]);
-
-        Log::info('Solicitud de marketing rechazada', [
-            'usuario_id' => $usuario->id,
-            'rechazado_por' => auth('kibi')->id(),
-            'motivo' => $validated['motivo'],
-        ]);
-
-        if ($request->expectsJson()) {
-            return response()->json([
-                'success' => true,
-                'message' => 'Solicitud rechazada',
+            $validated = $request->validate([
+                'motivo' => ['required', 'string', 'max:500'],
             ]);
-        }
 
-        return back()->with('success', 'Solicitud rechazada');
+            // Actualizar el usuario
+            $usuario->update([
+                'solicitud_marketing' => 'rechazada',
+                'motivo_rechazo_marketing' => $validated['motivo'],
+            ]);
+
+            Log::info('Solicitud de marketing rechazada', [
+                'usuario_id' => $usuario->id,
+                'rechazado_por' => auth('kibi')->id(),
+                'motivo' => $validated['motivo'],
+            ]);
+
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Solicitud rechazada correctamente.',
+                ]);
+            }
+
+            return back()->with('success', 'Solicitud rechazada');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error de validación: ' . $e->getMessage(),
+                    'errors' => $e->errors(),
+                ], 422);
+            }
+            return back()->withErrors($e->errors())->withInput();
+        } catch (\Exception $e) {
+            Log::error('Error al rechazar solicitud de marketing', [
+                'usuario_id' => $usuario->id ?? null,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error al rechazar la solicitud: ' . $e->getMessage(),
+                ], 500);
+            }
+
+            return back()->with('error', 'Error al rechazar la solicitud. Por favor, intenta nuevamente.');
+        }
     }
 
     /**
@@ -178,6 +326,39 @@ class KibiUserManagementController extends Controller
         ]);
 
         return back()->with('success', "Usuario {$nuevoStatus} correctamente");
+    }
+
+    /**
+     * Obtener detalles de la solicitud de marketing de un usuario
+     */
+    public function getSolicitudMarketing(User $usuario)
+    {
+        if (!$usuario->solicitud_marketing) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Este usuario no tiene una solicitud de marketing',
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'solicitud' => [
+                'usuario' => [
+                    'id' => $usuario->id,
+                    'name' => $usuario->name,
+                    'apellido_paterno' => $usuario->apellido_paterno,
+                    'apellido_materno' => $usuario->apellido_materno,
+                    'email' => $usuario->email,
+                ],
+                'solicitud_marketing' => $usuario->solicitud_marketing,
+                'motivo_solicitud_marketing' => $usuario->motivo_solicitud_marketing,
+                'experiencia_solicitud_marketing' => $usuario->experiencia_solicitud_marketing,
+                'comentario_solicitud_marketing' => $usuario->comentario_solicitud_marketing,
+                'motivo_rechazo_marketing' => $usuario->motivo_rechazo_marketing,
+                'created_at' => $usuario->created_at?->format('d/m/Y H:i'),
+                'updated_at' => $usuario->updated_at?->format('d/m/Y H:i'),
+            ],
+        ]);
     }
 }
 

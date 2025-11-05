@@ -1,99 +1,105 @@
 <?php
-
+//1
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 class Articulo extends Model
 {
     use HasFactory;
 
+    protected $table = 'articulos';
+
     protected $fillable = [
         'titulo',
-        'slug',
+        'subtitulo',
+        'nivel_dificultad',
         'categoria',
         'contenido',
-        'imagen_portada',
-        'publicado',
-        'tiempo_lectura',
-        'autor_id',
-    ];
-
-    protected $casts = [
-        'publicado' => 'boolean',
-        'tiempo_lectura' => 'integer',
+        'url_imagen',
+        'url_imagen_banner',
+        'slug',
+        'status',
+        'autor_id'
     ];
 
     /**
-     * Boot del modelo
+     * Usar slug como clave de ruta en lugar de ID
+     */
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
+
+    // Relaciones
+    public function autor()
+    {
+        return $this->belongsTo(User::class, 'autor_id');
+    }
+
+    /**
+     * Obtener los niveles de dificultad disponibles
+     */
+    public static function getNivelesDificultad()
+    {
+        return [
+            'Básico / Introductorio',
+            'Fácil',
+            'Intermedio bajo',
+            'Intermedio',
+            'Intermedio alto',
+            'Avanzado',
+            'Experto',
+            'Investigación / Académico',
+            'Crítico / Analítico',
+            'Práctico / Aplicado'
+        ];
+    }
+
+    /**
+     * Boot del modelo para generar slug automáticamente
      */
     protected static function boot()
     {
         parent::boot();
 
         static::creating(function ($articulo) {
-            if (empty($articulo->slug)) {
-                $articulo->slug = Str::slug($articulo->titulo);
+            $articulo->slug = $articulo->generateUniqueSlug();
+        });
+
+        static::updating(function ($articulo) {
+            // Solo regenerar slug si cambió el título
+            if ($articulo->isDirty('titulo')) {
+                $articulo->slug = $articulo->generateUniqueSlug();
             }
         });
     }
 
     /**
-     * Relación con el autor (User)
+     * Generar un slug único basado en el título
      */
-    public function autor(): BelongsTo
+    public function generateUniqueSlug()
     {
-        return $this->belongsTo(User::class, 'autor_id');
-    }
+        $slug = Str::slug($this->titulo);
+        $originalSlug = $slug;
+        $counter = 1;
 
-    /**
-     * Scope para artículos publicados
-     */
-    public function scopePublicados($query)
-    {
-        return $query->where('publicado', true);
-    }
-
-    /**
-     * Scope para filtrar por categoría
-     */
-    public function scopeCategoria($query, $categoria)
-    {
-        return $query->where('categoria', $categoria);
-    }
-
-    /**
-     * Scope para buscar en título y contenido
-     */
-    public function scopeBuscar($query, $termino)
-    {
-        return $query->where(function($q) use ($termino) {
-            $q->where('titulo', 'like', '%' . $termino . '%')
-              ->orWhere('contenido', 'like', '%' . $termino . '%');
-        });
-    }
-
-    /**
-     * Obtener la URL de la imagen de portada
-     */
-    public function getImagenPortadaUrlAttribute()
-    {
-        if ($this->imagen_portada) {
-            return asset('storage/' . $this->imagen_portada);
+        // Verificar si el slug ya existe
+        while (static::where('slug', $slug)->where('id', '!=', $this->id ?? 0)->exists()) {
+            $slug = $originalSlug . '-' . $counter;
+            $counter++;
         }
-        return null;
+
+        return $slug;
     }
 
     /**
-     * Obtener un resumen del contenido
+     * Buscar artículo por slug
      */
-    public function getResumenAttribute($length = 150)
+    public static function findBySlug($slug)
     {
-        $texto = strip_tags($this->contenido);
-        return Str::limit($texto, $length);
+        return static::where('slug', $slug)->firstOrFail();
     }
 }
-

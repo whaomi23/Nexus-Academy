@@ -192,10 +192,6 @@
                                 <div class="text-xs sm:text-sm font-bold text-kibi-secondary">HD</div>
                                 <div class="text-xs text-slate-600">Calidad</div>
                             </div>
-                            <div class="text-center p-2 bg-white rounded-lg border-2 border-kibi-highlight shadow-sm">
-                                <div class="text-xs sm:text-sm font-bold text-kibi-highlight">1.2K</div>
-                                <div class="text-xs text-slate-600">Vistas</div>
-                            </div>
                         </div>
                     </div>
                 </div>

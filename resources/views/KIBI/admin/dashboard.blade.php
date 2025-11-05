@@ -300,39 +300,8 @@
                 </div>
             </div>
 
-                <!-- Solicitudes de Marketing Pendientes (Solo Administradores) -->
+                <!-- Gestión de Usuarios (Solo Administradores) -->
                 @if(auth('kibi')->check() && auth('kibi')->user()->isAdmin())
-                    @php
-                        $solicitudesPendientesMarketing = \App\Models\User::where('solicitud_marketing', 'pendiente')->count();
-                    @endphp
-                    @if($solicitudesPendientesMarketing > 0)
-                    <div class="relative animate-fadeInUp animate-delay-300 mt-8">
-                        <div class="absolute inset-0 bg-gradient-to-r from-orange-600/10 to-red-600/10 rounded-3xl"></div>
-                        <div class="relative bg-white/80 backdrop-blur-sm border border-orange-200/50 rounded-3xl shadow-xl p-6 hover-lift hover-glow">
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-12 h-12 bg-gradient-to-r from-orange-600 to-red-600 rounded-xl flex items-center justify-center animate-bounceIn animate-delay-400">
-                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-xl font-bold text-orange-900 animate-slideInFromTop animate-delay-500">Solicitudes de Marketing Pendientes</h3>
-                                        <p class="text-orange-700 text-sm animate-fadeInUp animate-delay-600">{{ $solicitudesPendientesMarketing }} solicitud(es) esperando revisión</p>
-                                    </div>
-                                </div>
-                                <button onclick="verSolicitudesMarketing()" class="px-6 py-3 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white rounded-xl transition-all duration-200 font-semibold transform hover:scale-105 animate-bounceIn animate-delay-700">
-                                    Ver Solicitudes
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    @endif
-                @endif
-
-                <!-- Marketing Section -->
-                @if(auth('kibi')->check() && auth('kibi')->user()->isMarketing())
-                    <!-- Gestión de Usuarios -->
                     <div class="relative animate-fadeInUp animate-delay-400 mt-8">
                         <div class="absolute inset-0 bg-gradient-to-r from-purple-600/10 to-pink-600/10 rounded-3xl"></div>
                         <div class="relative bg-white/80 backdrop-blur-sm border border-purple-200/50 rounded-3xl shadow-xl p-8 hover-lift hover-glow">
@@ -388,8 +357,10 @@
                             </div>
                         </div>
                     </div>
+                @endif
 
-                    <!-- Gestión de Contactos -->
+                <!-- Gestión de Contactos KIBI (Marketing y Administradores) -->
+                @if(auth('kibi')->check() && (auth('kibi')->user()->isMarketing() || auth('kibi')->user()->isAdmin()))
                     <div class="relative animate-fadeInUp animate-delay-500 mt-8">
                         <div class="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-indigo-600/10 rounded-3xl"></div>
                         <div class="relative bg-white/80 backdrop-blur-sm border border-blue-200/50 rounded-3xl shadow-xl p-8 hover-lift hover-glow">
@@ -401,8 +372,8 @@
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                                             </svg>
                                         </div>
-                            <div>
-                                            <h3 class="text-2xl font-bold text-blue-900 animate-slideInFromTop animate-delay-700">Gestión de Contactos</h3>
+                                        <div>
+                                            <h3 class="text-2xl font-bold text-blue-900 animate-slideInFromTop animate-delay-700">Gestión de Contactos KIBI</h3>
                                             <p class="text-blue-700 mt-1 animate-fadeInUp animate-delay-800">Panel administrativo para contactos de KIBI</p>
                                         </div>
                                     </div>
@@ -589,21 +560,35 @@ async function aprobarSolicitudMarketing(usuarioId) {
 
     if (comentario !== undefined) {
         try {
-            const response = await fetch(`{{ route('kibi.solicitudes.marketing.aprobar', ':id') }}`.replace(':id', usuarioId), {
+            const response = await fetch(`{{ url('kibi/solicitudes-marketing') }}/${usuarioId}/aprobar`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
                 },
-                body: JSON.stringify({ comentario: comentario })
+                body: JSON.stringify({ 
+                    comentario: comentario || null 
+                })
             });
+
+            // Verificar si la respuesta es exitosa
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({
+                    success: false,
+                    message: `Error ${response.status}: ${response.statusText}`
+                }));
+                
+                throw new Error(errorData.message || `Error ${response.status}: ${response.statusText}`);
+            }
 
             const data = await response.json();
 
             if (data.success) {
                 Swal.fire({
                     title: '¡Aprobado!',
-                    text: 'El usuario ahora tiene el rol de marketing.',
+                    text: data.message || 'El usuario ahora tiene el rol de marketing.',
                     icon: 'success',
                     confirmButtonColor: '#10b981'
                 }).then(() => {
@@ -618,9 +603,10 @@ async function aprobarSolicitudMarketing(usuarioId) {
                 });
             }
         } catch (error) {
+            console.error('Error al aprobar solicitud:', error);
             Swal.fire({
                 title: 'Error',
-                text: 'Hubo un problema al aprobar la solicitud.',
+                text: error.message || 'Hubo un problema al aprobar la solicitud. Por favor, intenta nuevamente.',
                 icon: 'error',
                 confirmButtonColor: '#ef4444'
             });

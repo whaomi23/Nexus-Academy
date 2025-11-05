@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
@@ -71,6 +71,20 @@ class User extends Authenticatable
     }
 
     /**
+     * Obtener el nombre del rol formateado
+     */
+    public function getNombreRolAttribute()
+    {
+        $roles = [
+            'administrador' => 'Administrador',
+            'marketing' => 'Marketing',
+            'empleado' => 'Empleado',
+        ];
+
+        return $roles[$this->rol] ?? 'Empleado';
+    }
+
+    /**
      * Verificar si el usuario es administrador
      */
     public function isAdmin()
@@ -87,11 +101,11 @@ class User extends Authenticatable
     }
 
     /**
-     * Verificar si el usuario es usuario normal
+     * Verificar si el usuario es empleado
      */
-    public function isUsuario()
+    public function isEmpleado()
     {
-        return $this->rol === 'usuario' || empty($this->rol);
+        return $this->rol === 'empleado' || empty($this->rol);
     }
 
     /**
@@ -108,5 +122,13 @@ class User extends Authenticatable
     public function articulos()
     {
         return $this->hasMany(Articulo::class, 'autor_id');
+    }
+
+    /**
+     * Enviar notificación de verificación de email personalizada
+     */
+    public function sendEmailVerificationNotification()
+    {
+        $this->notify(new \App\Notifications\VerifyEmailKibi);
     }
 }

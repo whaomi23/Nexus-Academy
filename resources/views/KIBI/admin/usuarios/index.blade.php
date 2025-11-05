@@ -49,14 +49,12 @@
                            class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Tipo de Usuario</label>
-                    <select name="tipo" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Rol</label>
+                    <select name="rol" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
                         <option value="">Todos</option>
-                        @foreach($tiposUsuarios as $tipo)
-                            <option value="{{ $tipo->id }}" {{ request('tipo') == $tipo->id ? 'selected' : '' }}>
-                                {{ ucfirst($tipo->nombre) }}
-                            </option>
-                        @endforeach
+                        <option value="empleado" {{ request('rol') == 'empleado' ? 'selected' : '' }}>Empleado</option>
+                        <option value="marketing" {{ request('rol') == 'marketing' ? 'selected' : '' }}>Marketing</option>
+                        <option value="administrador" {{ request('rol') == 'administrador' ? 'selected' : '' }}>Administrador</option>
                     </select>
                 </div>
                 <div>
@@ -109,16 +107,16 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
-                                        @if($usuario->tipoUsuario)
-                                            @if($usuario->tipoUsuario->nombre == 'administrador') bg-red-100 text-red-800
-                                            @elseif($usuario->tipoUsuario->nombre == 'marketing') bg-purple-100 text-purple-800
-                                            @elseif($usuario->tipoUsuario->nombre == 'creador') bg-blue-100 text-blue-800
+                                        @if($usuario->rol)
+                                            @if($usuario->rol == 'administrador') bg-red-100 text-red-800
+                                            @elseif($usuario->rol == 'marketing') bg-purple-100 text-purple-800
+                                            @elseif($usuario->rol == 'empleado') bg-blue-100 text-blue-800
                                             @else bg-gray-100 text-gray-800
                                             @endif
                                         @else
                                             bg-gray-100 text-gray-800
                                         @endif">
-                                        {{ $usuario->tipoUsuario->nombre ?? 'Sin rol' }}
+                                        {{ $usuario->nombre_rol }}
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
@@ -142,25 +140,34 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                     <div class="flex items-center space-x-2">
-                                        <button onclick="editarRol({{ $usuario->id }}, '{{ $usuario->tipoUsuario->nombre ?? '' }}', {{ $usuario->tipo_usuario_id ?? 'null' }})" 
+                                        <button onclick="editarRol({{ $usuario->id }}, '{{ $usuario->rol ?? '' }}')" 
                                                 class="text-purple-600 hover:text-purple-900" title="Cambiar Rol">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                                             </svg>
                                         </button>
-                                        @if($usuario->solicitud_marketing == 'pendiente')
-                                            <button onclick="aprobarSolicitudMarketing({{ $usuario->id }})" 
-                                                    class="text-green-600 hover:text-green-900" title="Aprobar Solicitud">
+                                        @if($usuario->solicitud_marketing)
+                                            <button onclick="verDetallesSolicitud({{ $usuario->id }})" 
+                                                    class="text-blue-600 hover:text-blue-900" title="Ver Detalles de la Solicitud">
                                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                                                 </svg>
                                             </button>
-                                            <button onclick="rechazarSolicitudMarketing({{ $usuario->id }})" 
-                                                    class="text-red-600 hover:text-red-900" title="Rechazar Solicitud">
-                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                                                </svg>
-                                            </button>
+                                            @if($usuario->solicitud_marketing == 'pendiente')
+                                                <button onclick="aprobarSolicitudMarketing({{ $usuario->id }})" 
+                                                        class="text-green-600 hover:text-green-900" title="Aprobar Solicitud">
+                                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                                    </svg>
+                                                </button>
+                                                <button onclick="rechazarSolicitudMarketing({{ $usuario->id }})" 
+                                                        class="text-red-600 hover:text-red-900" title="Rechazar Solicitud">
+                                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                    </svg>
+                                                </button>
+                                            @endif
                                         @endif
                                         @if(!$usuario->isAdmin())
                                             <button onclick="toggleEstado({{ $usuario->id }}, '{{ $usuario->status }}')" 
@@ -206,17 +213,25 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-async function editarRol(usuarioId, rolActual, tipoUsuarioId) {
-    const { value: tipoNuevoId } = await Swal.fire({
+async function editarRol(usuarioId, rolActual) {
+    const roles = {
+        'empleado': 'Empleado',
+        'marketing': 'Marketing',
+        'administrador': 'Administrador'
+    };
+    
+    const rolActualFormateado = roles[rolActual] || 'Sin rol';
+    
+    const { value: nuevoRol } = await Swal.fire({
         title: 'Cambiar Rol de Usuario',
         html: `
             <div class="text-left">
-                <p class="text-sm text-gray-600 mb-4">Rol actual: <span class="font-semibold">${rolActual || 'Sin rol'}</span></p>
+                <p class="text-sm text-gray-600 mb-4">Rol actual: <span class="font-semibold">${rolActualFormateado}</span></p>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Nuevo Rol:</label>
-                <select id="tipo_usuario_id" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
-                    @foreach($tiposUsuarios as $tipo)
-                        <option value="{{ $tipo->id }}" ${tipoUsuarioId == {{ $tipo->id }} ? 'selected' : ''}>{{ ucfirst($tipo->nombre) }}</option>
-                    @endforeach
+                <select id="nuevo_rol" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    <option value="empleado" ${rolActual === 'empleado' ? 'selected' : ''}>Empleado</option>
+                    <option value="marketing" ${rolActual === 'marketing' ? 'selected' : ''}>Marketing</option>
+                    <option value="administrador" ${rolActual === 'administrador' ? 'selected' : ''}>Administrador</option>
                 </select>
             </div>
         `,
@@ -226,27 +241,39 @@ async function editarRol(usuarioId, rolActual, tipoUsuarioId) {
         confirmButtonColor: '#9333ea',
         cancelButtonColor: '#6b7280',
         preConfirm: () => {
-            return document.getElementById('tipo_usuario_id').value;
+            return document.getElementById('nuevo_rol').value;
         }
     });
 
-    if (tipoNuevoId) {
+    if (nuevoRol) {
         try {
             const response = await fetch(`{{ url('kibi/usuarios') }}/${usuarioId}/actualizar-rol`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
                 },
-                body: JSON.stringify({ tipo_usuario_id: tipoNuevoId })
+                body: JSON.stringify({ rol: nuevoRol })
             });
+
+            // Verificar si la respuesta es exitosa
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({
+                    success: false,
+                    message: `Error ${response.status}: ${response.statusText}`
+                }));
+                
+                throw new Error(errorData.message || `Error ${response.status}: ${response.statusText}`);
+            }
 
             const data = await response.json();
 
             if (data.success) {
                 Swal.fire({
                     title: '¡Actualizado!',
-                    text: data.message,
+                    text: data.message || 'Rol actualizado correctamente.',
                     icon: 'success',
                     confirmButtonColor: '#9333ea'
                 }).then(() => {
@@ -261,9 +288,10 @@ async function editarRol(usuarioId, rolActual, tipoUsuarioId) {
                 });
             }
         } catch (error) {
+            console.error('Error al actualizar rol:', error);
             Swal.fire({
                 title: 'Error',
-                text: 'Hubo un problema al actualizar el rol.',
+                text: error.message || 'Hubo un problema al actualizar el rol. Por favor, intenta nuevamente.',
                 icon: 'error',
                 confirmButtonColor: '#ef4444'
             });
@@ -290,17 +318,31 @@ async function aprobarSolicitudMarketing(usuarioId) {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
                 },
-                body: JSON.stringify({ comentario: comentario })
+                body: JSON.stringify({ 
+                    comentario: comentario || null 
+                })
             });
+
+            // Verificar si la respuesta es exitosa
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({
+                    success: false,
+                    message: `Error ${response.status}: ${response.statusText}`
+                }));
+                
+                throw new Error(errorData.message || `Error ${response.status}: ${response.statusText}`);
+            }
 
             const data = await response.json();
 
             if (data.success) {
                 Swal.fire({
                     title: '¡Aprobado!',
-                    text: 'El usuario ahora tiene el rol de marketing.',
+                    text: data.message || 'El usuario ahora tiene el rol de marketing.',
                     icon: 'success',
                     confirmButtonColor: '#10b981'
                 }).then(() => {
@@ -315,9 +357,10 @@ async function aprobarSolicitudMarketing(usuarioId) {
                 });
             }
         } catch (error) {
+            console.error('Error al aprobar solicitud:', error);
             Swal.fire({
                 title: 'Error',
-                text: 'Hubo un problema al aprobar la solicitud.',
+                text: error.message || 'Hubo un problema al aprobar la solicitud. Por favor, intenta nuevamente.',
                 icon: 'error',
                 confirmButtonColor: '#ef4444'
             });
@@ -349,17 +392,29 @@ async function rechazarSolicitudMarketing(usuarioId) {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
                 },
                 body: JSON.stringify({ motivo: motivo })
             });
+
+            // Verificar si la respuesta es exitosa
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({
+                    success: false,
+                    message: `Error ${response.status}: ${response.statusText}`
+                }));
+                
+                throw new Error(errorData.message || `Error ${response.status}: ${response.statusText}`);
+            }
 
             const data = await response.json();
 
             if (data.success) {
                 Swal.fire({
                     title: 'Rechazada',
-                    text: 'La solicitud ha sido rechazada.',
+                    text: data.message || 'La solicitud ha sido rechazada.',
                     icon: 'success',
                     confirmButtonColor: '#ef4444'
                 }).then(() => {
@@ -374,13 +429,124 @@ async function rechazarSolicitudMarketing(usuarioId) {
                 });
             }
         } catch (error) {
+            console.error('Error al rechazar solicitud:', error);
             Swal.fire({
                 title: 'Error',
-                text: 'Hubo un problema al rechazar la solicitud.',
+                text: error.message || 'Hubo un problema al rechazar la solicitud. Por favor, intenta nuevamente.',
                 icon: 'error',
                 confirmButtonColor: '#ef4444'
             });
         }
+    }
+}
+
+async function verDetallesSolicitud(usuarioId) {
+    try {
+        const response = await fetch(`{{ url('kibi/usuarios') }}/${usuarioId}/solicitud-marketing`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            }
+        });
+
+        const data = await response.json();
+
+        if (data.success && data.solicitud) {
+            const solicitud = data.solicitud;
+            const estado = solicitud.solicitud_marketing;
+            let estadoColor = '#6b7280';
+            let estadoIcon = 'info';
+            
+            if (estado === 'pendiente') {
+                estadoColor = '#f59e0b';
+                estadoIcon = 'warning';
+            } else if (estado === 'aprobada') {
+                estadoColor = '#10b981';
+                estadoIcon = 'success';
+            } else if (estado === 'rechazada') {
+                estadoColor = '#ef4444';
+                estadoIcon = 'error';
+            }
+
+            let html = `
+                <div class="text-left space-y-4">
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">Información del Usuario</h3>
+                        <div class="space-y-1 text-sm">
+                            <p><span class="font-medium">Nombre:</span> ${solicitud.usuario.name} ${solicitud.usuario.apellido_paterno || ''} ${solicitud.usuario.apellido_materno || ''}</p>
+                            <p><span class="font-medium">Email:</span> ${solicitud.usuario.email}</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">Estado de la Solicitud</h3>
+                        <p class="text-sm">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: ${estadoColor}20; color: ${estadoColor};">
+                                ${estado.charAt(0).toUpperCase() + estado.slice(1)}
+                            </span>
+                        </p>
+                        ${solicitud.created_at ? `<p class="text-xs text-gray-500 mt-2">Solicitado: ${solicitud.created_at}</p>` : ''}
+                        ${solicitud.updated_at ? `<p class="text-xs text-gray-500">Última actualización: ${solicitud.updated_at}</p>` : ''}
+                    </div>
+
+                    ${solicitud.motivo_solicitud_marketing ? `
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2">Motivo de la Solicitud</h3>
+                            <p class="text-sm text-gray-700 whitespace-pre-wrap">${solicitud.motivo_solicitud_marketing}</p>
+                        </div>
+                    ` : ''}
+
+                    ${solicitud.experiencia_solicitud_marketing ? `
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2">Experiencia</h3>
+                            <p class="text-sm text-gray-700 whitespace-pre-wrap">${solicitud.experiencia_solicitud_marketing}</p>
+                        </div>
+                    ` : ''}
+
+                    ${solicitud.comentario_solicitud_marketing ? `
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2">Comentario de Aprobación</h3>
+                            <p class="text-sm text-gray-700 whitespace-pre-wrap">${solicitud.comentario_solicitud_marketing}</p>
+                        </div>
+                    ` : ''}
+
+                    ${solicitud.motivo_rechazo_marketing ? `
+                        <div class="bg-red-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2">Motivo del Rechazo</h3>
+                            <p class="text-sm text-gray-700 whitespace-pre-wrap">${solicitud.motivo_rechazo_marketing}</p>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            await Swal.fire({
+                title: 'Detalles de la Solicitud de Marketing',
+                html: html,
+                width: '600px',
+                icon: estadoIcon,
+                confirmButtonColor: estadoColor,
+                confirmButtonText: 'Cerrar',
+                customClass: {
+                    popup: 'text-left'
+                }
+            });
+        } else {
+            Swal.fire({
+                title: 'Error',
+                text: data.message || 'No se pudo obtener la información de la solicitud.',
+                icon: 'error',
+                confirmButtonColor: '#ef4444'
+            });
+        }
+    } catch (error) {
+        Swal.fire({
+            title: 'Error',
+            text: 'Hubo un problema al cargar los detalles de la solicitud.',
+            icon: 'error',
+            confirmButtonColor: '#ef4444'
+        });
     }
 }
 

@@ -276,36 +276,67 @@ function uploadImageToServer(file, editor) {
     
     // Para artículos nuevos o cuando se necesita obtener categoría y título del formulario
     if (!articuloId) {
-        // Buscar en el modal de crear
+        // Buscar en el modal de crear primero
         const createForm = document.getElementById('createForm');
-        let categoriaCheckboxes = null;
-        let tituloInput = null;
+        let categoria = null;
+        let titulo = null;
         
         if (createForm) {
-            categoriaCheckboxes = createForm.querySelectorAll('input[name="categorias[]"]:checked');
-            tituloInput = createForm.querySelector('input[name="titulo"]');
-        }
-        
-        // Si no se encuentra en crear, buscar en el modal de editar
-        if (!categoriaCheckboxes || categoriaCheckboxes.length === 0) {
-            const editForm = document.getElementById('editForm');
-            if (editForm) {
-                categoriaCheckboxes = editForm.querySelectorAll('input[name="categorias[]"]:checked');
-                tituloInput = editForm.querySelector('input[name="titulo"]');
+            // Intentar obtener categorías del nuevo sistema de chips
+            if (typeof getSelectedCategories_create === 'function') {
+                const categorias = getSelectedCategories_create();
+                if (categorias && categorias.length > 0) {
+                    categoria = categorias[0];
+                }
+            }
+            
+            // Si no se encontró, intentar con checkboxes
+            if (!categoria) {
+                const categoriaCheckboxes = createForm.querySelectorAll('input[name="categorias[]"]:checked');
+                if (categoriaCheckboxes && categoriaCheckboxes.length > 0) {
+                    categoria = categoriaCheckboxes[0].value;
+                }
+            }
+            
+            const tituloInput = createForm.querySelector('input[name="titulo"]');
+            if (tituloInput) {
+                titulo = tituloInput.value;
             }
         }
         
-        console.log('Found categoriaCheckboxes:', categoriaCheckboxes ? categoriaCheckboxes.length : 0);
-        console.log('Found tituloInput:', tituloInput);
+        // Si no se encontró en crear, buscar en el modal de editar
+        if (!categoria || !titulo) {
+            const editForm = document.getElementById('editForm');
+            if (editForm) {
+                // Intentar obtener categorías del nuevo sistema de chips
+                if (!categoria && typeof getSelectedCategories_edit === 'function') {
+                    const categorias = getSelectedCategories_edit();
+                    if (categorias && categorias.length > 0) {
+                        categoria = categorias[0];
+                    }
+                }
+                
+                // Si no se encontró, intentar con checkboxes
+                if (!categoria) {
+                    const categoriaCheckboxes = editForm.querySelectorAll('input[name="categorias[]"]:checked');
+                    if (categoriaCheckboxes && categoriaCheckboxes.length > 0) {
+                        categoria = categoriaCheckboxes[0].value;
+                    }
+                }
+                
+                if (!titulo) {
+                    const tituloInput = editForm.querySelector('input[name="titulo"]');
+                    if (tituloInput) {
+                        titulo = tituloInput.value;
+                    }
+                }
+            }
+        }
         
-        if (categoriaCheckboxes && categoriaCheckboxes.length > 0 && tituloInput) {
-            // Tomar la primera categoría seleccionada
-            const categoria = categoriaCheckboxes[0].value;
-            const titulo = tituloInput.value || 'articulo';
-            
-            console.log('Selected categoria:', categoria);
-            console.log('Input titulo:', titulo);
-            
+        console.log('Found categoria:', categoria);
+        console.log('Found titulo:', titulo);
+        
+        if (categoria && titulo) {
             formData.append('categoria', categoria);
             formData.append('titulo', titulo);
             console.log('Using form data - categoria:', categoria, 'titulo:', titulo);
@@ -327,11 +358,21 @@ function uploadImageToServer(file, editor) {
         body: formData,
         headers: {
             'X-Requested-With': 'XMLHttpRequest',
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
         }
     })
     .then(response => {
         console.log('Upload response status:', response.status);
+        
+        // Si la respuesta no es exitosa, intentar obtener el mensaje de error
+        if (!response.ok) {
+            return response.json().then(errorData => {
+                throw new Error(errorData.error || errorData.message || `Error ${response.status}: ${response.statusText}`);
+            }).catch(() => {
+                throw new Error(`Error ${response.status}: ${response.statusText}`);
+            });
+        }
+        
         return response.json();
     })
     .then(data => {
@@ -340,14 +381,36 @@ function uploadImageToServer(file, editor) {
             // Insertar la imagen en el editor
             $(editor).summernote('insertImage', data.url);
             console.log('Image inserted successfully:', data.url);
+        } else if (data.url) {
+            // Si viene solo con url (sin success), también insertarla
+            $(editor).summernote('insertImage', data.url);
+            console.log('Image inserted successfully (legacy format):', data.url);
         } else {
             console.error('Error al subir imagen:', data);
-            showNotification('Error al subir la imagen: ' + (data.error || 'Error desconocido'), 'error');
+            const errorMessage = data.error || data.message || 'Error desconocido al subir la imagen';
+            
+            // Usar showNotification si está disponible, sino usar alert
+            if (typeof showNotification === 'function') {
+                showNotification('Error al subir la imagen: ' + errorMessage, 'error');
+            } else if (typeof window.showNotification === 'function') {
+                window.showNotification('Error al subir la imagen: ' + errorMessage, 'error');
+            } else {
+                alert('Error al subir la imagen: ' + errorMessage);
+            }
         }
     })
     .catch(error => {
         console.error('Error al subir imagen:', error);
-        showNotification('Error al subir la imagen', 'error');
+        const errorMessage = error.message || 'Error al subir la imagen. Por favor, verifica que el archivo sea una imagen válida y que no exceda 2MB.';
+        
+        // Usar showNotification si está disponible, sino usar alert
+        if (typeof showNotification === 'function') {
+            showNotification(errorMessage, 'error');
+        } else if (typeof window.showNotification === 'function') {
+            window.showNotification(errorMessage, 'error');
+        } else {
+            alert(errorMessage);
+        }
     });
 }
 

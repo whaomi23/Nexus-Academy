@@ -23,20 +23,58 @@ class KibiContactController extends Controller
     {
         $validated = $request->validate([
             'nombre' => ['required', 'string', 'max:255'],
+            'apellidos' => ['nullable', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'telefono' => ['nullable', 'string', 'max:20'],
-            'asunto' => ['required', 'string', 'max:255'],
-            'mensaje' => ['required', 'string', 'max:5000'],
+            'celular' => ['nullable', 'string', 'max:30'],
+            'telefono' => ['nullable', 'string', 'max:30'],
+            'institucion' => ['nullable', 'string', 'max:255'],
+            'puesto' => ['nullable', 'string', 'max:255'],
+            'ciudad' => ['nullable', 'string', 'max:255'],
+            'estado' => ['nullable', 'string', 'max:255'],
+            'sitio_web' => ['nullable', 'url', 'max:255'],
+            'whatsapp' => ['nullable'],
+            'email_contact' => ['nullable'],
             'tipo_solicitud' => ['required', 'in:experiencia_vr,demo'],
+            'mensaje' => ['nullable', 'string', 'max:5000'],
+            'terminos' => ['required'],
         ]);
+
+        // Generar asunto automáticamente desde tipo_solicitud si no se proporciona
+        $asunto = $request->input('asunto');
+        if (!$asunto) {
+            $asunto = $validated['tipo_solicitud'] === 'experiencia_vr' 
+                ? 'Solicitud de Experiencia VR' 
+                : 'Solicitud de Demo';
+        }
+
+        // Obtener teléfono (puede venir como celular o telefono)
+        $telefono = $validated['celular'] ?? $validated['telefono'] ?? null;
+
+        // Preparar información adicional
+        $informacionAdicional = [
+            'apellidos' => $validated['apellidos'] ?? null,
+            'institucion' => $validated['institucion'] ?? null,
+            'puesto' => $validated['puesto'] ?? null,
+            'ciudad' => $validated['ciudad'] ?? null,
+            'estado' => $validated['estado'] ?? null,
+            'sitio_web' => $validated['sitio_web'] ?? null,
+            'whatsapp' => isset($request->whatsapp) && $request->whatsapp == '1',
+            'email_contact' => isset($request->email_contact) && $request->email_contact == '1',
+        ];
+
+        // Limpiar valores null del array
+        $informacionAdicional = array_filter($informacionAdicional, function($value) {
+            return $value !== null && $value !== '';
+        });
 
         KibiContact::create([
             'nombre' => $validated['nombre'],
             'email' => $validated['email'],
-            'telefono' => $validated['telefono'] ?? null,
-            'asunto' => $validated['asunto'],
-            'mensaje' => $validated['mensaje'],
+            'telefono' => $telefono,
+            'asunto' => $asunto,
+            'mensaje' => $validated['mensaje'] ?? '',
             'tipo_solicitud' => $validated['tipo_solicitud'],
+            'informacion_adicional' => !empty($informacionAdicional) ? $informacionAdicional : null,
             'status' => 'pendiente',
         ]);
 

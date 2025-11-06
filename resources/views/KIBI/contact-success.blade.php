@@ -20,15 +20,11 @@
                 <span class="text-2xl font-bold tracking-wide">SoftLinkIA</span>
             </div>
             <nav class="flex space-x-6 text-sm font-medium mt-4 sm:mt-0 relative z-10">
-                <a href="{{ route('home') }}" class="hover:text-teal-300 transition-all duration-300 hover:scale-110 transform relative group">
+                <a href="{{ route('kibi.home') }}" class="hover:text-teal-300 transition-all duration-300 hover:scale-110 transform relative group">
                     <span>Inicio</span>
                     <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-teal-300 group-hover:w-full transition-all duration-300"></span>
                 </a>
-                <a href="{{ route('kibi.home') }}" class="hover:text-teal-300 transition-all duration-300 hover:scale-110 transform relative group">
-                    <span>KIBI</span>
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-teal-300 group-hover:w-full transition-all duration-300"></span>
-                </a>
-                <a href="#" class="hover:text-teal-300 transition-all duration-300 hover:scale-110 transform relative group">
+                <a href="{{ route('kibi.contact.show') }}" class="hover:text-teal-300 transition-all duration-300 hover:scale-110 transform relative group">
                     <span>Contacto</span>
                     <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-teal-300 group-hover:w-full transition-all duration-300"></span>
                 </a>
@@ -120,7 +116,7 @@
                     </span>
                     <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
                 </a>
-                <a href="{{ route('home') }}"
+                <a href="{{ route('kibi.home') }}"
                    class="group relative px-10 py-4 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-800 hover:to-gray-900 text-white font-semibold rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 text-center overflow-hidden">
                     <span class="relative z-10 flex items-center justify-center space-x-2">
                         <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -1,14 +1,43 @@
 <!-- Hero Section Moderno -->
 <section class="relative bg-[#018BB0] overflow-hidden min-h-screen flex items-center">
+    <style>
+        /* Animaciones de flotación para el hero (aplicadas a la imagen interna) */
+        @keyframes heroFloat1 {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px);
+            }
+            50% { 
+                transform: translateY(-25px) translateX(12px);
+            }
+        }
+        
+        @keyframes heroFloat2 {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px);
+            }
+            50% { 
+                transform: translateY(-22px) translateX(-12px);
+            }
+        }
+        
+        .hero-floating-pincel img {
+            animation: heroFloat1 6s ease-in-out infinite;
+        }
+        
+        .hero-floating-sombrero img {
+            animation: heroFloat2 7s ease-in-out infinite;
+        }
+    </style>
+    
     <!-- Elementos decorativos de fondo -->
     <div class="absolute inset-0">
         <!-- Pincel en posición superior izquierda (más abajo) -->
-        <div class="hidden md:block scroll-ornament" data-direction="right" data-distance="260" style="position: absolute; top: 80px; left: 16px; width: 400px; height: 400px; opacity: 0.9; transform: rotate(12deg); z-index: 0; will-change: transform, opacity;">
+        <div class="hidden md:block scroll-ornament hero-floating-pincel" data-direction="right" data-distance="260" style="position: absolute; top: 80px; left: 16px; width: 400px; height: 400px; opacity: 0.9; transform: rotate(12deg); z-index: 0; will-change: transform, opacity;">
             <img src="/kibbi-images/pincel.png" alt="Pincel" style="width: 100%; height: 100%; object-fit: contain;">
         </div>
         
         <!-- Sombrero de graduación en posición inferior derecha (más arriba) -->
-        <div class="hidden md:block scroll-ornament" data-direction="left" data-distance="260" style="position: absolute; bottom: 80px; right: 16px; width: 400px; height: 400px; opacity: 0.9; transform: rotate(-12deg); z-index: 0; will-change: transform, opacity;">
+        <div class="hidden md:block scroll-ornament hero-floating-sombrero" data-direction="left" data-distance="260" style="position: absolute; bottom: 80px; right: 16px; width: 400px; height: 400px; opacity: 0.9; transform: rotate(-12deg); z-index: 0; will-change: transform, opacity;">
             <img src="/kibbi-images/sombrero.png" alt="Sombrero de graduación" style="width: 100%; height: 100%; object-fit: contain;">
         </div>
     </div>

@@ -15,21 +15,105 @@
             transition: transform .35s ease;
         }
         .feature-hero-card:hover { transform: translateY(-8px) scale(1.03); }
+
+        /* Animaciones para imágenes decorativas educativas */
+        @keyframes float1-educational {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            33% { transform: translateY(-25px) translateX(15px) rotate(10deg); }
+            66% { transform: translateY(-10px) translateX(-12px) rotate(-8deg); }
+        }
+
+        @keyframes float2-educational {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) translateX(-18px) rotate(-12deg); }
+        }
+
+        @keyframes float3-educational {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) translateX(20px) rotate(8deg); }
+            75% { transform: translateY(-25px) translateX(-10px) rotate(-10deg); }
+        }
+
+        /* Animación de brillo/glow para educativas */
+        @keyframes decorativeGlow-educational {
+            0%, 100% { 
+                filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4)) brightness(1);
+            }
+            50% { 
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.7)) brightness(1.2);
+            }
+        }
+
+        /* Animación de parpadeo suave para educativas */
+        @keyframes decorativePulse-educational {
+            0%, 100% { 
+                opacity: 0.6;
+            }
+            50% { 
+                opacity: 0.85;
+            }
+        }
+
+        /* Rotación continua suave */
+        @keyframes decorativeRotate-educational {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .floating-decorative-image-educational {
+            will-change: transform, filter, opacity;
+            transition: transform 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-decorative-image-educational img {
+            animation: decorativeRotate-educational 20s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+
+        .floating-decorative-image-educational:hover {
+            transform: scale(1.15) !important;
+            animation: decorativeGlow-educational 1s ease-in-out infinite, decorativePulse-educational 1s ease-in-out infinite !important;
+        }
+        
+        .floating-decorative-image-educational:hover img {
+            filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.9));
+        }
+        
+        /* Diferentes velocidades de rotación para cada imagen */
+        .floating-decorative-image-educational:nth-of-type(1) img {
+            animation-duration: 25s;
+            animation-delay: 0s;
+        }
+        
+        .floating-decorative-image-educational:nth-of-type(2) img {
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+        
+        .floating-decorative-image-educational:nth-of-type(3) img {
+            animation-duration: 35s;
+            animation-delay: -10s;
+        }
     </style>
     
     <!-- Elementos decorativos de fondo -->
-    <div class="absolute inset-0">
-        <!-- Estrellas doradas -->
-        <div class="absolute top-5 right-10 w-48 h-48 opacity-80">
-            <img src="/kibbi-images/estrellas.png" alt="Estrellas" class="w-full h-full object-contain">
+    <div class="absolute inset-0 overflow-hidden">
+        <!-- Imágenes decorativas flotantes -->
+        <!-- Lápiz - Centro superior izquierda -->
+        <div class="absolute top-16 left-[8%] md:left-[10%] w-24 h-24 md:w-32 md:h-32 floating-decorative-image-educational z-10" style="animation: float1-educational 8s ease-in-out infinite, decorativeGlow-educational 3s ease-in-out infinite, decorativePulse-educational 4s ease-in-out infinite;">
+            <img src="/kibbi-images/lapiz.png" alt="Lápiz" class="w-full h-full object-contain drop-shadow-lg">
         </div>
         
-        <div class="absolute bottom-10 left-5 w-44 h-44 opacity-70">
-            <img src="/kibbi-images/estrellas.png" alt="Estrellas" class="w-full h-full object-contain">
+        <!-- Libro - Centro inferior derecha -->
+        <div class="absolute bottom-20 right-[12%] md:right-[15%] w-28 h-28 md:w-36 md:h-36 floating-decorative-image-educational z-10" style="animation: float2-educational 9s ease-in-out infinite, decorativeGlow-educational 3.5s ease-in-out infinite, decorativePulse-educational 4.5s ease-in-out infinite;">
+            <img src="/kibbi-images/libro.png" alt="Libro" class="w-full h-full object-contain drop-shadow-lg">
         </div>
         
-        <div class="absolute top-20 left-10 w-40 h-40 opacity-60">
-            <img src="/kibbi-images/estrellas.png" alt="Estrellas" class="w-full h-full object-contain">
+        <!-- Pincel - Centro superior derecha -->
+        <div class="absolute top-24 right-[8%] md:right-[10%] w-20 h-20 md:w-28 md:h-28 floating-decorative-image-educational z-10" style="animation: float3-educational 7s ease-in-out infinite, decorativeGlow-educational 3.2s ease-in-out infinite, decorativePulse-educational 4.2s ease-in-out infinite;">
+            <img src="/kibbi-images/pincel.png" alt="Pincel" class="w-full h-full object-contain drop-shadow-lg">
         </div>
     </div>
 

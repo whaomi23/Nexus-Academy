@@ -4,9 +4,30 @@
     <div class="absolute inset-0 bg-gradient-to-b from-[#70a241] via-[#b6b33b] to-[#F4C336]"></div>
     
     <!-- Elementos decorativos de fondo -->
-    <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute inset-0 overflow-hidden z-10">
         <div class="absolute top-20 left-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
         <div class="absolute bottom-20 right-20 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+        
+        <!-- Imágenes decorativas detrás del video -->
+        <!-- Ajedrez - Arriba izquierda -->
+        <div class="absolute top-16 left-4 md:left-8 w-20 h-20 md:w-28 md:h-28 floating-decorative-image" style="animation: float1 8s ease-in-out infinite, decorativeGlow 3s ease-in-out infinite, decorativePulse 4s ease-in-out infinite;">
+            <img src="/kibbi-images/ajedrez.png" alt="Ajedrez" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
+        
+        <!-- Matemáticas - Arriba derecha -->
+        <div class="absolute top-20 right-4 md:right-12 w-24 h-24 md:w-32 md:h-32 floating-decorative-image" style="animation: float2 9s ease-in-out infinite, decorativeGlow 3.5s ease-in-out infinite, decorativePulse 4.5s ease-in-out infinite;">
+            <img src="/kibbi-images/matematicas.png" alt="Matemáticas" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
+        
+        <!-- Música - Abajo derecha -->
+        <div class="absolute bottom-20 right-8 md:right-16 w-20 h-20 md:w-28 md:h-28 floating-decorative-image" style="animation: float3 7s ease-in-out infinite, decorativeGlow 3.2s ease-in-out infinite, decorativePulse 4.2s ease-in-out infinite;">
+            <img src="/kibbi-images/musica.png" alt="Música" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
+        
+        <!-- Arte - Abajo izquierda -->
+        <div class="absolute bottom-16 left-4 md:left-12 w-20 h-20 md:w-28 md:h-28 floating-decorative-image" style="animation: float4 8.5s ease-in-out infinite, decorativeGlow 3.3s ease-in-out infinite, decorativePulse 4.3s ease-in-out infinite;">
+            <img src="/kibbi-images/arte.png" alt="Arte" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
     </div>
 
     <style>
@@ -197,6 +218,98 @@
         @keyframes shine {
             0% { left: -100%; }
             100% { left: 100%; }
+        }
+
+        /* Animaciones para imágenes decorativas */
+        @keyframes float1 {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            33% { transform: translateY(-25px) translateX(15px) rotate(10deg); }
+            66% { transform: translateY(-10px) translateX(-12px) rotate(-8deg); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) translateX(-18px) rotate(-12deg); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) translateX(20px) rotate(8deg); }
+            75% { transform: translateY(-25px) translateX(-10px) rotate(-10deg); }
+        }
+
+        @keyframes float4 {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            33% { transform: translateY(-22px) translateX(-14px) rotate(-9deg); }
+            66% { transform: translateY(-12px) translateX(16px) rotate(11deg); }
+        }
+
+        /* Animación de brillo/glow (solo filter, no opacity) */
+        @keyframes decorativeGlow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3)) brightness(1);
+            }
+            50% { 
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.6)) brightness(1.2);
+            }
+        }
+
+        /* Animación de parpadeo suave (solo opacity para no conflictar con float) */
+        @keyframes decorativePulse {
+            0%, 100% { 
+                opacity: 0.5;
+            }
+            50% { 
+                opacity: 0.75;
+            }
+        }
+
+        /* Rotación continua suave */
+        @keyframes decorativeRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .floating-decorative-image {
+            will-change: transform, filter, opacity;
+            transition: transform 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-decorative-image img {
+            animation: decorativeRotate 20s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
+        }
+
+        .floating-decorative-image:hover {
+            transform: scale(1.15) !important;
+            animation: decorativeGlow 1s ease-in-out infinite, decorativePulse 1s ease-in-out infinite !important;
+        }
+        
+        .floating-decorative-image:hover img {
+            filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.8));
+        }
+        
+        /* Diferentes velocidades de rotación para cada imagen */
+        .floating-decorative-image:nth-child(1) img {
+            animation-duration: 25s;
+            animation-delay: 0s;
+        }
+        
+        .floating-decorative-image:nth-child(2) img {
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+        
+        .floating-decorative-image:nth-child(3) img {
+            animation-duration: 35s;
+            animation-delay: -10s;
+        }
+        
+        .floating-decorative-image:nth-child(4) img {
+            animation-duration: 28s;
+            animation-delay: -7s;
         }
     </style>
 

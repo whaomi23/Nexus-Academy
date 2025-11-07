@@ -1,5 +1,10 @@
 <!-- Sección Plataforma KIBI -->
 <section class="relative bg-[#018BB0] overflow-hidden py-20">
+    <!-- Google Fonts: Montserrat (similar a Gotham) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
         @keyframes kibiFloat {
             0%, 100% { transform: translateY(0) rotate(0deg); }
@@ -40,12 +45,12 @@
             <!-- Contenido de texto -->
             <div class="order-1 lg:order-2 space-y-8">
                 <!-- Título principal -->
-                <h2 class="text-4xl lg:text-5xl font-bold text-white leading-tight" style="font-family: 'Piala', sans-serif; font-style: normal;">
+                <h2 class="text-4xl lg:text-5xl font-bold text-white leading-tight" style="font-family: 'Piala', sans-serif; font-weight: 400; font-style: normal;">
                     KIBI es la plataforma que está revolucionando la gestión escolar en instituciones privadas de educación básica.
                 </h2>
 
                 <!-- Párrafos descriptivos -->
-                <div class="space-y-6 text-lg text-white opacity-90" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <div class="space-y-6 text-lg text-white opacity-90" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">
                     <p>
                         Con un sistema integral, fácil de usar y totalmente digital, KIBI transforma la manera en que las escuelas organizan, enseñan y se comunican.
                     </p>

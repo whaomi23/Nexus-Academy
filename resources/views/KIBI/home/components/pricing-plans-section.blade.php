@@ -14,6 +14,35 @@
             <div class="absolute top-1/4 left-0 w-full h-px bg-white"></div>
             <div class="absolute bottom-1/4 left-0 w-full h-px bg-white"></div>
         </div>
+        
+        <!-- Imágenes decorativas flotantes -->
+        <!-- IZQUIERDA: 2 imágenes -->
+        <!-- Ciencias - Arriba izquierda -->
+        <div class="absolute top-24 left-4 md:left-8 lg:left-12 w-20 h-20 md:w-28 md:h-28 floating-decorative-image-pricing z-10" style="animation: float1-pricing 8s ease-in-out infinite, decorativeGlow-pricing 3s ease-in-out infinite, decorativePulse-pricing 4s ease-in-out infinite;">
+            <img src="/kibbi-images/ciencias.png" alt="Ciencias" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
+        
+        <!-- Español - Abajo izquierda -->
+        <div class="absolute bottom-24 left-4 md:left-8 lg:left-12 w-20 h-20 md:w-28 md:h-28 floating-decorative-image-pricing z-10" style="animation: float3-pricing 7s ease-in-out infinite, decorativeGlow-pricing 3.2s ease-in-out infinite, decorativePulse-pricing 4.2s ease-in-out infinite;">
+            <img src="/kibbi-images/espanol.png" alt="Español" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
+        
+        <!-- DERECHA: 2 imágenes -->
+        <!-- Historia - Arriba derecha -->
+        <div class="absolute top-24 right-4 md:right-8 lg:right-12 w-24 h-24 md:w-32 md:h-32 floating-decorative-image-pricing z-10" style="animation: float2-pricing 9s ease-in-out infinite, decorativeGlow-pricing 3.5s ease-in-out infinite, decorativePulse-pricing 4.5s ease-in-out infinite;">
+            <img src="/kibbi-images/historia.png" alt="Historia" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
+        
+        <!-- Geografía - Abajo derecha -->
+        <div class="absolute bottom-24 right-4 md:right-8 lg:right-12 w-20 h-20 md:w-28 md:h-28 floating-decorative-image-pricing z-10" style="animation: float4-pricing 8.5s ease-in-out infinite, decorativeGlow-pricing 3.3s ease-in-out infinite, decorativePulse-pricing 4.3s ease-in-out infinite;">
+            <img src="/kibbi-images/geografia.png" alt="Geografía" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
+        
+        <!-- CENTRO: 1 imagen entre las tarjetas -->
+        <!-- Foto - Centro entre tarjetas -->
+        <div class="absolute top-[48%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 md:w-28 md:h-28 floating-decorative-image-pricing z-10" style="animation: float5-pricing 7.5s ease-in-out infinite, decorativeGlow-pricing 3.4s ease-in-out infinite, decorativePulse-pricing 4.4s ease-in-out infinite;">
+            <img src="/kibbi-images/foto.png" alt="Fotografía" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
     </div>
 
     <style>
@@ -520,6 +549,109 @@
             .ultimate-header::after {
                 display: none;
             }
+        }
+
+        /* Animaciones para imágenes decorativas de planes */
+        @keyframes float1-pricing {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            33% { transform: translateY(-25px) translateX(15px) rotate(10deg); }
+            66% { transform: translateY(-10px) translateX(-12px) rotate(-8deg); }
+        }
+
+        @keyframes float2-pricing {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) translateX(-18px) rotate(-12deg); }
+        }
+
+        @keyframes float3-pricing {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) translateX(20px) rotate(8deg); }
+            75% { transform: translateY(-25px) translateX(-10px) rotate(-10deg); }
+        }
+
+        @keyframes float4-pricing {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            33% { transform: translateY(-22px) translateX(-14px) rotate(-9deg); }
+            66% { transform: translateY(-12px) translateX(16px) rotate(11deg); }
+        }
+
+        @keyframes float5-pricing {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            40% { transform: translateY(-24px) translateX(18px) rotate(12deg); }
+            80% { transform: translateY(-14px) translateX(-15px) rotate(-9deg); }
+        }
+
+        /* Animación de brillo/glow para planes */
+        @keyframes decorativeGlow-pricing {
+            0%, 100% { 
+                filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4)) brightness(1);
+            }
+            50% { 
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.7)) brightness(1.2);
+            }
+        }
+
+        /* Animación de parpadeo suave para planes */
+        @keyframes decorativePulse-pricing {
+            0%, 100% { 
+                opacity: 0.5;
+            }
+            50% { 
+                opacity: 0.75;
+            }
+        }
+
+        /* Rotación continua suave */
+        @keyframes decorativeRotate-pricing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .floating-decorative-image-pricing {
+            will-change: transform, filter, opacity;
+            transition: transform 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-decorative-image-pricing img {
+            animation: decorativeRotate-pricing 20s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+
+        .floating-decorative-image-pricing:hover {
+            transform: scale(1.15) !important;
+            animation: decorativeGlow-pricing 1s ease-in-out infinite, decorativePulse-pricing 1s ease-in-out infinite !important;
+        }
+        
+        .floating-decorative-image-pricing:hover img {
+            filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.9));
+        }
+        
+        /* Diferentes velocidades de rotación para cada imagen */
+        .floating-decorative-image-pricing:nth-of-type(1) img {
+            animation-duration: 25s;
+            animation-delay: 0s;
+        }
+        
+        .floating-decorative-image-pricing:nth-of-type(2) img {
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+        
+        .floating-decorative-image-pricing:nth-of-type(3) img {
+            animation-duration: 35s;
+            animation-delay: -10s;
+        }
+        
+        .floating-decorative-image-pricing:nth-of-type(4) img {
+            animation-duration: 28s;
+            animation-delay: -7s;
+        }
+        
+        .floating-decorative-image-pricing:nth-of-type(5) img {
+            animation-duration: 32s;
+            animation-delay: -12s;
         }
     </style>
 

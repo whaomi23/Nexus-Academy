@@ -18,12 +18,16 @@ class KibiContact extends Model
         'tipo_solicitud',
         'status',
         'contacted_at',
+        'demo_programada',
         'informacion_adicional',
+        'notas',
     ];
 
     protected $casts = [
         'contacted_at' => 'datetime',
+        'demo_programada' => 'datetime',
         'informacion_adicional' => 'array',
+        'notas' => 'array',
     ];
 
     /**

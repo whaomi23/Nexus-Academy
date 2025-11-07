@@ -568,6 +568,9 @@
             const formData = new FormData(this);
             // Asegurarnos de enviar el número en formato internacional esperado por el backend
             formData.set('celular', internationalNumber);
+            // Asegurar que el token CSRF esté incluido en el FormData
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+            formData.set('_token', csrfToken);
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
 
@@ -591,6 +594,26 @@
                 }
             })
             .then(response => {
+                // Si la respuesta no es exitosa, manejar el error
+                if (!response.ok) {
+                    // Si es un error 419 (CSRF token mismatch), recargar la página
+                    if (response.status === 419) {
+                        Swal.fire({
+                            title: 'Sesión Expirada',
+                            text: 'Tu sesión ha expirado. Por favor, recarga la página e intenta de nuevo.',
+                            icon: 'warning',
+                            confirmButtonColor: '#02AFC9',
+                            confirmButtonText: 'Recargar Página'
+                        }).then(() => {
+                            window.location.reload();
+                        });
+                        return;
+                    }
+                    // Para otros errores, intentar parsear como JSON o devolver error genérico
+                    return response.json().catch(() => {
+                        throw new Error(`Error del servidor (${response.status}). Por favor, inténtalo de nuevo.`);
+                    });
+                }
                 // Verificar si la respuesta es JSON
                 const contentType = response.headers.get('content-type');
                 if (!contentType || !contentType.includes('application/json')) {

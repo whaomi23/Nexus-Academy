@@ -376,13 +376,24 @@
             </div>
 
             <!-- Paginación mejorada -->
-            @if($contactos->hasPages())
-                <div class="px-6 py-4 bg-gradient-to-r from-gray-50 to-blue-50 border-t border-gray-200">
-                    <div class="flex items-center justify-center">
-                        {{ $contactos->appends(request()->query())->links() }}
+            <div class="px-6 py-4 bg-gradient-to-r from-gray-50 to-blue-50 border-t border-gray-200">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-sm text-gray-600">
+                        Mostrando 
+                        <span class="font-semibold text-gray-900">{{ $contactos->firstItem() ?? 0 }}</span>
+                        a 
+                        <span class="font-semibold text-gray-900">{{ $contactos->lastItem() ?? 0 }}</span>
+                        de 
+                        <span class="font-semibold text-gray-900">{{ $contactos->total() }}</span>
+                        contactos
                     </div>
+                    @if($contactos->hasPages())
+                        <div class="flex items-center justify-center">
+                            {{ $contactos->appends(request()->query())->links('pagination.tailwind') }}
+                        </div>
+                    @endif
                 </div>
-            @endif
+            </div>
         </div>
     </div>
 </section>

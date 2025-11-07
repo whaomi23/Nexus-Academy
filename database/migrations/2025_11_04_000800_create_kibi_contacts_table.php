@@ -18,8 +18,9 @@ return new class extends Migration
             $table->string('telefono', 20)->nullable();
             $table->string('asunto');
             $table->text('mensaje');
-            $table->enum('status', ['pendiente', 'contactado', 'resuelto', 'rechazado'])->default('pendiente');
+            $table->enum('status', ['nuevo', 'pendiente', 'contactado', 'interesado', 'no_interesado', 'convertido', 'resuelto', 'rechazado'])->default('nuevo');
             $table->timestamp('contacted_at')->nullable();
+            $table->text('notas')->nullable();
             $table->timestamps();
         });
     }

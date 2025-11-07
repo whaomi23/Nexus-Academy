@@ -169,28 +169,7 @@
 
 <section class="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Mensajes de Éxito/Error -->
-        @if(session('success'))
-        <div class="mb-6 bg-green-50 border-l-4 border-green-500 rounded-lg p-4 shadow-lg animate-fadeIn">
-            <div class="flex items-center">
-                <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <p class="text-green-700 font-semibold">{{ session('success') }}</p>
-            </div>
-        </div>
-        @endif
-
-        @if(session('error'))
-        <div class="mb-6 bg-red-50 border-l-4 border-red-500 rounded-lg p-4 shadow-lg animate-fadeIn">
-            <div class="flex items-center">
-                <svg class="w-6 h-6 text-red-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <p class="text-red-700 font-semibold">{{ session('error') }}</p>
-            </div>
-        </div>
-        @endif
+        <!-- Los mensajes de éxito/error se mostrarán con SweetAlert2 -->
 
         <!-- Header con Avatar y Info Principal -->
         <div class="bg-gradient-to-br from-white via-blue-50/40 to-purple-50/40 rounded-2xl shadow-2xl p-8 mb-8 border-2 border-blue-100 relative overflow-hidden">
@@ -546,15 +525,37 @@
                     <!-- Progreso del Pipeline Mejorado -->
                     <div class="mb-8">
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                            <div class="flex flex-col items-center p-4 bg-white rounded-xl border-2 {{ $contacto->status == 'nuevo' || $contacto->status == 'contactado' || $contacto->status == 'interesado' || $contacto->status == 'convertido' ? 'border-green-500' : 'border-gray-200' }} hover:shadow-lg transition-all">
+                            <div class="flex flex-col items-center p-4 bg-white rounded-xl border-2 border-green-500 hover:shadow-lg transition-all">
                                 <div class="w-4 h-4 bg-green-500 rounded-full mb-2 animate-pulse-slow"></div>
                                 <span class="text-xs font-semibold text-center text-gray-700">Lead Calificado</span>
                                 <span class="text-xs text-gray-500 mt-1">Completado</span>
                             </div>
-                            <div class="flex flex-col items-center p-4 bg-white rounded-xl border-2 {{ $contacto->status == 'contactado' || $contacto->status == 'interesado' || $contacto->status == 'convertido' ? 'border-yellow-500' : 'border-gray-200' }} hover:shadow-lg transition-all">
-                                <div class="w-4 h-4 {{ $contacto->status == 'contactado' || $contacto->status == 'interesado' || $contacto->status == 'convertido' ? 'bg-yellow-500 animate-pulse-slow' : 'bg-gray-300' }} rounded-full mb-2"></div>
+                            @php
+                                $demoCompletada = false;
+                                $fechaDemoTimestamp = null;
+                                if($contacto->demo_programada) {
+                                    // Parsear la fecha y comparar directamente
+                                    $fechaDemo = \Carbon\Carbon::parse($contacto->demo_programada);
+                                    $ahora = \Carbon\Carbon::now();
+                                    // Verificar si la fecha de demo ya pasó
+                                    $demoCompletada = $fechaDemo->lte($ahora);
+                                    // Guardar timestamp para JavaScript
+                                    $fechaDemoTimestamp = $fechaDemo->timestamp * 1000; // Convertir a milisegundos para JavaScript
+                                }
+                            @endphp
+                            <div id="demo-programada-card" class="flex flex-col items-center p-4 bg-white rounded-xl border-2 {{ $demoCompletada ? 'border-yellow-500' : ($contacto->demo_programada ? 'border-yellow-300' : 'border-gray-200') }} hover:shadow-lg transition-all" 
+                                 @if($contacto->demo_programada) data-demo-timestamp="{{ $fechaDemoTimestamp }}" @endif>
+                                <div id="demo-indicator" class="w-4 h-4 {{ $demoCompletada ? 'bg-yellow-500 animate-pulse-slow' : ($contacto->demo_programada ? 'bg-yellow-300' : 'bg-gray-300') }} rounded-full mb-2"></div>
                                 <span class="text-xs font-semibold text-center text-gray-700">Demo Programada</span>
-                                <span class="text-xs text-gray-500 mt-1">{{ $contacto->status == 'contactado' || $contacto->status == 'interesado' || $contacto->status == 'convertido' ? 'Completado' : 'Pendiente' }}</span>
+                                @if($contacto->demo_programada)
+                                    @php
+                                        $fechaDemoFormato = \Carbon\Carbon::parse($contacto->demo_programada)->timezone('America/Mexico_City')->format('d/m/Y H:i');
+                                    @endphp
+                                    <span id="demo-fecha" class="text-xs text-yellow-600 mt-1 font-semibold">{{ $fechaDemoFormato }}</span>
+                                    <span id="demo-estado" class="text-xs {{ $demoCompletada ? 'text-green-600 font-semibold' : 'text-orange-500' }} mt-1">{{ $demoCompletada ? '✓ Completada' : 'Programada' }}</span>
+                                @else
+                                    <span class="text-xs text-gray-500 mt-1">Pendiente</span>
+                                @endif
                             </div>
                             <div class="flex flex-col items-center p-4 bg-white rounded-xl border-2 {{ $contacto->status == 'interesado' || $contacto->status == 'convertido' ? 'border-purple-500' : 'border-gray-200' }} hover:shadow-lg transition-all">
                                 <div class="w-4 h-4 {{ $contacto->status == 'interesado' || $contacto->status == 'convertido' ? 'bg-purple-500 animate-pulse-slow' : 'bg-gray-300' }} rounded-full mb-2"></div>
@@ -573,26 +574,44 @@
                             @php
                                 $progress = 25;
                                 $progressColor = 'from-blue-500 to-blue-600';
-                                if($contacto->status == 'contactado') {
-                                    $progress = 50;
-                                    $progressColor = 'from-yellow-500 to-yellow-600';
-                                } elseif($contacto->status == 'interesado') {
+                                
+                                // Si hay fecha de demo programada Y ya pasó la fecha/hora, avanzar a 50%
+                                if($contacto->demo_programada) {
+                                    // Parsear la fecha y comparar directamente (ambas en UTC)
+                                    $fechaDemo = \Carbon\Carbon::parse($contacto->demo_programada);
+                                    $ahora = \Carbon\Carbon::now();
+                                    
+                                    // Solo avanzar si la fecha de demo ya pasó (menor o igual a ahora)
+                                    if($fechaDemo->lte($ahora)) {
+                                        $progress = 50;
+                                        $progressColor = 'from-yellow-500 to-yellow-600';
+                                    }
+                                }
+                                
+                                // Si el status es 'interesado', avanzar a 75%
+                                if($contacto->status == 'interesado') {
                                     $progress = 75;
                                     $progressColor = 'from-purple-500 to-purple-600';
-                                } elseif($contacto->status == 'convertido') {
+                                }
+                                
+                                // Si el status es 'convertido', completar al 100%
+                                if($contacto->status == 'convertido') {
                                     $progress = 100;
                                     $progressColor = 'from-green-500 to-green-600';
                                 }
                             @endphp
-                            <div class="bg-gradient-to-r {{ $progressColor }} h-4 rounded-full transition-all duration-1000 ease-out relative" style="width: {{ $progress }}%">
+                            <div id="progress-bar-fill" class="bg-gradient-to-r {{ $progressColor }} h-4 rounded-full transition-all duration-1000 ease-out relative" style="width: {{ $progress }}%" 
+                                 data-progress="{{ $progress }}" 
+                                 data-status="{{ $contacto->status }}"
+                                 @if($contacto->demo_programada) data-demo-timestamp="{{ $fechaDemoTimestamp }}" @endif>
                                 <div class="absolute inset-0 bg-white opacity-20 animate-pulse-slow"></div>
                             </div>
                         </div>
                         <div class="flex items-center justify-between mt-3">
-                            <p class="text-sm font-semibold text-gray-700">{{ $progress }}% completado</p>
+                            <p id="progress-text" class="text-sm font-semibold text-gray-700">{{ $progress }}% completado</p>
                             <div class="flex items-center space-x-1">
                                 @for($i = 1; $i <= 4; $i++)
-                                    <div class="w-2 h-2 rounded-full {{ ($i * 25) <= $progress ? 'bg-green-500' : 'bg-gray-300' }} transition-colors"></div>
+                                    <div id="progress-dot-{{ $i }}" class="w-2 h-2 rounded-full {{ ($i * 25) <= $progress ? 'bg-green-500' : 'bg-gray-300' }} transition-colors"></div>
                                 @endfor
                             </div>
                         </div>
@@ -964,11 +983,58 @@
                         </div>
                     </div>
 
-                    @if($contacto->notas)
-                        <div class="bg-gradient-to-r from-gray-50 to-blue-50 rounded-xl p-6 border border-gray-200">
-                            <div class="prose max-w-none">
-                                <p class="text-gray-700 whitespace-pre-line leading-relaxed">{{ $contacto->notas }}</p>
-                            </div>
+                    @php
+                        // Manejar compatibilidad hacia atrás: si notas es un string, convertirlo a array
+                        $notas = $contacto->notas;
+                        if (is_string($notas) && !empty($notas)) {
+                            $notas = [[
+                                'texto' => $notas,
+                                'fecha' => $contacto->created_at->toDateTimeString(),
+                                'usuario' => 'Sistema',
+                            ]];
+                        } elseif (!is_array($notas)) {
+                            $notas = [];
+                        }
+                    @endphp
+
+                    @if(count($notas) > 0)
+                        <div class="space-y-4">
+                            @foreach($notas as $index => $nota)
+                                @php
+                                    // Manejar diferentes formatos de notas
+                                    if (is_string($nota)) {
+                                        $fechaNota = $contacto->created_at->setTimezone('America/Mexico_City');
+                                        $usuarioNota = 'Sistema';
+                                        $textoNota = $nota;
+                                    } else {
+                                        $fechaNota = isset($nota['fecha']) 
+                                            ? \Carbon\Carbon::parse($nota['fecha'])->setTimezone('America/Mexico_City')
+                                            : ($contacto->created_at ?? \Carbon\Carbon::now())->setTimezone('America/Mexico_City');
+                                        $usuarioNota = $nota['usuario'] ?? 'Sistema';
+                                        $textoNota = $nota['texto'] ?? '';
+                                    }
+                                @endphp
+                                @if(!empty($textoNota))
+                                <div class="bg-gradient-to-r from-gray-50 to-blue-50 rounded-xl p-6 border border-gray-200 hover:shadow-md transition-shadow">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-sm">
+                                                {{ strtoupper(substr($usuarioNota, 0, 1)) }}
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-semibold text-gray-800">{{ $usuarioNota }}</p>
+                                                <p class="text-xs text-gray-500">
+                                                    {{ $fechaNota->format('d/m/Y') }} a las {{ $fechaNota->format('H:i') }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="prose max-w-none">
+                                        <p class="text-gray-700 whitespace-pre-line leading-relaxed">{{ $textoNota }}</p>
+                                    </div>
+                                </div>
+                                @endif
+                            @endforeach
                         </div>
                     @else
                         <div class="text-center py-8">
@@ -1007,7 +1073,7 @@
                     </div>
 
                     <!-- Cambiar Status -->
-                    <form method="POST" action="{{ route('kibi.contacts.update-status', $contacto) }}" class="bg-white rounded-xl p-4 border-2 border-gray-200">
+                    <form id="update-status-form" method="POST" action="{{ route('kibi.contacts.update-status', $contacto) }}" class="bg-white rounded-xl p-4 border-2 border-gray-200">
                         @csrf
                         <div class="space-y-4">
                             <div>
@@ -1027,13 +1093,24 @@
                             </div>
                             <div>
                                 <label class="block text-sm font-bold text-gray-800 mb-2 flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                    Fecha de Demo Programada
+                                </label>
+                                <input type="datetime-local" id="demo_programada" name="demo_programada" 
+                                       value="{{ old('demo_programada', $contacto->demo_programada ? $contacto->demo_programada->format('Y-m-d\TH:i') : '') }}"
+                                       class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-white font-semibold shadow-sm hover:border-green-400 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-800 mb-2 flex items-center">
                                     <svg class="w-4 h-4 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                                     </svg>
                                     Agregar Notas
                                 </label>
-                                <textarea name="notas" rows="4" placeholder="Escribe tus notas de seguimiento aquí..."
-                                          class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 resize-none shadow-sm hover:border-purple-400 transition-colors"></textarea>
+                                <textarea id="notas-textarea" name="notas" rows="4" placeholder="Escribe tus notas de seguimiento aquí..."
+                                          class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 resize-none shadow-sm hover:border-purple-400 transition-colors">{{ old('notas') }}</textarea>
                             </div>
                             <button type="submit" class="w-full px-6 py-4 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 hover:from-blue-700 hover:via-purple-700 hover:to-blue-700 text-white rounded-xl transition-all duration-300 font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
                                 <span class="flex items-center justify-center">
@@ -1204,20 +1281,315 @@
                         </div>
                     </div>
 
-                    <form method="POST" action="{{ route('kibi.contacts.destroy', $contacto) }}"
-                          onsubmit="return confirm('⚠️ ¿Estás seguro de eliminar este contacto?\n\nEsta acción NO se puede deshacer y se perderá toda la información relacionada.')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="w-full flex items-center justify-center px-6 py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white rounded-xl transition-all duration-300 font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                            </svg>
-                            Eliminar Contacto
-                        </button>
-                    </form>
+                    <button type="button"
+                            onclick="confirmDelete({{ $contacto->id }}, {{ json_encode($contacto->nombre_completo) }}, {{ json_encode($contacto->email) }})"
+                            class="w-full flex items-center justify-center px-6 py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white rounded-xl transition-all duration-300 font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                        Eliminar Contacto
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+<!-- El modal de eliminación ahora se maneja con SweetAlert2 -->
+
+@push('scripts')
+<script>
+    // Mostrar mensajes de sesión con SweetAlert2 al cargar la página
+    @if(session('success'))
+        Swal.fire({
+            title: '¡Éxito!',
+            text: '{{ session('success') }}',
+            icon: 'success',
+            confirmButtonColor: '#02AFC9',
+            confirmButtonText: 'Perfecto',
+            background: '#ffffff',
+            customClass: {
+                popup: 'rounded-2xl shadow-2xl',
+                title: 'text-2xl font-bold text-gray-800',
+                content: 'text-gray-600',
+                confirmButton: 'px-6 py-3 rounded-lg font-semibold'
+            }
+        });
+    @endif
+
+    @if(session('error'))
+        Swal.fire({
+            title: 'Error',
+            text: '{{ session('error') }}',
+            icon: 'error',
+            confirmButtonColor: '#EF4444',
+            confirmButtonText: 'Entendido',
+            background: '#ffffff',
+            customClass: {
+                popup: 'rounded-2xl shadow-2xl',
+                title: 'text-2xl font-bold text-gray-800',
+                content: 'text-gray-600',
+                confirmButton: 'px-6 py-3 rounded-lg font-semibold'
+            }
+        });
+    @endif
+
+    function confirmDelete(contactId, contactName, contactEmail) {
+        Swal.fire({
+            title: '¿Eliminar Contacto?',
+            html: `
+                <div class="text-left">
+                    <p class="mb-4 text-gray-600">Esta acción no se puede deshacer. Se eliminará permanentemente el contacto:</p>
+                    <div class="bg-red-50 border-2 border-red-200 rounded-xl p-4">
+                        <p class="font-semibold text-gray-900 mb-1">${contactName}</p>
+                        <p class="text-sm text-gray-600">${contactEmail}</p>
+                    </div>
+                </div>
+            `,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#EF4444',
+            cancelButtonColor: '#6B7280',
+            confirmButtonText: 'Sí, Eliminar',
+            cancelButtonText: 'Cancelar',
+            background: '#ffffff',
+            customClass: {
+                popup: 'rounded-2xl shadow-2xl',
+                title: 'text-2xl font-bold text-gray-800',
+                content: 'text-gray-600',
+                confirmButton: 'px-6 py-3 rounded-lg font-semibold',
+                cancelButton: 'px-6 py-3 rounded-lg font-semibold'
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Crear formulario para enviar la petición DELETE
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '{{ route("kibi.contacts.destroy", ":id") }}'.replace(':id', contactId);
+                
+                // Agregar CSRF token
+                const csrfInput = document.createElement('input');
+                csrfInput.type = 'hidden';
+                csrfInput.name = '_token';
+                csrfInput.value = '{{ csrf_token() }}';
+                form.appendChild(csrfInput);
+                
+                // Agregar método DELETE
+                const methodInput = document.createElement('input');
+                methodInput.type = 'hidden';
+                methodInput.name = '_method';
+                methodInput.value = 'DELETE';
+                form.appendChild(methodInput);
+                
+                // Agregar al body y enviar
+                document.body.appendChild(form);
+                form.submit();
+            }
+        });
+    }
+
+    // Manejar el envío del formulario de actualización de status
+    document.getElementById('update-status-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const form = this;
+        const formData = new FormData(form);
+        const notasTextarea = document.getElementById('notas-textarea');
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton.innerHTML;
+        
+        // Deshabilitar el botón y mostrar estado de carga
+        submitButton.disabled = true;
+        submitButton.innerHTML = `
+            <span class="flex items-center justify-center">
+                <svg class="animate-spin w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Actualizando...
+            </span>
+        `;
+
+        // Enviar formulario vía AJAX
+        fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Error al actualizar el status');
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                // Limpiar el campo de notas después de enviar exitosamente
+                notasTextarea.value = '';
+                
+                // Restaurar el botón
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalButtonText;
+                
+                // Mostrar SweetAlert2 de éxito
+                Swal.fire({
+                    title: '¡Éxito!',
+                    text: data.message || 'Estado actualizado correctamente',
+                    icon: 'success',
+                    confirmButtonColor: '#02AFC9',
+                    confirmButtonText: 'Perfecto',
+                    background: '#ffffff',
+                    customClass: {
+                        popup: 'rounded-2xl shadow-2xl',
+                        title: 'text-2xl font-bold text-gray-800',
+                        content: 'text-gray-600',
+                        confirmButton: 'px-6 py-3 rounded-lg font-semibold'
+                    }
+                }).then(() => {
+                    // Recargar la página para mostrar los cambios
+                    window.location.reload();
+                });
+            } else {
+                throw new Error(data.message || 'Error al actualizar el status');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            
+            // Restaurar el botón
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalButtonText;
+            
+            // Mostrar mensaje de error con SweetAlert2
+            Swal.fire({
+                title: 'Error',
+                text: error.message || 'Hubo un problema al actualizar el status. Por favor, inténtalo de nuevo.',
+                icon: 'error',
+                confirmButtonColor: '#EF4444',
+                confirmButtonText: 'Entendido',
+                background: '#ffffff',
+                customClass: {
+                    popup: 'rounded-2xl shadow-2xl',
+                    title: 'text-2xl font-bold text-gray-800',
+                    content: 'text-gray-600',
+                    confirmButton: 'px-6 py-3 rounded-lg font-semibold'
+                }
+            });
+        });
+    });
+
+    // Función para actualizar el progreso cuando la fecha de demo haya pasado
+    function actualizarProgresoDemo() {
+        const progressBar = document.getElementById('progress-bar-fill');
+        const demoCard = document.getElementById('demo-programada-card');
+        const demoIndicator = document.getElementById('demo-indicator');
+        const demoEstado = document.getElementById('demo-estado');
+        const progressText = document.getElementById('progress-text');
+        
+        if (!progressBar) return;
+        
+        const demoTimestamp = progressBar.getAttribute('data-demo-timestamp');
+        const currentProgress = parseInt(progressBar.getAttribute('data-progress')) || 25;
+        const status = progressBar.getAttribute('data-status');
+        
+        // Si no hay fecha de demo programada, no hacer nada
+        if (!demoTimestamp) return;
+        
+        const ahora = Date.now();
+        const fechaDemo = parseInt(demoTimestamp);
+        const tiempoRestante = fechaDemo - ahora;
+        
+        // Si la fecha de demo ya pasó y el progreso está en 25%
+        if (ahora >= fechaDemo && currentProgress < 50 && status !== 'interesado' && status !== 'convertido') {
+            // Actualizar barra de progreso
+            progressBar.style.width = '50%';
+            progressBar.className = 'bg-gradient-to-r from-yellow-500 to-yellow-600 h-4 rounded-full transition-all duration-1000 ease-out relative';
+            progressBar.setAttribute('data-progress', '50');
+            
+            // Actualizar texto de progreso
+            if (progressText) {
+                progressText.textContent = '50% completado';
+            }
+            
+            // Actualizar puntos indicadores
+            for (let i = 1; i <= 4; i++) {
+                const dot = document.getElementById(`progress-dot-${i}`);
+                if (dot) {
+                    if (i * 25 <= 50) {
+                        dot.classList.remove('bg-gray-300');
+                        dot.classList.add('bg-green-500');
+                    }
+                }
+            }
+            
+            // Actualizar card de demo programada
+            if (demoCard) {
+                demoCard.classList.remove('border-yellow-300', 'border-gray-200');
+                demoCard.classList.add('border-yellow-500');
+            }
+            
+            if (demoIndicator) {
+                demoIndicator.classList.remove('bg-yellow-300', 'bg-gray-300');
+                demoIndicator.classList.add('bg-yellow-500', 'animate-pulse-slow');
+            }
+            
+            if (demoEstado) {
+                demoEstado.textContent = '✓ Completada';
+                demoEstado.classList.remove('text-orange-500');
+                demoEstado.classList.add('text-green-600', 'font-semibold');
+            }
+        }
+        
+        // Retornar el tiempo restante para determinar el intervalo de verificación
+        return tiempoRestante;
+    }
+    
+    // Función para configurar el intervalo de verificación dinámico
+    function configurarVerificacionProgreso() {
+        const progressBar = document.getElementById('progress-bar-fill');
+        if (!progressBar) return;
+        
+        const demoTimestamp = progressBar.getAttribute('data-demo-timestamp');
+        if (!demoTimestamp) return;
+        
+        const ahora = Date.now();
+        const fechaDemo = parseInt(demoTimestamp);
+        const tiempoRestante = fechaDemo - ahora;
+        
+        // Si ya pasó, verificar cada minuto
+        if (tiempoRestante <= 0) {
+            actualizarProgresoDemo();
+            setInterval(actualizarProgresoDemo, 60000); // 1 minuto
+            return;
+        }
+        
+        // Si falta menos de 1 hora, verificar cada 10 segundos
+        if (tiempoRestante <= 3600000) { // 1 hora en ms
+            actualizarProgresoDemo();
+            setInterval(actualizarProgresoDemo, 10000); // 10 segundos
+            return;
+        }
+        
+        // Si falta menos de 1 día, verificar cada minuto
+        if (tiempoRestante <= 86400000) { // 1 día en ms
+            actualizarProgresoDemo();
+            setInterval(actualizarProgresoDemo, 60000); // 1 minuto
+            return;
+        }
+        
+        // Si falta más de 1 día, verificar cada 5 minutos
+        actualizarProgresoDemo();
+        setInterval(actualizarProgresoDemo, 300000); // 5 minutos
+    }
+    
+    // Verificar inmediatamente al cargar
+    actualizarProgresoDemo();
+    
+    // Configurar verificación periódica según qué tan cerca esté la fecha
+    configurarVerificacionProgreso();
+</script>
+@endpush
 @endsection

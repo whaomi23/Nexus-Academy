@@ -27,15 +27,9 @@
             <!-- Category Filters Carousel -->
             @include('KIBI.admin.articulos.components.catalog.category-filters', ['categorias' => $categorias ?? []])
 
-            <!-- Success Message -->
+            <!-- Success Message - Se mostrará con SweetAlert -->
             @if(session('success'))
-                <div
-                    class="mb-8 p-4 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-2xl">
-                    <div class="flex items-center">
-                        <span class="material-icons text-green-600 mr-3">check_circle</span>
-                        <p class="text-green-800 font-medium">{{ session('success') }}</p>
-                    </div>
-                </div>
+                <div id="success-message" data-message="{{ session('success') }}" class="hidden"></div>
             @endif
 
             <!-- Articles Grid -->
@@ -54,4 +48,25 @@
     <script src="{{ asset('js/kibi/summernote-config.js') }}"></script>
     <script src="{{ asset('js/kibi/articulos-admin.js') }}"></script>
     <script src="{{ asset('js/kibi/creador-category-carousel.js') }}"></script>
+    <script>
+        // Mostrar mensaje de éxito de la sesión con SweetAlert
+        document.addEventListener('DOMContentLoaded', function() {
+            const successMessage = document.getElementById('success-message');
+            if (successMessage) {
+                const message = successMessage.getAttribute('data-message');
+                Swal.fire({
+                    title: '¡Éxito!',
+                    text: message,
+                    icon: 'success',
+                    confirmButtonText: 'Aceptar',
+                    confirmButtonColor: '#10b981',
+                    timer: 3000,
+                    timerProgressBar: true,
+                    customClass: {
+                        popup: 'rounded-2xl shadow-2xl'
+                    }
+                });
+            }
+        });
+    </script>
 @endpush

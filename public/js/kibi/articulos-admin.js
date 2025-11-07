@@ -385,32 +385,26 @@ function setButtonLoading(button, isLoading, loadingText = 'Cargando...') {
     }
 }
 
-// Función para mostrar notificaciones
+// Función para mostrar notificaciones con SweetAlert2
 function showNotification(message, type = 'success') {
-    const notification = document.createElement('div');
-    notification.className = `fixed top-4 right-4 z-[100000] px-6 py-3 rounded-lg shadow-lg transition-all duration-300 ${
-        type === 'success' 
-            ? 'bg-green-500 text-white' 
-            : 'bg-red-500 text-white'
-    }`;
-    notification.textContent = message;
+    const config = {
+        title: type === 'success' ? '¡Éxito!' : 'Error',
+        text: message,
+        icon: type === 'success' ? 'success' : 'error',
+        confirmButtonText: 'Aceptar',
+        confirmButtonColor: type === 'success' ? '#10b981' : '#ef4444',
+        timer: 3000,
+        timerProgressBar: true,
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        customClass: {
+            popup: 'rounded-2xl shadow-2xl',
+            icon: 'border-none'
+        }
+    };
     
-    document.body.appendChild(notification);
-    
-    // Animar entrada
-    setTimeout(() => {
-        notification.style.transform = 'translateX(0)';
-        notification.style.opacity = '1';
-    }, 100);
-    
-    // Remover después de 3 segundos
-    setTimeout(() => {
-        notification.style.transform = 'translateX(100%)';
-        notification.style.opacity = '0';
-        setTimeout(() => {
-            document.body.removeChild(notification);
-        }, 300);
-    }, 3000);
+    Swal.fire(config);
 }
 
 
@@ -735,7 +729,18 @@ function submitCreateForm(event) {
     })
     .then(data => {
         if (data.success) {
-            showNotification(data.message || 'Operación realizada con éxito', 'success');
+            Swal.fire({
+                title: '¡Artículo Creado!',
+                text: data.message || 'El artículo se ha creado correctamente.',
+                icon: 'success',
+                confirmButtonText: 'Aceptar',
+                confirmButtonColor: '#10b981',
+                timer: 3000,
+                timerProgressBar: true,
+                customClass: {
+                    popup: 'rounded-2xl shadow-2xl'
+                }
+            });
             
             // Cerrar modal correspondiente
             closeCreateModal();
@@ -750,7 +755,16 @@ function submitCreateForm(event) {
     })
     .catch(error => {
         console.error('Error:', error);
-        showNotification(error.message || 'Error al procesar la solicitud', 'error');
+        Swal.fire({
+            title: 'Error al Crear',
+            text: error.message || 'Hubo un problema al crear el artículo. Por favor, inténtalo de nuevo.',
+            icon: 'error',
+            confirmButtonText: 'Aceptar',
+            confirmButtonColor: '#ef4444',
+            customClass: {
+                popup: 'rounded-2xl shadow-2xl'
+            }
+        });
     })
     .finally(() => {
         // Restaurar botón
@@ -851,7 +865,18 @@ function submitEditForm(event) {
     .then(data => {
         console.log('Respuesta del servidor:', data);
         if (data.success) {
-            showNotification(data.message || 'Operación realizada con éxito', 'success');
+            Swal.fire({
+                title: '¡Artículo Actualizado!',
+                text: data.message || 'El artículo se ha actualizado correctamente.',
+                icon: 'success',
+                confirmButtonText: 'Aceptar',
+                confirmButtonColor: '#10b981',
+                timer: 3000,
+                timerProgressBar: true,
+                customClass: {
+                    popup: 'rounded-2xl shadow-2xl'
+                }
+            });
             
             // Cerrar modal correspondiente
             closeEditModal();
@@ -866,7 +891,16 @@ function submitEditForm(event) {
     })
     .catch(error => {
         console.error('Error:', error);
-        showNotification(error.message || 'Error al procesar la solicitud', 'error');
+        Swal.fire({
+            title: 'Error al Actualizar',
+            text: error.message || 'Hubo un problema al actualizar el artículo. Por favor, inténtalo de nuevo.',
+            icon: 'error',
+            confirmButtonText: 'Aceptar',
+            confirmButtonColor: '#ef4444',
+            customClass: {
+                popup: 'rounded-2xl shadow-2xl'
+            }
+        });
     })
     .finally(() => {
         // Restaurar botón
@@ -920,7 +954,18 @@ function submitDeleteForm(event) {
     })
     .then(data => {
         if (data.success) {
-            showNotification(data.message || 'Operación realizada con éxito', 'success');
+            Swal.fire({
+                title: '¡Artículo Eliminado!',
+                text: data.message || 'El artículo se ha eliminado correctamente.',
+                icon: 'success',
+                confirmButtonText: 'Aceptar',
+                confirmButtonColor: '#10b981',
+                timer: 3000,
+                timerProgressBar: true,
+                customClass: {
+                    popup: 'rounded-2xl shadow-2xl'
+                }
+            });
             
             // Cerrar modal correspondiente
             closeDeleteModal();
@@ -935,7 +980,16 @@ function submitDeleteForm(event) {
     })
     .catch(error => {
         console.error('Error:', error);
-        showNotification(error.message || 'Error al procesar la solicitud', 'error');
+        Swal.fire({
+            title: 'Error al Eliminar',
+            text: error.message || 'Hubo un problema al eliminar el artículo. Por favor, inténtalo de nuevo.',
+            icon: 'error',
+            confirmButtonText: 'Aceptar',
+            confirmButtonColor: '#ef4444',
+            customClass: {
+                popup: 'rounded-2xl shadow-2xl'
+            }
+        });
     })
     .finally(() => {
         // Restaurar botón

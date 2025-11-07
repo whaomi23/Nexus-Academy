@@ -228,7 +228,11 @@
                                     <div class="flex items-center space-x-3">
                                         <div class="flex-shrink-0">
                                             <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center text-white font-bold shadow-lg">
-                                                {{ strtoupper(substr($contacto->nombre, 0, 1) . substr($contacto->apellidos, 0, 1)) }}
+                                                @php
+                                                    $inicialNombre = strtoupper(substr($contacto->nombre, 0, 1));
+                                                    $inicialApellido = $contacto->apellidos ? strtoupper(substr($contacto->apellidos, 0, 1)) : '';
+                                                    echo $inicialNombre . $inicialApellido;
+                                                @endphp
                                             </div>
                                         </div>
                                         <div class="flex flex-col justify-center">

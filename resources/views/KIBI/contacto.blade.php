@@ -196,7 +196,7 @@
     <header class="bg-kibi-primary shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-start items-center py-4">
-                <a href="{{ route('soluciones.kibi') }}" class="inline-flex items-center" aria-label="Ir a KIBI">
+                <a href="{{ route('kibi.home') }}" class="inline-flex items-center" aria-label="Ir a KIBI">
                     <img src="/kibbi-images/kibi logo blanco prueba.png" alt="KIBI Logo" class="h-12 w-auto">
                 </a>
             </div>
@@ -229,7 +229,6 @@
                             Nombre *
                         </label>
                         <input type="text" id="nombre" name="nombre" required
-                               value="{{ old('nombre', isset($user) && $user ? $user->name : '') }}"
                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-kibi-primary focus:border-transparent"
                                placeholder="Tu nombre completo">
                     </div>
@@ -239,7 +238,6 @@
                             Apellidos *
                         </label>
                         <input type="text" id="apellidos" name="apellidos" required
-                               value="{{ old('apellidos', isset($user) && $user ? trim(($user->apellido_paterno ?? '') . ' ' . ($user->apellido_materno ?? '')) : '') }}"
                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-kibi-primary focus:border-transparent"
                                placeholder="Tus apellidos">
                     </div>
@@ -252,7 +250,6 @@
                             Email *
                         </label>
                         <input type="email" id="email" name="email" required
-                               value="{{ old('email', isset($user) && $user ? $user->email : '') }}"
                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-kibi-primary focus:border-transparent"
                                placeholder="tu@email.com">
                     </div>
@@ -456,8 +453,7 @@
         </div>
     </footer>
 
-    <!-- Botón Flotante de Panel de Contactos - Solo para usuarios autenticados con rol marketing o administrador -->
-    @if(isset($user) && $user && ($user->isMarketing() || $user->isAdmin()))
+    <!-- Botón Flotante de Panel de Contactos -->
     <div class="fixed bottom-6 right-6 z-50">
         <button onclick="goToContactsPanel()"
                 class="group relative bg-gradient-to-r from-kibi-primary to-kibi-accent hover:from-kibi-accent hover:to-kibi-primary text-white p-4 rounded-full shadow-2xl hover:shadow-kibi-primary/25 transition-all duration-300 transform hover:scale-110">
@@ -476,7 +472,6 @@
             <div class="absolute inset-0 rounded-full bg-kibi-primary animate-ping opacity-20"></div>
         </button>
     </div>
-    @endif
 
     <!-- Scripts -->
     <!-- intl-tel-input JS -->
@@ -608,7 +603,7 @@
                     // Mostrar SweetAlert de éxito
                     Swal.fire({
                         title: 'Enviado con Éxito',
-                        text: data.message || 'Tu mensaje ha sido enviado correctamente. Te contactaremos pronto.',
+                        text: 'Tu mensaje ha sido enviado correctamente. Te contactaremos pronto.',
                         icon: 'success',
                         confirmButtonColor: '#02AFC9',
                         confirmButtonText: 'Perfecto',
@@ -620,12 +615,8 @@
                             confirmButton: 'px-6 py-3 rounded-lg font-semibold'
                         }
                     }).then(() => {
-                        // Redirigir según la respuesta del servidor
-                        if (data.redirect) {
-                            window.location.href = data.redirect;
-                        } else {
-                            window.location.href = '{{ route("kibi.contact.success") }}';
-                        }
+                        // Redirigir a página de éxito
+                        window.location.href = '{{ route("kibi.contact.success") }}';
                     });
                 } else {
                     throw new Error(data.message || 'Error al enviar el formulario');

@@ -31,7 +31,14 @@ class KibiContact extends Model
      */
     public function getNombreCompletoAttribute()
     {
-        return $this->nombre;
+        $nombre = $this->nombre;
+        $apellidos = $this->apellidos;
+        
+        if ($apellidos) {
+            return trim($nombre . ' ' . $apellidos);
+        }
+        
+        return $nombre;
     }
 
     /**

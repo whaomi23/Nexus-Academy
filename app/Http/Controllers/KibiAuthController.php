@@ -71,12 +71,16 @@ class KibiAuthController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'apellido_paterno' => ['required', 'string', 'max:255'],
+            'apellido_materno' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
         $user = User::create([
             'name' => $validated['name'],
+            'apellido_paterno' => $validated['apellido_paterno'],
+            'apellido_materno' => $validated['apellido_materno'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
             'rol' => 'empleado', // Rol por defecto
@@ -180,6 +184,67 @@ class KibiAuthController extends Controller
         $request->user('kibi')->sendEmailVerificationNotification();
 
         return back()->with('status', 'Enlace de verificación enviado.');
+    }
+
+    /**
+     * Actualizar perfil del usuario
+     */
+    public function updateProfile(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'apellido_paterno' => ['nullable', 'string', 'max:255'],
+            'apellido_materno' => ['nullable', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255'],
+        ]);
+
+        $user = Auth::guard('kibi')->user();
+
+        // Verificar que el email no esté siendo usado por otro usuario
+        if ($validated['email'] !== $user->email) {
+            $request->validate([
+                'email' => ['unique:users,email,' . $user->id],
+            ]);
+        }
+
+        $user->update([
+            'name' => $validated['name'],
+            'apellido_paterno' => $validated['apellido_paterno'] ?? null,
+            'apellido_materno' => $validated['apellido_materno'] ?? null,
+            'email' => $validated['email'],
+        ]);
+
+        $redirectTo = $request->input('redirect_to', 'kibi.profile.show');
+        
+        return redirect()->route($redirectTo)->with('status', 'Perfil actualizado correctamente.');
+    }
+
+    /**
+     * Actualizar contraseña del usuario
+     */
+    public function updatePassword(Request $request)
+    {
+        $validated = $request->validate([
+            'current_password' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $user = Auth::guard('kibi')->user();
+
+        // Verificar que la contraseña actual sea correcta
+        if (!Hash::check($validated['current_password'], $user->password)) {
+            return back()->withErrors([
+                'current_password' => 'La contraseña actual no es correcta.',
+            ]);
+        }
+
+        $user->update([
+            'password' => Hash::make($validated['password']),
+        ]);
+
+        $redirectTo = $request->input('redirect_to', 'kibi.profile.show');
+        
+        return redirect()->route($redirectTo)->with('password_status', 'Contraseña actualizada correctamente.');
     }
 
     /**

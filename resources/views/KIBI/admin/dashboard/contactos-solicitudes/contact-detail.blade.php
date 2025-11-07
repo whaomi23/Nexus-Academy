@@ -203,7 +203,11 @@
                     <!-- Avatar Mejorado -->
                     <div class="relative group">
                         <div class="w-24 h-24 bg-gradient-to-br from-blue-500 via-purple-500 to-blue-600 rounded-2xl flex items-center justify-center text-white text-3xl font-bold shadow-xl hover:shadow-2xl transition-all transform hover:scale-105 relative z-10">
-                            {{ strtoupper(substr($contacto->nombre, 0, 1) . substr($contacto->apellidos, 0, 1)) }}
+                            @php
+                                $inicialNombre = strtoupper(substr($contacto->nombre, 0, 1));
+                                $inicialApellido = $contacto->apellidos ? strtoupper(substr($contacto->apellidos, 0, 1)) : '';
+                                echo $inicialNombre . $inicialApellido;
+                            @endphp
                         </div>
                         <!-- Anillo decorativo -->
                         <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-400 to-purple-500 opacity-0 group-hover:opacity-100 blur-xl transition-opacity"></div>
@@ -235,6 +239,13 @@
                                 </svg>
                                 <span class="font-semibold text-gray-800">{{ $contacto->institucion }}</span>
                             </div>
+                            <!-- Tipo de Solicitud Badge -->
+                            <div class="flex items-center space-x-2 px-3 py-1.5 bg-gradient-to-r {{ $contacto->tipo_solicitud === 'experiencia_vr' ? 'from-blue-500 to-cyan-600' : 'from-green-500 to-emerald-600' }} text-white rounded-lg border-2 border-white shadow-lg">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <span class="font-bold text-sm">{{ $contacto->tipo_solicitud_formateado }}</span>
+                            </div>
                         </div>
                         <div class="flex items-center space-x-3">
                             <div class="flex items-center space-x-2 px-3 py-1.5 bg-white/60 backdrop-blur-sm rounded-lg border border-gray-200">
@@ -255,6 +266,7 @@
                         <span class="font-medium">Volver</span>
                     </a>
 
+                    @if($contacto->email_contact)
                     <a href="{{ route('kibi.contacts.email.show', $contacto) }}"
                        class="flex items-center justify-center px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl font-semibold group">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -262,7 +274,9 @@
                         </svg>
                         Enviar Email
                     </a>
+                    @endif
 
+                    @if($contacto->whatsapp)
                     <a href="{{ route('kibi.contacts.whatsapp.show', $contacto) }}"
                        class="flex items-center justify-center px-6 py-3 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl font-semibold group">
                         <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
@@ -270,6 +284,7 @@
                         </svg>
                         WhatsApp
                     </a>
+                    @endif
 
                     <a href="tel:{{ $contacto->celular }}"
                        class="flex items-center justify-center px-6 py-3 bg-white hover:bg-gray-50 text-gray-700 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg border border-gray-200 font-semibold group">
@@ -378,13 +393,29 @@
                                         </svg>
                                     </div>
                                     <label class="text-sm font-bold text-gray-800">Email</label>
+                                    <!-- Tag de Email -->
+                                    @if($contacto->email_contact)
+                                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center shadow-lg">
+                                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                            </svg>
+                                        </div>
+                                    @else
+                                        <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                                            </svg>
+                                        </div>
+                                    @endif
                                 </div>
+                                @if($contacto->email_contact)
                                 <a href="{{ route('kibi.contacts.email.show', $contacto) }}" class="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-full transition-all shadow-md hover:shadow-lg flex items-center">
                                     <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
                                     </svg>
                                     Enviar
                                 </a>
+                                @endif
                             </div>
                             <div class="flex items-center justify-between">
                                 <a href="mailto:{{ $contacto->email }}" class="text-gray-900 font-semibold hover:text-blue-600 transition-colors text-base">{{ $contacto->email }}</a>
@@ -406,6 +437,20 @@
                                         </svg>
                                     </div>
                                     <label class="text-sm font-bold text-gray-800">Teléfono</label>
+                                    <!-- Tag de WhatsApp -->
+                                    @if($contacto->whatsapp)
+                                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center shadow-lg">
+                                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                            </svg>
+                                        </div>
+                                    @else
+                                        <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                                            </svg>
+                                        </div>
+                                    @endif
                                 </div>
                                 @if($contacto->whatsapp)
                                 <a href="{{ route('kibi.contacts.whatsapp.show', $contacto) }}" class="px-3 py-1 bg-green-600 hover:bg-green-700 text-white text-xs font-semibold rounded-full transition-all shadow-md hover:shadow-lg flex items-center">

@@ -17,7 +17,7 @@ class KibiWhatsAppController extends Controller
         
         $templates = $this->getMessageTemplates();
         
-        return view('KIBI.admin.contacts.whatsapp', [
+        return view('KIBI.admin.dashboard.contactos-solicitudes.send-whatsapp', [
             'contacto' => $contacto,
             'templates' => $templates,
         ]);

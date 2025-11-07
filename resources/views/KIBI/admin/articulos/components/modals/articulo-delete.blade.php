@@ -1,7 +1,7 @@
 <!-- Modal para Eliminar Artículo KIBI -->
 <div id="deleteModal"
     class="fixed inset-0 bg-black/70 backdrop-blur-sm overflow-y-auto h-full w-full hidden z-[999999] transition-all duration-500 ease-out">
-    <div class="relative top-8 mx-auto p-0 border-0 w-11/12 max-w-md shadow-2xl rounded-3xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl transform transition-all duration-500 ease-out scale-90 opacity-0 overflow-hidden border border-white/20 dark:border-slate-700/50"
+    <div class="relative top-8 mx-auto p-0 border-0 w-11/12 max-w-md shadow-2xl rounded-3xl bg-white backdrop-blur-xl transform transition-all duration-500 ease-out scale-90 opacity-0 overflow-hidden border border-gray-200"
         id="deleteModalContent">
         <!-- Header con gradiente -->
         <div class="relative bg-gradient-to-r from-red-600 via-red-700 to-red-800 p-6 text-white overflow-hidden">
@@ -22,22 +22,22 @@
         </div>
 
         <!-- Contenido -->
-        <div class="p-8 text-center">
+        <div class="p-8 text-center bg-white">
             <div class="mb-6">
-                <p class="text-lg text-gray-700 dark:text-gray-300 mb-2">
+                <p class="text-lg text-gray-700 mb-2">
                     ¿Estás seguro de que quieres eliminar el artículo KIBI?
                 </p>
-                <p class="text-sm font-medium text-gray-900 dark:text-white mb-4">
-                    "<span id="deleteArticleTitle" class="text-red-600 dark:text-red-400"></span>"
+                <p class="text-sm font-medium text-gray-900 mb-4">
+                    "<span id="deleteArticleTitle" class="text-red-600"></span>"
                 </p>
-                <p class="text-sm text-gray-500 dark:text-gray-400">
+                <p class="text-sm text-gray-500">
                     Todos los datos asociados a este artículo KIBI serán eliminados permanentemente.
                 </p>
             </div>
 
             <div class="flex items-center justify-center space-x-4">
                 <button onclick="closeDeleteModal()"
-                    class="px-8 py-3 border-2 border-gray-300/50 dark:border-gray-600/50 text-gray-700 dark:text-gray-300 font-semibold rounded-2xl hover:bg-gray-50/80 dark:hover:bg-slate-700/80 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:border-gray-400 dark:hover:border-gray-500">
+                    class="px-8 py-3 border-2 border-gray-300 text-gray-700 font-semibold rounded-2xl hover:bg-gray-50 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:border-gray-400">
                     <span class="material-icons mr-2 text-sm">close</span>
                     Cancelar
                 </button>

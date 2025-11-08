@@ -46,23 +46,55 @@
     }
 @endphp
 
-<section class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 py-8">
+<section class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/20 to-indigo-50/20 py-6 md:py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Breadcrumb -->
+        <nav class="mb-6" aria-label="Breadcrumb">
+            <ol class="flex items-center space-x-2 text-sm">
+                <li>
+                    <a href="{{ route('kibi.dashboard') }}" class="flex items-center text-slate-600 hover:text-indigo-600 transition-colors font-medium">
+                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        Inicio
+                    </a>
+                </li>
+                <li>
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </li>
+                <li>
+                    <a href="{{ route('kibi.dashboard') }}" class="text-slate-600 hover:text-indigo-600 transition-colors font-medium">
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </li>
+                <li class="text-slate-900 font-semibold" aria-current="page">
+                    Contactanos
+                </li>
+            </ol>
+        </nav>
+
         <!-- Header Mejorado -->
-        <div class="bg-gradient-to-r from-white to-blue-50 rounded-2xl shadow-xl p-6 mb-8 border border-blue-100">
+        <div class="bg-gradient-to-r from-white to-blue-50 rounded-2xl shadow-md hover:shadow-xl p-6 md:p-8 mb-6 md:mb-8 border border-blue-100 transition-all duration-300">
             <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                 <div class="flex-1">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="p-3 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg">
-                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="flex items-center space-x-3 md:space-x-4 mb-3">
+                        <div class="p-3 md:p-4 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl md:rounded-2xl shadow-lg">
+                            <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                             </svg>
                         </div>
                         <div>
-                            <h1 class="text-3xl font-bold bg-gradient-to-r from-gray-800 to-blue-800 bg-clip-text text-transparent">
+                            <h1 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-gray-800 to-blue-800 bg-clip-text text-transparent">
                                 Gestión de Contactos KIBI
                             </h1>
-                            <p class="text-gray-600 mt-1 flex items-center space-x-2">
+                            <p class="text-xs md:text-sm text-gray-600 mt-1 flex items-center space-x-2">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                                 </svg>
@@ -79,20 +111,13 @@
                         </svg>
                         <span class="font-medium">Exportar CSV</span>
                     </a>
-                    <a href="{{ route('kibi.dashboard') }}"
-                       class="px-5 py-2.5 bg-white hover:bg-gray-50 text-gray-700 border-2 border-gray-200 hover:border-gray-300 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg flex items-center space-x-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-                        </svg>
-                        <span class="font-medium">Dashboard</span>
-                    </a>
                 </div>
             </div>
         </div>
 
         <!-- Estadísticas Mejoradas -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 mb-8">
-            <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl p-6 border border-gray-100 transition-all duration-300 transform hover:-translate-y-1">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5 mb-6 md:mb-8">
+            <div class="group bg-white/95 backdrop-blur-sm rounded-2xl shadow-md hover:shadow-xl p-5 md:p-6 border border-gray-100 transition-all duration-300 transform hover:-translate-y-1">
                 <div class="flex items-center justify-between mb-4">
                     <div class="p-3 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl shadow-md group-hover:scale-110 transition-transform">
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -104,7 +129,7 @@
                 <p class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">{{ $stats['total'] }}</p>
             </div>
 
-            <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl p-6 border border-gray-100 transition-all duration-300 transform hover:-translate-y-1">
+            <div class="group bg-white/95 backdrop-blur-sm rounded-2xl shadow-md hover:shadow-xl p-5 md:p-6 border border-gray-100 transition-all duration-300 transform hover:-translate-y-1">
                 <div class="flex items-center justify-between mb-4">
                     <div class="p-3 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl shadow-md group-hover:scale-110 transition-transform">
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -116,7 +141,7 @@
                 <p class="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">{{ $stats['nuevos'] }}</p>
             </div>
 
-            <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl p-6 border border-gray-100 transition-all duration-300 transform hover:-translate-y-1">
+            <div class="group bg-white/95 backdrop-blur-sm rounded-2xl shadow-md hover:shadow-xl p-5 md:p-6 border border-gray-100 transition-all duration-300 transform hover:-translate-y-1">
                 <div class="flex items-center justify-between mb-4">
                     <div class="p-3 bg-gradient-to-br from-yellow-500 to-amber-600 rounded-xl shadow-md group-hover:scale-110 transition-transform">
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -128,7 +153,7 @@
                 <p class="text-3xl font-bold bg-gradient-to-r from-yellow-600 to-amber-600 bg-clip-text text-transparent">{{ $stats['contactados'] }}</p>
             </div>
 
-            <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl p-6 border border-gray-100 transition-all duration-300 transform hover:-translate-y-1">
+            <div class="group bg-white/95 backdrop-blur-sm rounded-2xl shadow-md hover:shadow-xl p-5 md:p-6 border border-gray-100 transition-all duration-300 transform hover:-translate-y-1">
                 <div class="flex items-center justify-between mb-4">
                     <div class="p-3 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl shadow-md group-hover:scale-110 transition-transform">
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -140,7 +165,7 @@
                 <p class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">{{ $stats['interesados'] }}</p>
             </div>
 
-            <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl p-6 border border-gray-100 transition-all duration-300 transform hover:-translate-y-1">
+            <div class="group bg-white/95 backdrop-blur-sm rounded-2xl shadow-md hover:shadow-xl p-5 md:p-6 border border-gray-100 transition-all duration-300 transform hover:-translate-y-1">
                 <div class="flex items-center justify-between mb-4">
                     <div class="p-3 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl shadow-md group-hover:scale-110 transition-transform">
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -154,7 +179,7 @@
         </div>
 
         <!-- Filtros y búsqueda mejorados -->
-        <div class="bg-white rounded-2xl shadow-xl p-6 mb-6 border border-gray-100">
+        <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow-md hover:shadow-lg p-5 md:p-6 mb-5 md:mb-6 border border-gray-100 transition-all duration-300">
             <form method="GET" class="space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div class="md:col-span-2">
@@ -208,7 +233,7 @@
         </div>
 
         <!-- Tabla de contactos mejorada -->
-        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+        <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow-md hover:shadow-lg overflow-hidden border border-gray-100 transition-all duration-300">
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gradient-to-r from-gray-50 to-blue-50">

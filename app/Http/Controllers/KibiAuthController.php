@@ -17,6 +17,14 @@ class KibiAuthController extends Controller
      */
     public function showLoginForm()
     {
+        // Asegurar que la sesión esté iniciada y regenerar el token CSRF
+        if (!request()->hasSession()) {
+            request()->session()->start();
+        }
+        
+        // Regenerar el token CSRF para asegurar que esté actualizado
+        request()->session()->regenerateToken();
+        
         return view('KIBI.auth.login');
     }
 
@@ -25,6 +33,11 @@ class KibiAuthController extends Controller
      */
     public function login(Request $request)
     {
+        // Asegurar que la sesión esté iniciada antes de validar
+        if (!$request->hasSession()) {
+            $request->session()->start();
+        }
+        
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],

@@ -133,6 +133,58 @@
 
 <div class="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Breadcrumb -->
+        <nav class="mb-6" aria-label="Breadcrumb">
+            <ol class="flex items-center space-x-2 text-sm">
+                <li>
+                    <a href="{{ route('kibi.dashboard') }}" class="flex items-center text-slate-600 hover:text-indigo-600 transition-colors font-medium">
+                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        Inicio
+                    </a>
+                </li>
+                <li>
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </li>
+                <li>
+                    <a href="{{ route('kibi.dashboard') }}" class="text-slate-600 hover:text-indigo-600 transition-colors font-medium">
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </li>
+                <li>
+                    <a href="{{ route('kibi.contacts.index') }}" class="text-slate-600 hover:text-indigo-600 transition-colors font-medium">
+                        Contactanos
+                    </a>
+                </li>
+                <li>
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </li>
+                <li>
+                    <a href="{{ route('kibi.contacts.show', $contacto) }}" class="text-slate-600 hover:text-indigo-600 transition-colors font-medium">
+                        Detalle
+                    </a>
+                </li>
+                <li>
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </li>
+                <li class="text-slate-900 font-semibold" aria-current="page">
+                    Email
+                </li>
+            </ol>
+        </nav>
+
         <!-- Success/Error Messages -->
         @if(session('success'))
         <div class="mb-6 bg-green-50 border-l-4 border-green-500 rounded-lg p-4 shadow-lg animate-fadeIn">
@@ -158,7 +210,7 @@
 
         <!-- Header -->
         <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-6 border border-gray-100">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+            <div class="flex flex-col md:flex-row md:items-center space-y-4 md:space-y-0">
                 <div class="flex items-center space-x-4 md:space-x-6">
                     <!-- Avatar -->
                     <div class="relative">
@@ -188,16 +240,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Botón Volver -->
-                <a href="{{ route('kibi.contacts.show', $contacto) }}"
-                   class="inline-flex items-center justify-center px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl transition-all duration-200 font-semibold whitespace-nowrap">
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-                    </svg>
-                    <span class="hidden sm:inline">Volver al Contacto</span>
-                    <span class="sm:hidden">Volver</span>
-                </a>
             </div>
         </div>
 

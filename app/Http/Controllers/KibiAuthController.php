@@ -17,6 +17,11 @@ class KibiAuthController extends Controller
      */
     public function showLoginForm()
     {
+        // Si el usuario ya está autenticado, redirigir al dashboard
+        if (Auth::guard('kibi')->check()) {
+            return redirect()->route('kibi.dashboard');
+        }
+        
         return view('KIBI.auth.login');
     }
 
@@ -41,14 +46,12 @@ class KibiAuthController extends Controller
                     ->with('status', 'Por favor verifica tu correo electrónico para continuar.');
             }
 
-            // Redirigir según el rol
-            if ($user->isMarketing()) {
-                // Marketing va a gestión de contactos
-                return redirect()->intended(route('kibi.contacts.index'));
-            } else {
-                // Administrador y Empleado van al dashboard
-                return redirect()->intended(route('kibi.dashboard'));
-            }
+            // Obtener el nombre completo del usuario para el mensaje de bienvenida
+            $nombreCompleto = trim($user->name . ' ' . ($user->apellido_paterno ?? '') . ' ' . ($user->apellido_materno ?? ''));
+            
+            // Redirigir al dashboard principal para todos los roles con mensaje de bienvenida
+            return redirect()->intended(route('kibi.dashboard'))
+                ->with('welcome_message', $nombreCompleto);
         }
 
         throw ValidationException::withMessages([
@@ -61,6 +64,11 @@ class KibiAuthController extends Controller
      */
     public function showRegisterForm()
     {
+        // Si el usuario ya está autenticado, redirigir al dashboard
+        if (Auth::guard('kibi')->check()) {
+            return redirect()->route('kibi.dashboard');
+        }
+        
         return view('KIBI.auth.register');
     }
 

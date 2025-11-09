@@ -201,6 +201,9 @@
     <!-- Botón flotante de WhatsApp -->
     @include('KIBI.home.components.whatsapp-float')
 
+           <!-- SweetAlert2 -->
+           <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
            <!-- Scripts específicos de KIBI -->
            @include('KIBI.home.components.styles.scripts')
 

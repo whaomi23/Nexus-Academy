@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\KibiContact;
+use App\Models\Subscription;
 
 class KibiContactManagementController extends Controller
 {
@@ -21,10 +22,20 @@ class KibiContactManagementController extends Controller
                 ->count(),
             'pendientes' => KibiContact::whereIn('status', ['pendiente', 'nuevo'])->count(),
         ];
+
+        // Calcular estadísticas de suscripciones
+        $subscriptionStats = [
+            'total' => Subscription::count(),
+            'este_mes' => Subscription::whereMonth('created_at', now()->month)
+                ->whereYear('created_at', now()->year)
+                ->count(),
+            'con_promociones' => Subscription::where('promotional_messages_accepted', true)->count(),
+        ];
         
         // Retornar la vista del dashboard principal con estadísticas
         return view('KIBI.admin.dashboard', [
-            'contactStats' => $contactStats
+            'contactStats' => $contactStats,
+            'subscriptionStats' => $subscriptionStats
         ]);
     }
 

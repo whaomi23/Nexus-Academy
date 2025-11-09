@@ -17,13 +17,16 @@
                 <!-- Newsletter compacto -->
                 <div class="bg-white rounded-lg p-4 mb-4">
                     <p class="text-[#018BB0] text-sm mb-3" style="font-family: 'Piala', sans-serif;">Mantente actualizado</p>
-                    <div class="flex space-x-2">
-                        <input type="email" placeholder="tu@email.com" 
-                               class="flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-[#018BB0] focus:border-transparent">
-                        <button class="bg-[#018BB0] text-white px-4 py-2 rounded text-sm font-bold hover:bg-[#016a8a] transition-colors" style="font-family: 'Piala', sans-serif;">
-                            Suscribirse
-                        </button>
-                    </div>
+                    <form id="subscription-form" class="space-y-3">
+                        @csrf
+                        <div class="flex space-x-2">
+                            <input type="email" name="email" id="subscription-email" placeholder="tu@email.com" required
+                                   class="flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-[#018BB0] focus:border-transparent">
+                            <button type="submit" id="subscription-btn" class="bg-[#018BB0] text-white px-4 py-2 rounded text-sm font-bold hover:bg-[#016a8a] transition-colors" style="font-family: 'Piala', sans-serif;">
+                                Suscribirse
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
 

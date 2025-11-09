@@ -11,12 +11,14 @@ use App\Http\Controllers\KibiContactManagementController;
 use App\Http\Controllers\KibiEmailController;
 use App\Http\Controllers\KibiWhatsAppController;
 use App\Http\Controllers\KibiUserManagementController;
+use App\Http\Controllers\SubscriptionController;
 
 Route::get('/', function () {
-    // Si el usuario está autenticado en KIBI, mostrar el dashboard
-    if (auth('kibi')->check()) {
-        return view('KIBI.admin.dashboard');
+    // Si el usuario está autenticado en el guard "kibi", redirigir al dashboard
+    if (Auth::guard('kibi')->check()) {
+        return redirect()->route('kibi.dashboard');
     }
+    // Si no está autenticado, mostrar la vista de inicio
     return view('KIBI.home.home');
 });
 
@@ -68,6 +70,9 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     Route::get('contacto-formulario', function () {
         return view('KIBI.contacto');
     })->name('contact.form');
+
+    // Rutas públicas de suscripciones
+    Route::post('subscriptions', [SubscriptionController::class, 'store'])->name('subscriptions.store');
 
     // ============================================
     // RUTAS AUTENTICADAS (Cualquier usuario autenticado)
@@ -160,8 +165,9 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     // ============================================
     
     Route::middleware(['auth:kibi', 'verified.kibi', 'role:administrador'])->group(function () {
-        // Aquí puedes agregar rutas exclusivas para administradores
-        // Por ejemplo: configuración del sistema, gestión de roles, etc.
+        // Gestión de suscripciones (solo administradores)
+        Route::get('subscriptions', [SubscriptionController::class, 'index'])->name('subscriptions.index');
+        Route::delete('subscriptions/{subscription}', [SubscriptionController::class, 'destroy'])->name('subscriptions.destroy');
     });
 
     // ============================================

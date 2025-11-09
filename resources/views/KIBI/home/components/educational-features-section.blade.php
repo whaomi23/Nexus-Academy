@@ -107,7 +107,7 @@
         </div>
         
         <!-- Libro - Centro inferior derecha -->
-        <div class="absolute bottom-20 right-[12%] md:right-[15%] w-28 h-28 md:w-36 md:h-36 floating-decorative-image-educational z-10" style="animation: float2-educational 9s ease-in-out infinite, decorativeGlow-educational 3.5s ease-in-out infinite, decorativePulse-educational 4.5s ease-in-out infinite;">
+        <div class="hidden md:block absolute bottom-20 right-[12%] md:right-[15%] w-28 h-28 md:w-36 md:h-36 floating-decorative-image-educational z-10" style="animation: float2-educational 9s ease-in-out infinite, decorativeGlow-educational 3.5s ease-in-out infinite, decorativePulse-educational 4.5s ease-in-out infinite;">
             <img src="/kibbi-images/libro.png" alt="Libro" class="w-full h-full object-contain drop-shadow-lg">
         </div>
         

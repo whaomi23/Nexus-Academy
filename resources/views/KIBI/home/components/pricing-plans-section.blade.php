@@ -775,7 +775,7 @@
             <!-- Botón CTA separado Professional -->
             <button onclick="openContactModal(); return false;" class="plan-button w-full max-w-sm mt-6 py-3.5 bg-gradient-to-r from-[#018BB0] via-[#02AFC9] to-[#018BB0] bg-[length:200%_200%] text-white font-bold rounded-xl hover:from-[#02AFC9] hover:via-[#018BB0] hover:to-[#02AFC9] transition-all duration-500 shadow-xl hover:shadow-2xl relative z-10 uppercase tracking-wide text-sm" style="font-family: 'Piala', sans-serif; animation: buttonGradient 4s ease infinite;">
                 <span class="relative z-10 flex items-center justify-center space-x-2">
-                    <span>COMENZAR AHORA</span>
+                    <span>QUIERO UNA DEMO</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                     </svg>
@@ -896,7 +896,7 @@
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path>
                     </svg>
-                    <span>COMENZAR AHORA</span>
+                    <span>QUIERO UNA DEMO</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                     </svg>
@@ -910,7 +910,13 @@
 <!-- Inicializar Atropos para las tarjetas de planes -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        if (typeof Atropos !== 'undefined') {
+        // Función para detectar si es un dispositivo móvil
+        function isMobileDevice() {
+            return window.innerWidth < 1024 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        // Solo inicializar Atropos si NO es un dispositivo móvil
+        if (typeof Atropos !== 'undefined' && !isMobileDevice()) {
             // Inicializar Atropos para el plan Professional
             const professionalCard = document.querySelector('.my-atropos-professional');
             if (professionalCard) {
@@ -919,7 +925,7 @@
                     activeOffset: 50,
                     shadowScale: 1.08,
                     rotate: true,
-                    rotateTouch: true,
+                    rotateTouch: false, // Deshabilitar rotación táctil
                     rotateXMax: 20,
                     rotateYMax: 20
                 });
@@ -933,7 +939,7 @@
                     activeOffset: 60,
                     shadowScale: 1.15,
                     rotate: true,
-                    rotateTouch: true,
+                    rotateTouch: false, // Deshabilitar rotación táctil
                     rotateXMax: 25,
                     rotateYMax: 25
                 });

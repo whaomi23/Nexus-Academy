@@ -45,7 +45,7 @@
             <!-- Contenido de texto -->
             <div class="order-1 lg:order-2 space-y-8">
                 <!-- Título principal -->
-                <h2 class="text-4xl lg:text-5xl font-bold text-white leading-tight" style="font-family: 'Piala', sans-serif; font-weight: 400; font-style: normal;">
+                <h2 class="text-2xl lg:text-3xl xl:text-4xl font-bold text-white leading-tight" style="font-family: 'Piala', sans-serif; font-weight: 400; font-style: normal;">
                     KIBI es la plataforma que está revolucionando la gestión escolar en instituciones privadas de educación básica.
                 </h2>
 
@@ -63,16 +63,6 @@
                         Con KIBI, tu institución gana control, simplicidad y resultados, fortaleciendo el trabajo de directivos, docentes y la relación con las familias.
                     </p>
                 </div>
-
-                <!-- Botón CTA -->
-                <div class="pt-6">
-                    <button class="inline-flex items-center space-x-3 px-8 py-4 bg-yellow-400 hover:bg-yellow-300 text-white rounded-xl hover:rounded-2xl transition-all text-lg font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105" style="font-family: 'Piala', sans-serif; font-style: italic;">
-                        <span>CONOCE MÁS SOBRE KIBI</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-                        </svg>
-                    </button>
-                </div>
             </div>
         </div>
     </div>
@@ -83,5 +73,16 @@
         <div class="absolute top-20 right-20 w-32 h-32 bg-white bg-opacity-5 rounded-full"></div>
         <div class="absolute bottom-20 left-20 w-24 h-24 bg-white bg-opacity-10 rounded-full"></div>
         <div class="absolute top-1/2 right-10 w-16 h-16 bg-white bg-opacity-5 rounded-full"></div>
+    </div>
+
+    <!-- Flecha de scroll hacia abajo -->
+    <div class="flex justify-center pb-8 pt-8">
+        <a href="#multimedia" onclick="event.preventDefault(); document.getElementById('multimedia').scrollIntoView({ behavior: 'smooth', block: 'start' });" class="group animate-bounce cursor-pointer">
+            <div class="w-12 h-12 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110 backdrop-blur-sm">
+                <svg class="w-6 h-6 text-white group-hover:text-yellow-300 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </a>
     </div>
 </section>

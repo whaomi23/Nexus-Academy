@@ -197,7 +197,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-start items-center py-4">
                 <a href="{{ route('kibi.home') }}" class="inline-flex items-center" aria-label="Ir a KIBI">
-                    <img src="/kibbi-images/kibi logo blanco prueba.png" alt="KIBI Logo" class="h-12 w-auto">
+                    <img src="/kibbi-images/LOGO-PRINCIPAL-BLANCO.png" alt="KIBI Logo" class="h-12 w-auto">
                 </a>
             </div>
         </div>

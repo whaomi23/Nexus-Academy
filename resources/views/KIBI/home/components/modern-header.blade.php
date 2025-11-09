@@ -6,7 +6,7 @@
             <div class="flex items-center">
                 <div class="flex-shrink-0">
                     <a href="{{ route('kibi.home') }}" class="block transition-transform hover:scale-105">
-                        <img src="/kibbi-images/kibi logo blanco prueba.png" alt="KIBI Logo" class="h-6 sm:h-8 lg:h-10 w-auto">
+                        <img src="/kibbi-images/LOGO-PRINCIPAL-BLANCO.png" alt="KIBI Logo" class="h-6 sm:h-8 lg:h-10 w-auto">
                     </a>
                 </div>
             </div>

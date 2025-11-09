@@ -115,12 +115,12 @@
     <div class="absolute inset-0 overflow-hidden">
         <!-- Imágenes decorativas flotantes -->
         <!-- Libros2 - Centro superior izquierda -->
-        <div class="absolute top-16 left-[10%] md:left-[12%] w-24 h-24 md:w-32 md:h-32 floating-decorative-image-administrative z-10" style="animation: float1-administrative 8s ease-in-out infinite, decorativeGlow-administrative 3s ease-in-out infinite, decorativePulse-administrative 4s ease-in-out infinite;">
+        <div class="hidden md:block absolute top-16 left-[10%] md:left-[12%] w-24 h-24 md:w-32 md:h-32 floating-decorative-image-administrative z-10" style="animation: float1-administrative 8s ease-in-out infinite, decorativeGlow-administrative 3s ease-in-out infinite, decorativePulse-administrative 4s ease-in-out infinite;">
             <img src="/kibbi-images/libros2.png" alt="Libros" class="w-full h-full object-contain drop-shadow-lg">
         </div>
         
         <!-- Mochila - Centro superior derecha -->
-        <div class="absolute top-20 right-[10%] md:right-[12%] w-28 h-28 md:w-36 md:h-36 floating-decorative-image-administrative z-10" style="animation: float2-administrative 9s ease-in-out infinite, decorativeGlow-administrative 3.5s ease-in-out infinite, decorativePulse-administrative 4.5s ease-in-out infinite;">
+        <div class="hidden md:block absolute top-20 right-[10%] md:right-[12%] w-28 h-28 md:w-36 md:h-36 floating-decorative-image-administrative z-10" style="animation: float2-administrative 9s ease-in-out infinite, decorativeGlow-administrative 3.5s ease-in-out infinite, decorativePulse-administrative 4.5s ease-in-out infinite;">
             <img src="/kibbi-images/mochila.png" alt="Mochila" class="w-full h-full object-contain drop-shadow-lg">
         </div>
         
@@ -187,7 +187,7 @@
 
             <!-- Gestión académica -->
             <div class="text-center group">
-                <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                <div class="hidden md:flex w-16 h-16 mx-auto mb-4 items-center justify-center">
                     <svg class="w-full h-full text-white group-hover:text-yellow-300 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5zM12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
                     </svg>

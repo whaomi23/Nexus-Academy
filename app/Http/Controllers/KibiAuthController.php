@@ -30,6 +30,11 @@ class KibiAuthController extends Controller
      */
     public function login(Request $request)
     {
+        // Asegurar que la sesión esté iniciada antes de validar
+        if (!$request->hasSession()) {
+            $request->session()->start();
+        }
+        
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],

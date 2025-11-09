@@ -163,7 +163,7 @@
                     Contáctanos y descubre cómo KIBI puede revolucionar el análisis de datos en tu empresa.
                 </p>
                 <div class="mt-8">
-                    <button class="bg-[#018BB0] hover:bg-[#016a8a] text-white font-bold py-4 px-8 rounded-lg text-lg uppercase transition-colors duration-300" style="font-family: 'Piala', sans-serif;">
+                    <button onclick="openContactModal(); return false;" class="bg-[#018BB0] hover:bg-[#016a8a] text-white font-bold py-4 px-8 rounded-lg text-lg uppercase transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl" style="font-family: 'Piala', sans-serif;">
                         QUIERO UNA DEMO
                     </button>
                 </div>

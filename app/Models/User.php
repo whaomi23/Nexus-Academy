@@ -71,6 +71,18 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Obtener las iniciales del usuario
+     */
+    public function getInicialesAttribute()
+    {
+        $iniciales = strtoupper(substr($this->name, 0, 1));
+        if ($this->apellido_paterno) {
+            $iniciales .= strtoupper(substr($this->apellido_paterno, 0, 1));
+        }
+        return $iniciales;
+    }
+
+    /**
      * Obtener el nombre del rol formateado
      */
     public function getNombreRolAttribute()

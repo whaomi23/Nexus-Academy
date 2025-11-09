@@ -33,11 +33,20 @@ class SubscriptionController extends Controller
             return back()->withErrors(['email' => 'Este email ya está suscrito a nuestro newsletter.']);
         }
 
-        Subscription::create([
+        $subscription = Subscription::create([
             'email' => $validated['email'],
             'terms_accepted' => true,
             'promotional_messages_accepted' => $request->boolean('promotional_messages_accepted'),
+            'last_email_sent_at' => now(), // Marcar que se envió el correo de bienvenida
         ]);
+
+        // Enviar email de bienvenida automático
+        try {
+            $subscription->notify(new \App\Notifications\SubscriptionWelcome);
+        } catch (\Exception $e) {
+            // Log el error pero no fallar la suscripción
+            \Log::error('Error al enviar email de bienvenida de suscripción: ' . $e->getMessage());
+        }
 
         if ($request->expectsJson() || $request->ajax()) {
             return response()->json([

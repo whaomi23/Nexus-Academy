@@ -61,7 +61,7 @@
             <div class="pt-8">
                 <button onclick="openContactModal(); return false;" class="inline-flex items-center space-x-3 px-12 py-6 bg-yellow-400 hover:bg-yellow-300 text-[#3f9872] rounded-xl hover:rounded-2xl transition-all duration-300 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 hover:-translate-y-1 group" style="font-family: 'Piala', sans-serif;">
                     <span class="transition-transform duration-300 group-hover:scale-105 text-white">QUIERO UNA DEMO</span>
-                    <svg class="w-6 h-6 transition-transform duration-300 group-hover:translate-x-1 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-6 h-6 transition-transform duration-300 group-hover:translate-x-1 group-hover:scale-110 text-white" fill="none" stroke="white" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                     </svg>
                 </button>

@@ -1,5 +1,5 @@
 <!-- Hero Section Moderno -->
-<section class="relative bg-[#018BB0] overflow-hidden min-h-screen flex items-center">
+<section class="relative bg-[#018BB0] overflow-hidden min-h-[70vh] sm:min-h-[80vh] lg:min-h-screen flex items-center">
     <style>
         /* Animaciones de flotación para el hero (aplicadas a la imagen interna) */
         @keyframes heroFloat1 {
@@ -42,26 +42,26 @@
         </div>
     </div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center z-10">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 text-center z-10">
         <!-- Contenido Principal -->
-        <div class="space-y-8 max-w-4xl mx-auto">
+        <div class="space-y-6 sm:space-y-8 max-w-4xl mx-auto">
             <!-- Título Principal -->
-            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight" style="font-family: 'Piala', sans-serif; font-style: normal;">
-                La plataforma que moderniza<br>
-                <span class="text-white" style="font-family: 'Piala', sans-serif; font-style: normal;">la gestión escolar</span> y transforma<br>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight px-2 sm:px-0" style="font-family: 'Piala', sans-serif; font-style: normal; word-wrap: break-word; overflow-wrap: break-word;">
+                La plataforma que moderniza<br class="hidden sm:block">
+                <span class="text-white" style="font-family: 'Piala', sans-serif; font-style: normal;">la gestión escolar</span> y transforma<br class="hidden sm:block">
                 <span class="text-white" style="font-family: 'Piala', sans-serif; font-style: normal;">el aprendizaje</span>
             </h1>
 
             <!-- Subtítulo -->
-            <div class="text-xl sm:text-2xl text-white space-y-2 opacity-90" style="font-family: 'Piala', sans-serif; font-style: italic;">
+            <div class="text-base sm:text-lg md:text-xl lg:text-2xl text-white space-y-2 opacity-90 px-4 sm:px-0" style="font-family: 'Piala', sans-serif; font-style: italic;">
                 <p>Descubre cómo KIBI revoluciona la educación con tecnología de vanguardia</p>
             </div>
 
             <!-- Botón CTA Principal -->
-            <div class="pt-8">
-                <button onclick="openContactModal(); return false;" class="inline-flex items-center space-x-3 px-12 py-6 bg-yellow-400 hover:bg-yellow-300 text-[#3f9872] rounded-xl hover:rounded-2xl transition-all duration-300 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 hover:-translate-y-1 group" style="font-family: 'Piala', sans-serif;">
+            <div class="pt-4 sm:pt-6 lg:pt-8 px-4 sm:px-0">
+                <button onclick="openContactModal(); return false;" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 sm:space-x-3 px-6 sm:px-10 lg:px-12 py-4 sm:py-5 lg:py-6 bg-yellow-400 hover:bg-yellow-300 text-[#3f9872] rounded-xl hover:rounded-2xl transition-all duration-300 text-base sm:text-lg lg:text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 hover:-translate-y-1 group" style="font-family: 'Piala', sans-serif;">
                     <span class="transition-transform duration-300 group-hover:scale-105 text-white">QUIERO UNA DEMO</span>
-                    <svg class="w-6 h-6 transition-transform duration-300 group-hover:translate-x-1 group-hover:scale-110 text-white" fill="none" stroke="white" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:translate-x-1 group-hover:scale-110 text-white" fill="none" stroke="white" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                     </svg>
                 </button>

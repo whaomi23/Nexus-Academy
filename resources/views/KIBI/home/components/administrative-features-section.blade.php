@@ -124,11 +124,6 @@
             <img src="/kibbi-images/mochila.png" alt="Mochila" class="w-full h-full object-contain drop-shadow-lg">
         </div>
         
-        <!-- Sombrero - Centro inferior izquierda -->
-        <div class="absolute bottom-24 left-[12%] md:left-[15%] w-20 h-20 md:w-28 md:h-28 floating-decorative-image-administrative z-10" style="animation: float3-administrative 7s ease-in-out infinite, decorativeGlow-administrative 3.2s ease-in-out infinite, decorativePulse-administrative 4.2s ease-in-out infinite;">
-            <img src="/kibbi-images/sombrero.png" alt="Sombrero" class="w-full h-full object-contain drop-shadow-lg">
-        </div>
-        
         <!-- Estrellas - Centro inferior derecha -->
         <div class="absolute bottom-20 right-[12%] md:right-[15%] w-20 h-20 md:w-28 md:h-28 floating-decorative-image-administrative z-10" style="animation: float4-administrative 8.5s ease-in-out infinite, decorativeGlow-administrative 3.3s ease-in-out infinite, decorativePulse-administrative 4.3s ease-in-out infinite;">
             <img src="/kibbi-images/estrellas.png" alt="Estrellas" class="w-full h-full object-contain drop-shadow-lg">
@@ -187,7 +182,7 @@
 
             <!-- Gestión académica -->
             <div class="text-center group">
-                <div class="hidden md:flex w-16 h-16 mx-auto mb-4 items-center justify-center">
+                <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
                     <svg class="w-full h-full text-white group-hover:text-yellow-300 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5zM12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
                     </svg>

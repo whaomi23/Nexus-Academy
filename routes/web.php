@@ -48,6 +48,10 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
         return view('KIBI.home.home');
     })->name('home');
 
+    Route::get('materias-educativas', function () {
+        return view('KIBI.educational.subjects');
+    })->name('educational.subjects');
+
     // Rutas de autenticación públicas
     Route::get('login', [KibiAuthController::class, 'showLoginForm'])->name('login');
     Route::post('login', [KibiAuthController::class, 'login'])->name('login.post');

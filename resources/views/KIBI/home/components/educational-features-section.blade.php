@@ -1,6 +1,6 @@
 <!-- Sección Funcionalidades Educativas -->
 <section class="relative overflow-hidden py-20" style="background: #70a241;">
-    <style>
+<style>
         @keyframes tileFloat {
             0%, 100% { transform: translateY(0) rotate(-1deg); }
             50% { transform: translateY(-14px) rotate(1deg); }
@@ -13,8 +13,49 @@
             animation: tileFloat 5.5s ease-in-out infinite, tileGlow 5.5s ease-in-out infinite;
             will-change: transform, box-shadow;
             transition: transform .35s ease;
+            position: relative;
         }
         .feature-hero-card:hover { transform: translateY(-8px) scale(1.03); }
+
+        /* Efectos de onda para la tarjeta educativa */
+        @keyframes rippleWave-educational {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(1, 139, 176, 0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 20px rgba(1, 139, 176, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(1, 139, 176, 0);
+            }
+        }
+
+        .feature-hero-card-educational {
+            animation: tileFloat 5.5s ease-in-out infinite, tileGlow 5.5s ease-in-out infinite, rippleWave-educational 3s ease-in-out infinite;
+        }
+
+        @keyframes ping-educational {
+            75%, 100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        .ripple-ring-educational {
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            background: rgba(1, 139, 176, 0.4);
+            animation: ping-educational 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        .ripple-ring-educational:nth-child(2) {
+            animation-delay: 0.5s;
+            background: rgba(1, 139, 176, 0.3);
+        }
 
         /* Animaciones para imágenes decorativas educativas */
         @keyframes float1-educational {
@@ -132,24 +173,31 @@
         </div>
 
         <!-- Sección central con libro y bombilla -->
-        <div class="flex justify-center mb-16">
+        <div class="text-center mb-16">
             <div class="relative inline-block">
                 <!-- Fondo azul redondeado -->
                 <div class="absolute inset-0 bg-[#018BB0] rounded-2xl transform rotate-2"></div>
                 
                 <!-- Contenedor del contenido -->
-                <div class="relative bg-[#018BB0] rounded-2xl p-8 transform -rotate-1 feature-hero-card w-80 h-64 md:w-96 md:h-72 flex flex-col items-center justify-center">
-                    <!-- Imagen de bombilla -->
-                    <div class="mb-6">
-                        <div class="w-32 h-32 mx-auto">
-                            <img src="/kibbi-images/focos.png" alt="Bombilla educativa" class="w-full h-full object-contain">
-                        </div>
-                    </div>
+                <div class="relative bg-[#018BB0] rounded-2xl p-8 transform -rotate-1 feature-hero-card feature-hero-card-educational w-80 h-64 md:w-96 md:h-72 mx-auto flex flex-col items-center justify-center overflow-hidden">
+                    <!-- Anillos de onda -->
+                    <div class="ripple-ring-educational"></div>
+                    <div class="ripple-ring-educational"></div>
                     
-                    <!-- Texto EDUCATIVAS -->
-                    <h5 class="text-3xl lg:text-4xl font-bold text-white uppercase text-center" style="font-family: 'Piala', sans-serif; font-style: italic;">
-                        EDUCATIVAS
-                    </h5>
+                    <!-- Contenido -->
+                    <div class="relative z-10">
+                        <!-- Imagen de bombilla -->
+                        <div class="mb-6">
+                            <div class="w-32 h-32 mx-auto">
+                                <img src="/kibbi-images/focos.png" alt="Bombilla educativa" class="w-full h-full object-contain">
+                            </div>
+                        </div>
+                        
+                        <!-- Texto EDUCATIVAS -->
+                        <h5 class="text-3xl lg:text-4xl font-bold text-white uppercase text-center" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                            EDUCATIVAS
+                        </h5>
+                    </div>
                 </div>
             </div>
         </div>

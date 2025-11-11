@@ -13,8 +13,49 @@
             animation: tileFloat 5.5s ease-in-out infinite, tileGlow 5.5s ease-in-out infinite;
             will-change: transform, box-shadow;
             transition: transform .35s ease;
+            position: relative;
         }
         .feature-hero-card:hover { transform: translateY(-8px) scale(1.03); }
+
+        /* Efectos de onda para la tarjeta administrativa */
+        @keyframes rippleWave-administrative {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 20px rgba(250, 204, 21, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(250, 204, 21, 0);
+            }
+        }
+
+        .feature-hero-card-administrative {
+            animation: tileFloat 5.5s ease-in-out infinite, tileGlow 5.5s ease-in-out infinite, rippleWave-administrative 3s ease-in-out infinite;
+        }
+
+        @keyframes ping-administrative {
+            75%, 100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        .ripple-ring-administrative {
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            background: rgba(250, 204, 21, 0.4);
+            animation: ping-administrative 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        .ripple-ring-administrative:nth-child(2) {
+            animation-delay: 0.5s;
+            background: rgba(250, 204, 21, 0.3);
+        }
 
         /* Animaciones para imágenes decorativas administrativas */
         @keyframes float1-administrative {
@@ -138,18 +179,25 @@
                 <div class="absolute inset-0 bg-yellow-400 rounded-2xl transform rotate-2"></div>
                 
                 <!-- Contenedor del contenido -->
-                <div class="relative bg-yellow-400 rounded-2xl p-8 transform -rotate-1 feature-hero-card w-80 h-64 md:w-96 md:h-72 mx-auto flex flex-col items-center justify-center">
-                    <!-- Imagen de libros con sombrero -->
-                    <div class="mb-6">
-                        <div class="w-32 h-32 mx-auto">
-                            <img src="/kibbi-images/libros2.png" alt="Libros con sombrero de graduación" class="w-full h-full object-contain">
-                        </div>
-                    </div>
+                <div class="relative bg-yellow-400 rounded-2xl p-8 transform -rotate-1 feature-hero-card feature-hero-card-administrative w-80 h-64 md:w-96 md:h-72 mx-auto flex flex-col items-center justify-center overflow-hidden">
+                    <!-- Anillos de onda -->
+                    <div class="ripple-ring-administrative"></div>
+                    <div class="ripple-ring-administrative"></div>
                     
-                    <!-- Texto ADMINISTRATIVAS -->
-                    <h5 class="text-3xl lg:text-4xl font-bold text-white uppercase text-center" style="font-family: 'Piala', sans-serif; font-style: italic;">
-                        ADMINISTRATIVAS
-                    </h5>
+                    <!-- Contenido -->
+                    <div class="relative z-10">
+                        <!-- Imagen de libros con sombrero -->
+                        <div class="mb-6">
+                            <div class="w-32 h-32 mx-auto">
+                                <img src="/kibbi-images/libros2.png" alt="Libros con sombrero de graduación" class="w-full h-full object-contain">
+                            </div>
+                        </div>
+                        
+                        <!-- Texto ADMINISTRATIVAS -->
+                        <h5 class="text-3xl lg:text-4xl font-bold text-white uppercase text-center" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                            ADMINISTRATIVAS
+                        </h5>
+                    </div>
                 </div>
             </div>
         </div>

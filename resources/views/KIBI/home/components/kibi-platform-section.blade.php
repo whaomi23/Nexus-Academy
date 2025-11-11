@@ -1,5 +1,5 @@
 <!-- Sección Plataforma KIBI -->
-<section class="relative bg-[#018BB0] overflow-hidden py-20">
+<section class="relative bg-[#018BB0] overflow-hidden py-12 sm:py-16 lg:py-20">
     <!-- Google Fonts: Montserrat (similar a Gotham) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,9 +24,9 @@
         }
     </style>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
             <!-- Imagen KIBI -->
-            <div class="relative order-2 lg:order-1">
+            <div class="relative order-2 lg:order-1 hidden md:block">
                 <div class="relative">
                     <!-- Imagen principal K.png -->
                     <div class="relative w-full h-96 lg:h-[500px] kibi-hero-card rounded-3xl">
@@ -43,14 +43,14 @@
             </div>
 
             <!-- Contenido de texto -->
-            <div class="order-1 lg:order-2 space-y-8">
+            <div class="order-1 lg:order-2 space-y-6 sm:space-y-8">
                 <!-- Título principal -->
-                <h2 class="text-2xl lg:text-3xl xl:text-4xl font-bold text-white leading-tight" style="font-family: 'Piala', sans-serif; font-weight: 400; font-style: normal;">
+                <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold text-white leading-tight px-2 sm:px-0" style="font-family: 'Piala', sans-serif; font-weight: 400; font-style: normal; word-wrap: break-word; overflow-wrap: break-word;">
                     KIBI es la plataforma que está revolucionando la gestión escolar en instituciones privadas de educación básica.
                 </h2>
 
                 <!-- Párrafos descriptivos -->
-                <div class="space-y-6 text-lg text-white opacity-90" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">
+                <div class="space-y-4 sm:space-y-6 text-base sm:text-lg text-white opacity-90 px-2 sm:px-0" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">
                     <p>
                         Con un sistema integral, fácil de usar y totalmente digital, KIBI transforma la manera en que las escuelas organizan, enseñan y se comunican.
                     </p>
@@ -76,7 +76,7 @@
     </div>
 
     <!-- Flecha de scroll hacia abajo -->
-    <div class="flex justify-center pb-8 pt-8">
+    <div class="hidden md:flex justify-center pb-8 pt-8">
         <a href="#multimedia" onclick="event.preventDefault(); document.getElementById('multimedia').scrollIntoView({ behavior: 'smooth', block: 'start' });" class="group animate-bounce cursor-pointer">
             <div class="w-12 h-12 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110 backdrop-blur-sm">
                 <svg class="w-6 h-6 text-white group-hover:text-yellow-300 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

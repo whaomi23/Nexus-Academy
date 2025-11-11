@@ -283,10 +283,19 @@ document.addEventListener('DOMContentLoaded', function() {
                             body: formData,
                             headers: {
                                 'X-Requested-With': 'XMLHttpRequest',
+                                'Accept': 'application/json',
                                 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || formData.get('_token')
                             }
                         })
-                        .then(response => response.json())
+                        .then(async response => {
+                            // Verificar si la respuesta es JSON
+                            const contentType = response.headers.get('content-type');
+                            if (!contentType || !contentType.includes('application/json')) {
+                                const text = await response.text();
+                                throw new Error('La respuesta del servidor no es válida. Por favor, intenta de nuevo.');
+                            }
+                            return response.json();
+                        })
                         .then(data => {
                             if (data.success) {
                                 // Mostrar SweetAlert de éxito
@@ -310,6 +319,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             }
                         })
                         .catch(error => {
+                            console.error('Error en suscripción:', error);
                             // Mostrar error con SweetAlert
                             Swal.fire({
                                 title: 'Error',

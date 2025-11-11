@@ -167,6 +167,11 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     Route::middleware(['auth:kibi', 'verified.kibi', 'role:administrador'])->group(function () {
         // Gestión de suscripciones (solo administradores)
         Route::get('subscriptions', [SubscriptionController::class, 'index'])->name('subscriptions.index');
+        Route::get('subscriptions/{subscription}/send-email', [SubscriptionController::class, 'showSendEmail'])->name('subscriptions.send-email');
+        Route::post('subscriptions/{subscription}/send-email', [SubscriptionController::class, 'sendEmail'])->name('subscriptions.send-email.post');
+        Route::post('subscriptions/{subscription}/get-template-html', [SubscriptionController::class, 'getTemplateHtml'])->name('subscriptions.get-template-html');
+        Route::post('subscriptions/{subscription}/preview-email', [SubscriptionController::class, 'previewEmail'])->name('subscriptions.preview-email');
+        Route::post('subscriptions/send-bulk-email', [SubscriptionController::class, 'sendBulkEmail'])->name('subscriptions.send-bulk-email');
         Route::delete('subscriptions/{subscription}', [SubscriptionController::class, 'destroy'])->name('subscriptions.destroy');
     });
 

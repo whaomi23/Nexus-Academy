@@ -6,23 +6,22 @@
             <!-- Logo y Newsletter -->
             <div class="lg:col-span-2">
                 <div class="flex items-center mb-4">
-                    <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center mr-3">
-                        <span class="text-[#018BB0] font-bold text-sm">K</span>
-                    </div>
-                    <span class="text-white font-bold text-xl" style="font-family: 'Piala', sans-serif;">KIBI</span>
+                    <a href="{{ route('kibi.home') }}" class="block transition-transform hover:scale-105">
+                        <img src="/kibbi-images/LOGO-PRINCIPAL-BLANCO.png" alt="KIBI Logo" class="h-8 sm:h-10 w-auto">
+                    </a>
                 </div>
-                <p class="text-white text-sm leading-relaxed mb-4 max-w-md" style="font-family: 'Piala', sans-serif;">
+                <p class="text-white text-sm leading-relaxed mb-4 max-w-md" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">
                     Transformamos la educación empresarial a través de tecnología de vanguardia y contenido especializado.
                 </p>
                 <!-- Newsletter compacto -->
                 <div class="bg-white rounded-lg p-4 mb-4">
-                    <p class="text-[#018BB0] text-sm mb-3" style="font-family: 'Piala', sans-serif;">Mantente actualizado</p>
+                    <p class="text-[#018BB0] text-sm mb-3" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">Mantente actualizado</p>
                     <form id="subscription-form" class="space-y-3">
                         @csrf
                         <div class="flex space-x-2">
                             <input type="email" name="email" id="subscription-email" placeholder="tu@email.com" required
                                    class="flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-[#018BB0] focus:border-transparent">
-                            <button type="submit" id="subscription-btn" class="bg-[#018BB0] text-white px-4 py-2 rounded text-sm font-bold hover:bg-[#016a8a] transition-colors" style="font-family: 'Piala', sans-serif;">
+                            <button type="submit" id="subscription-btn" class="bg-[#018BB0] text-white px-4 py-2 rounded text-sm font-bold hover:bg-[#016a8a] transition-colors" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">
                                 Suscribirse
                             </button>
                         </div>
@@ -32,7 +31,7 @@
 
             <!-- Información de Contacto -->
             <div>
-                <h3 class="text-base font-semibold mb-3" style="font-family: 'Piala', sans-serif;">Contacto</h3>
+                <h3 class="text-base font-semibold mb-3" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">Contacto</h3>
                 <div class="space-y-3">
                     <!-- Email -->
                     <div class="flex items-start">
@@ -42,9 +41,9 @@
                             </svg>
                         </div>
                         <div>
-                            <h4 class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif;">Email</h4>
-                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif;">contacto@kibi.com</p>
-                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif;">ventas@kibi.com</p>
+                            <h4 class="text-white text-sm font-bold mb-1" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">Email</h4>
+                            <p class="text-white text-xs" style="font-family: 'Montserrat', sans-serif; font-weight: 400;">contacto@kibi.com</p>
+                            <p class="text-white text-xs" style="font-family: 'Montserrat', sans-serif; font-weight: 400;">ventas@kibi.com</p>
                         </div>
                     </div>
                     
@@ -56,9 +55,9 @@
                             </svg>
                         </div>
                         <div>
-                            <h4 class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif;">Teléfono</h4>
-                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif;">+1(555) 123-4557</p>
-                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif;">+1 (555) 987-5543</p>
+                            <h4 class="text-white text-sm font-bold mb-1" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">Teléfono</h4>
+                            <p class="text-white text-xs" style="font-family: 'Montserrat', sans-serif; font-weight: 400;">+1(555) 123-4557</p>
+                            <p class="text-white text-xs" style="font-family: 'Montserrat', sans-serif; font-weight: 400;">+1 (555) 987-5543</p>
                         </div>
                     </div>
                     
@@ -70,9 +69,9 @@
                             </svg>
                         </div>
                         <div>
-                            <h4 class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif;">Oficina Principal</h4>
-                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif;">123 Business District</p>
-                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif;">San Francisco, CA 94105</p>
+                            <h4 class="text-white text-sm font-bold mb-1" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">Oficina Principal</h4>
+                            <p class="text-white text-xs" style="font-family: 'Montserrat', sans-serif; font-weight: 400;">123 Business District</p>
+                            <p class="text-white text-xs" style="font-family: 'Montserrat', sans-serif; font-weight: 400;">San Francisco, CA 94105</p>
                         </div>
                     </div>
                 </div>
@@ -80,27 +79,27 @@
 
             <!-- Soporte y Horarios -->
             <div>
-                <h3 class="text-base font-semibold mb-3" style="font-family: 'Piala', sans-serif;">Soporte</h3>
+                <h3 class="text-base font-semibold mb-3" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">Soporte</h3>
                 <div class="space-y-3">
                     <div class="bg-[#F4C336] rounded-lg p-3 mb-3">
-                        <p class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif;">SOPORTE 24/7</p>
-                        <p class="text-white text-xs mb-2" style="font-family: 'Piala', sans-serif;">Clientes Premium</p>
-                        <a href="https://wa.me/5215522614633" target="_blank" rel="noopener noreferrer" class="block text-center bg-white text-[#018BB0] px-3 py-1 rounded text-xs font-bold hover:bg-gray-100 transition-colors w-full" style="font-family: 'Piala', sans-serif;">
+                        <p class="text-white text-sm font-bold mb-1" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">SOPORTE 24/7</p>
+                        <p class="text-white text-xs mb-2" style="font-family: 'Montserrat', sans-serif; font-weight: 400;">Clientes Premium</p>
+                        <a href="https://wa.me/5215522614633" target="_blank" rel="noopener noreferrer" class="block text-center bg-white text-[#018BB0] px-3 py-1 rounded text-xs font-bold hover:bg-gray-100 transition-colors w-full" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">
                             Contactar Soporte
                         </a>
                     </div>
                     <div class="text-white text-xs space-y-1">
                         <div class="flex justify-between">
-                            <span style="font-family: 'Piala', sans-serif;">Lun-Vie:</span>
-                            <span style="font-family: 'Piala', sans-serif;">09:00-15:00</span>
+                            <span style="font-family: 'Montserrat', sans-serif; font-weight: 400;">Lun-Vie:</span>
+                            <span style="font-family: 'Montserrat', sans-serif; font-weight: 400;">09:00-15:00</span>
                         </div>
                         <div class="flex justify-between">
-                            <span style="font-family: 'Piala', sans-serif;">Sáb:</span>
-                            <span style="font-family: 'Piala', sans-serif;">10:00-16:00</span>
+                            <span style="font-family: 'Montserrat', sans-serif; font-weight: 400;">Sáb:</span>
+                            <span style="font-family: 'Montserrat', sans-serif; font-weight: 400;">10:00-16:00</span>
                         </div>
                         <div class="flex justify-between">
-                            <span style="font-family: 'Piala', sans-serif;">Dom:</span>
-                            <span style="font-family: 'Piala', sans-serif;">Cerrado</span>
+                            <span style="font-family: 'Montserrat', sans-serif; font-weight: 400;">Dom:</span>
+                            <span style="font-family: 'Montserrat', sans-serif; font-weight: 400;">Cerrado</span>
                         </div>
                     </div>
                 </div>
@@ -141,36 +140,25 @@
                 <!-- Efecto de brillo -->
                 <div class="absolute inset-0 bg-white rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
             </a>
-
-            <!-- TikTok -->
-            <a href="https://www.tiktok.com/@softlinkia" target="_blank" rel="noopener noreferrer" class="group relative">
-                <div class="w-12 h-12 bg-gradient-to-br from-gray-900 to-black rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 hover:-translate-y-1">
-                    <svg class="w-6 h-6 text-white group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
-                    </svg>
-                </div>
-                <!-- Efecto de brillo -->
-                <div class="absolute inset-0 bg-white rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-            </a>
         </div>
 
         <!-- Línea divisoria y copyright -->
         <div class="border-t border-white/20 pt-4">
             <div class="flex flex-col lg:flex-row justify-between items-center space-y-2 lg:space-y-0">
-                <div class="text-xs text-white/80" style="font-family: 'Piala', sans-serif;">
+                <div class="text-xs text-white/80" style="font-family: 'Montserrat', sans-serif; font-weight: 400;">
                     © {{ date('Y') }} SoftLinkIA. Todos los derechos reservados.
                 </div>
                 <div class="flex items-center space-x-2 text-xs text-white/80">
-                    <span class="font-bold" style="font-family: 'Piala', sans-serif;">KIBI</span>
-                    <span style="font-family: 'Piala', sans-serif;">HECHO POR</span>
-                    <span class="font-bold" style="font-family: 'Piala', sans-serif;">SOFTLINKIA</span>
+                    <span class="font-bold" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">KIBI</span>
+                    <span style="font-family: 'Montserrat', sans-serif; font-weight: 400;">HECHO POR</span>
+                    <span class="font-bold" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">SOFTLINKIA</span>
                 </div>
                 <div class="flex space-x-3 text-xs">
-                    <a href="#" class="text-white/80 hover:text-white transition-colors" style="font-family: 'Piala', sans-serif;">Privacidad</a>
+                    <a href="#" class="text-white/80 hover:text-white transition-colors" style="font-family: 'Montserrat', sans-serif; font-weight: 400;">Privacidad</a>
                     <span class="text-white/60">|</span>
-                    <a href="#" class="text-white/80 hover:text-white transition-colors" style="font-family: 'Piala', sans-serif;">Términos</a>
+                    <a href="#" class="text-white/80 hover:text-white transition-colors" style="font-family: 'Montserrat', sans-serif; font-weight: 400;">Términos</a>
                     <span class="text-white/60">|</span>
-                    <a href="#" class="text-white/80 hover:text-white transition-colors" style="font-family: 'Piala', sans-serif;">Cookies</a>
+                    <a href="#" class="text-white/80 hover:text-white transition-colors" style="font-family: 'Montserrat', sans-serif; font-weight: 400;">Cookies</a>
                 </div>
             </div>
         </div>

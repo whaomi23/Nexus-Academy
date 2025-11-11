@@ -159,7 +159,7 @@
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white uppercase leading-tight" style="font-family: 'Piala', sans-serif;">
                     ¿LISTO PARA TRANSFORMAR TU ESCUELA?
                 </h1>
-                <p class="text-xl lg:text-2xl text-white opacity-90 max-w-4xl mx-auto" style="font-family: 'Piala', sans-serif;">
+                <p class="text-xl lg:text-2xl text-white opacity-90 max-w-4xl mx-auto" style="font-family: 'Montserrat', sans-serif; font-weight: 500; font-style: normal; letter-spacing: 0.02em;">
                     Contáctanos y descubre cómo KIBI puede revolucionar el análisis de datos en tu empresa.
                 </p>
                 <div class="mt-8">

@@ -53,7 +53,7 @@
             </h1>
 
             <!-- Subtítulo -->
-            <div class="text-base sm:text-lg md:text-xl lg:text-2xl text-white space-y-2 opacity-90 px-4 sm:px-0" style="font-family: 'Piala', sans-serif; font-style: italic;">
+            <div class="text-base sm:text-lg md:text-xl lg:text-2xl text-white space-y-2 opacity-90 px-4 sm:px-0" style="font-family: 'Montserrat', sans-serif; font-weight: 500; font-style: normal; letter-spacing: 0.02em;">
                 <p>Descubre cómo KIBI revoluciona la educación con tecnología de vanguardia</p>
             </div>
 

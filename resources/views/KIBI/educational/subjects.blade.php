@@ -86,7 +86,64 @@
 
         .subject-card:hover {
             transform: translateY(-8px) scale(1.03);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25),
+                        0 0 40px rgba(255, 255, 255, 0.3),
+                        0 0 60px rgba(255, 255, 255, 0.2),
+                        0 0 80px rgba(255, 255, 255, 0.1);
+            filter: brightness(1.15);
+        }
+
+        /* Efectos de iluminación específicos por color de fondo */
+        .subject-card.bg-indigo-600:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25),
+                        0 0 40px rgba(99, 102, 241, 0.6),
+                        0 0 60px rgba(99, 102, 241, 0.4),
+                        0 0 80px rgba(99, 102, 241, 0.2);
+        }
+
+        .subject-card.bg-green-600:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25),
+                        0 0 40px rgba(22, 163, 74, 0.6),
+                        0 0 60px rgba(22, 163, 74, 0.4),
+                        0 0 80px rgba(22, 163, 74, 0.2);
+        }
+
+        .subject-card.bg-red-600:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25),
+                        0 0 40px rgba(220, 38, 38, 0.6),
+                        0 0 60px rgba(220, 38, 38, 0.4),
+                        0 0 80px rgba(220, 38, 38, 0.2);
+        }
+
+        .subject-card.bg-cyan-400:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25),
+                        0 0 40px rgba(34, 211, 238, 0.6),
+                        0 0 60px rgba(34, 211, 238, 0.4),
+                        0 0 80px rgba(34, 211, 238, 0.2);
+        }
+
+        .subject-card.bg-yellow-400:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25),
+                        0 0 40px rgba(250, 204, 21, 0.6),
+                        0 0 60px rgba(250, 204, 21, 0.4),
+                        0 0 80px rgba(250, 204, 21, 0.2);
+        }
+
+        /* Efecto de iluminación para colores personalizados usando selectores de atributo */
+        .subject-card[class*="bg-[#5B64E2]"]:hover,
+        .subject-card[style*="background-color: rgb(91, 100, 226)"]:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25),
+                        0 0 40px rgba(91, 100, 226, 0.6),
+                        0 0 60px rgba(91, 100, 226, 0.4),
+                        0 0 80px rgba(91, 100, 226, 0.2);
+        }
+
+        .subject-card[class*="bg-[#FBBF24]"]:hover,
+        .subject-card[style*="background-color: rgb(251, 191, 36)"]:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25),
+                        0 0 40px rgba(251, 191, 36, 0.6),
+                        0 0 60px rgba(251, 191, 36, 0.4),
+                        0 0 80px rgba(251, 191, 36, 0.2);
         }
 
         .subject-icon {
@@ -98,12 +155,20 @@
             width: 180px;
             height: 180px;
             animation: float 3s ease-in-out infinite;
+            transition: transform 0.3s ease;
         }
 
         .subject-icon img {
             width: 180px !important;
             height: 180px !important;
             object-fit: contain;
+            transition: filter 0.3s ease;
+        }
+
+        .subject-card:hover .subject-icon img {
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.6)) 
+                    drop-shadow(0 0 30px rgba(255, 255, 255, 0.4))
+                    brightness(1.2);
         }
 
         @keyframes float {
@@ -112,6 +177,19 @@
             }
             50% {
                 transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        .subject-card:hover .subject-icon {
+            animation: floatHover 3s ease-in-out infinite;
+        }
+
+        @keyframes floatHover {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0px) scale(1.1);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px) scale(1.1);
             }
         }
 

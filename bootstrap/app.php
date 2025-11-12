@@ -65,6 +65,34 @@ return Application::configure(basePath: dirname(__DIR__))
             // Verificar si es una ruta de kibi
             $isKibiRoute = $request->is('kibi/*') || $request->is('kibi');
             
+            // Rutas públicas que NO requieren autenticación
+            $publicRoutes = [
+                'kibi', // Ruta raíz
+                'kibi/contacto',
+                'kibi/contacto/exito',
+                'kibi/contacto-formulario',
+                'kibi/subscriptions',
+                'kibi/login',
+                'kibi/register',
+                'kibi/forgot-password',
+                'kibi/reset-password',
+                'kibi/auth/google',
+                'kibi/auth/google/callback',
+                'kibi/nosotros',
+                'kibi/materias-educativas',
+                'kibi/caracteristicas-administrativas',
+                'kibi/blog-descargas',
+                'kibi/articulos',
+                'kibi/articulos/*', // Artículos individuales (lectura pública)
+            ];
+            
+            // Si es una ruta pública, no redirigir al login
+            foreach ($publicRoutes as $publicRoute) {
+                if ($request->is($publicRoute) || $request->is($publicRoute . '/*')) {
+                    return null; // Dejar que Laravel maneje la excepción normalmente
+                }
+            }
+            
             // Verificar los guards que fallaron
             $guards = $e->guards();
             $isKibiGuard = in_array('kibi', $guards);

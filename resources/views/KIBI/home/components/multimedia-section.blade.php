@@ -139,8 +139,8 @@
                                         </svg>
                                     </div>
                                     <h3 class="text-lg sm:text-xl md:text-2xl font-bold mb-2 sm:mb-3" style="font-family: 'Piala', sans-serif; font-style: italic;">Tutorial Próximamente</h3>
-                                    <p class="text-xs sm:text-sm md:text-base text-blue-100 mb-3 sm:mb-4 max-w-md mx-auto">Estamos preparando un tutorial completo y detallado para que puedas aprovechar al máximo todas las funcionalidades de KIBI</p>
-                                    <div class="flex items-center justify-center space-x-2 text-xs sm:text-sm">
+                                    <p class="text-xs sm:text-sm md:text-base text-blue-100 mb-3 sm:mb-4 max-w-md mx-auto" style="font-family: 'Gotham', sans-serif;">Estamos preparando un tutorial completo y detallado para que puedas aprovechar al máximo todas las funcionalidades de KIBI</p>
+                                    <div class="flex items-center justify-center space-x-2 text-xs sm:text-sm" style="font-family: 'Gotham', sans-serif;">
                                         <div class="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
                                         <span>En desarrollo</span>
                                     </div>
@@ -148,8 +148,8 @@
                             </div>
                         </div>
                         <div class="p-3 sm:p-4 md:p-6">
-                            <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 mb-2" style="font-family: 'Piala', sans-serif; font-style: italic;">Tutorial: Primeros Pasos</h3>
-                            <p class="text-sm sm:text-base text-slate-600 mb-4">
+                            <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 mb-2" style="font-family: 'Gotham', sans-serif;">Tutorial: Primeros Pasos</h3>
+                            <p class="text-sm sm:text-base text-slate-600 mb-4" style="font-family: 'Gotham', sans-serif;">
                                 Aprende a configurar tu primera dashboard en KIBI. Este tutorial te guiará paso a paso.
                             </p>
                         </div>

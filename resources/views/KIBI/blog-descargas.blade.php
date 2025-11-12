@@ -31,22 +31,107 @@
 
     <!-- Main Content -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <!-- Tabs Navigation -->
-        <div class="flex justify-center mb-12">
-            <div class="inline-flex bg-white rounded-xl p-1 shadow-lg border border-gray-200">
-                <button onclick="showSection('blog')" id="tab-blog" class="tab-button active px-8 py-3 rounded-lg font-semibold text-sm md:text-base transition-all duration-300 flex items-center gap-2">
-                    <span class="material-icons text-lg">article</span>
-                    <span>Blog</span>
-                </button>
-                <button onclick="showSection('descargas')" id="tab-descargas" class="tab-button px-8 py-3 rounded-lg font-semibold text-sm md:text-base transition-all duration-300 flex items-center gap-2">
-                    <span class="material-icons text-lg">download</span>
-                    <span>Descargas</span>
-                </button>
-            </div>
-        </div>
-
         <!-- Blog Section -->
-        <div id="section-blog" class="section-content">
+        <div>
+            <!-- Artículos Destacados -->
+            @if(isset($articulosDestacados) && $articulosDestacados->count() > 0)
+                <div class="mb-12">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-bold text-slate-800 flex items-center gap-3">
+                            <span class="material-icons text-kibi-primary text-4xl">star</span>
+                            Artículos Destacados
+                        </h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                        @foreach($articulosDestacados as $articulo)
+                            <article class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02] bg-white border-2 border-kibi-primary/20">
+                                <!-- Badge Destacado -->
+                                <div class="absolute top-4 right-4 z-10">
+                                    <span class="px-3 py-1 bg-kibi-primary text-white text-xs font-bold rounded-full flex items-center gap-1">
+                                        <span class="material-icons text-sm">star</span>
+                                        Destacado
+                                    </span>
+                                </div>
+                                
+                                <!-- Image -->
+                                <div class="relative h-48 overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
+                                    @php
+                                        $cardImg = $articulo->url_imagen
+                                            ? asset('storage/' . ltrim($articulo->url_imagen, '/'))
+                                            : $articulo->url_imagen_banner;
+                                    @endphp
+                                    @if($cardImg)
+                                        <img src="{{ $cardImg }}" alt="{{ $articulo->titulo }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                    @else
+                                        <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-kibi-primary/20 to-kibi-secondary/20">
+                                            <span class="material-icons text-kibi-primary text-5xl opacity-80">article</span>
+                                        </div>
+                                    @endif
+                                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                </div>
+
+                                <!-- Content -->
+                                <div class="p-6">
+                                    <!-- Categories -->
+                                    @php
+                                        $categorias = $articulo->categoria ? array_unique(array_filter(array_map('trim', explode(',', $articulo->categoria)))) : [];
+                                    @endphp
+                                    @if(count($categorias) > 0)
+                                        <div class="flex flex-wrap gap-2 mb-3">
+                                            @foreach(array_slice($categorias, 0, 2) as $categoria)
+                                                <span class="article-content px-2 py-1 bg-kibi-primary/10 text-kibi-primary text-xs font-medium rounded-lg" style="font-family: 'Inter', sans-serif;">
+                                                    {{ $categoria }}
+                                                </span>
+                                            @endforeach
+                                        </div>
+                                    @endif
+
+                                    <!-- Title -->
+                                    <h3 class="article-title text-xl font-bold text-slate-800 mb-2 line-clamp-2 group-hover:text-kibi-primary transition-colors" style="font-family: 'Piala', sans-serif;">
+                                        {{ $articulo->titulo }}
+                                    </h3>
+
+                                    <!-- Subtitle -->
+                                    <p class="article-content text-gray-600 text-sm line-clamp-2 mb-4" style="font-family: 'Inter', sans-serif;">
+                                        {{ $articulo->subtitulo ?? 'Sin descripción disponible' }}
+                                    </p>
+
+                                    <!-- Footer with Buttons -->
+                                    <div class="pt-4 border-t border-gray-200 space-y-3">
+                                        <div class="flex justify-between items-center">
+                                            <span class="article-content text-xs text-gray-500" style="font-family: 'Inter', sans-serif;">{{ $articulo->created_at->format('d M Y') }}</span>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <a href="{{ route('kibi.articulos.ver', $articulo) }}" class="flex-1 px-4 py-2 bg-kibi-primary text-white rounded-lg font-semibold text-sm hover:bg-kibi-accent transition-colors flex items-center justify-center gap-2" style="font-family: 'Inter', sans-serif;">
+                                                <span class="material-icons text-sm">visibility</span>
+                                                Ver más
+                                            </a>
+                                            <a href="{{ route('kibi.articulos.descargar-pdf', $articulo) }}" class="px-4 py-2 bg-white border-2 border-kibi-primary text-kibi-primary rounded-lg font-semibold text-sm hover:bg-kibi-primary hover:text-white transition-colors flex items-center justify-center gap-2" title="Descargar PDF" style="font-family: 'Inter', sans-serif;">
+                                                <span class="material-icons text-sm">download</span>
+                                                <span class="hidden sm:inline">PDF</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            <!-- Divider -->
+            @if(isset($articulosDestacados) && $articulosDestacados->count() > 0)
+                <div class="border-t border-gray-300 my-8"></div>
+            @endif
+
+            <!-- Todos los Artículos -->
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                    <span class="material-icons text-kibi-primary text-4xl">article</span>
+                    Todos los Artículos
+                </h2>
+            </div>
+
             <!-- Search and Filters -->
             <div class="mb-8">
                 <form method="GET" action="{{ route('kibi.blog.descargas') }}" class="flex flex-col md:flex-row gap-4">
@@ -118,22 +203,30 @@
                                 @endif
 
                                 <!-- Title -->
-                                <h3 class="text-xl font-bold text-slate-800 mb-2 line-clamp-2 group-hover:text-kibi-primary transition-colors">
+                                <h3 class="article-title text-xl font-bold text-slate-800 mb-2 line-clamp-2 group-hover:text-kibi-primary transition-colors" style="font-family: 'Piala', sans-serif;">
                                     {{ $articulo->titulo }}
                                 </h3>
 
                                 <!-- Subtitle -->
-                                <p class="text-gray-600 text-sm line-clamp-2 mb-4">
+                                <p class="article-content text-gray-600 text-sm line-clamp-2 mb-4" style="font-family: 'Inter', sans-serif;">
                                     {{ $articulo->subtitulo ?? 'Sin descripción disponible' }}
                                 </p>
 
                                 <!-- Footer -->
-                                <div class="flex justify-between items-center pt-4 border-t border-gray-200">
-                                    <span class="text-xs text-gray-500">{{ $articulo->created_at->format('d M Y') }}</span>
-                                    <a href="{{ route('kibi.articulos.ver', $articulo) }}" class="text-kibi-primary font-semibold text-sm hover:text-kibi-accent transition-colors flex items-center gap-1">
-                                        Leer más
-                                        <span class="material-icons text-sm">arrow_forward</span>
-                                    </a>
+                                <div class="pt-4 border-t border-gray-200 space-y-3">
+                                    <div class="flex justify-between items-center">
+                                        <span class="article-content text-xs text-gray-500" style="font-family: 'Inter', sans-serif;">{{ $articulo->created_at->format('d M Y') }}</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <a href="{{ route('kibi.articulos.ver', $articulo) }}" class="flex-1 px-4 py-2 bg-kibi-primary text-white rounded-lg font-semibold text-sm hover:bg-kibi-accent transition-colors flex items-center justify-center gap-2" style="font-family: 'Inter', sans-serif;">
+                                            <span class="material-icons text-sm">visibility</span>
+                                            Ver más
+                                        </a>
+                                        <a href="{{ route('kibi.articulos.descargar-pdf', $articulo) }}" class="px-4 py-2 bg-white border-2 border-kibi-primary text-kibi-primary rounded-lg font-semibold text-sm hover:bg-kibi-primary hover:text-white transition-colors flex items-center justify-center gap-2" title="Descargar PDF" style="font-family: 'Inter', sans-serif;">
+                                            <span class="material-icons text-sm">download</span>
+                                            <span class="hidden sm:inline">PDF</span>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         </article>
@@ -156,93 +249,26 @@
                 </div>
             @endif
         </div>
-
-        <!-- Descargas Section -->
-        <div id="section-descargas" class="section-content hidden">
-            <div class="text-center py-20">
-                <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-kibi-primary/20 to-kibi-secondary/20 rounded-3xl mb-6">
-                    <span class="material-icons text-4xl text-kibi-primary">download</span>
-                </div>
-                <h3 class="text-2xl font-bold text-slate-800 mb-3">Recursos Descargables</h3>
-                <p class="text-gray-600 max-w-md mx-auto mb-8">
-                    Próximamente estarán disponibles recursos descargables como guías, plantillas y documentos útiles
-                </p>
-                
-                <!-- Placeholder for future downloads -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-                    <!-- Example Download Card -->
-                    <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:shadow-xl transition-shadow">
-                        <div class="w-16 h-16 bg-kibi-primary/10 rounded-xl flex items-center justify-center mb-4 mx-auto">
-                            <span class="material-icons text-kibi-primary text-3xl">description</span>
-                        </div>
-                        <h4 class="font-bold text-slate-800 mb-2">Guía de Inicio</h4>
-                        <p class="text-sm text-gray-600 mb-4">Próximamente</p>
-                        <button disabled class="w-full px-4 py-2 bg-gray-200 text-gray-500 rounded-lg font-medium cursor-not-allowed">
-                            Próximamente
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 </div>
 
 @push('styles')
 <style>
-    .tab-button {
-        color: #64748b;
+    /* Estilos de fuentes para artículos */
+    .article-title {
+        font-family: 'Piala', sans-serif !important;
+        font-weight: 600;
     }
-    .tab-button.active {
-        background: linear-gradient(135deg, #02AFC9 0%, #0087AD 100%);
-        color: white;
-        box-shadow: 0 4px 12px rgba(2, 175, 201, 0.3);
+    
+    .article-content {
+        font-family: 'Inter', sans-serif !important;
     }
-    .section-content {
-        animation: fadeIn 0.3s ease-in;
-    }
-    @keyframes fadeIn {
-        from {
-            opacity: 0;
-            transform: translateY(10px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    
+    /* Asegurar que los títulos de secciones también usen Piala */
+    h2 {
+        font-family: 'Piala', sans-serif !important;
     }
 </style>
-@endpush
-
-@push('scripts')
-<script>
-    function showSection(section) {
-        // Hide all sections
-        document.querySelectorAll('.section-content').forEach(el => {
-            el.classList.add('hidden');
-        });
-        
-        // Remove active class from all tabs
-        document.querySelectorAll('.tab-button').forEach(el => {
-            el.classList.remove('active');
-        });
-        
-        // Show selected section
-        document.getElementById('section-' + section).classList.remove('hidden');
-        
-        // Add active class to selected tab
-        document.getElementById('tab-' + section).classList.add('active');
-    }
-
-    // Initialize on page load
-    document.addEventListener('DOMContentLoaded', function() {
-        // Check if URL has hash for descargas
-        if (window.location.hash === '#descargas') {
-            showSection('descargas');
-        } else {
-            showSection('blog');
-        }
-    });
-</script>
 @endpush
 @endsection
 

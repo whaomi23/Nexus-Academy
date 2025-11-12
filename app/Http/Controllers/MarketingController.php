@@ -39,6 +39,14 @@ class MarketingController extends Controller
      */
     public function blogDescargas(Request $request)
     {
+        // Obtener artículos destacados (los 6 más recientes)
+        $articulosDestacados = Articulo::query()
+            ->where('status', 'publicado')
+            ->with('autor')
+            ->latest()
+            ->limit(6)
+            ->get();
+
         $query = Articulo::query()
             ->where('status', 'publicado')
             ->with('autor')
@@ -65,6 +73,7 @@ class MarketingController extends Controller
 
         return view('KIBI.blog-descargas', [
             'articulos' => $articulos,
+            'articulosDestacados' => $articulosDestacados,
             'categorias' => $categorias,
         ]);
     }
@@ -128,6 +137,29 @@ class MarketingController extends Controller
             ->get();
 
         return view('KIBI.admin.articulos.ver', compact('articulo', 'introHtml', 'sections', 'outroHtml', 'lecturaMin', 'articulosRelacionados'));
+    }
+
+    /**
+     * Descargar artículo como PDF
+     */
+    public function descargarPDF(Articulo $articulo)
+    {
+        $articulo->load('autor');
+        
+        // Parsear contenido
+        [$introHtml, $sections, $outroHtml] = $this->parseContenido($articulo->contenido);
+        
+        // Generar HTML para PDF
+        $html = view('KIBI.articulos.pdf', compact('articulo', 'introHtml', 'sections', 'outroHtml'))->render();
+        
+        // Usar la funcionalidad de impresión del navegador como PDF
+        // Esto es una solución simple que funciona sin librerías adicionales
+        return response()->streamDownload(function() use ($html) {
+            echo $html;
+        }, $articulo->slug . '.html', [
+            'Content-Type' => 'text/html',
+            'Content-Disposition' => 'attachment; filename="' . $articulo->slug . '.html"',
+        ]);
     }
 
     /**

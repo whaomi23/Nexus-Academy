@@ -247,6 +247,22 @@
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-100">
+                        @if($contactos->isEmpty())
+                            <tr>
+                                <td colspan="6" class="px-6 py-12 text-center">
+                                    <div class="flex flex-col items-center justify-center space-y-4">
+                                        <svg class="w-16 h-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                        </svg>
+                                        <div class="text-center">
+                                            <p class="text-lg font-semibold text-gray-900">No hay contactos</p>
+                                            <p class="text-sm text-gray-500 mt-1">Total en base de datos: {{ $stats['total'] }}</p>
+                                            <p class="text-sm text-gray-500">Nuevos: {{ $stats['nuevos'] }}</p>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endif
                         @forelse($contactos as $contacto)
                             <tr class="hover:bg-gradient-to-r hover:from-blue-50 hover:to-indigo-50 transition-all duration-200 group">
                                 <td class="px-6 py-5 align-middle">

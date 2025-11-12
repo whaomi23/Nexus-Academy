@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'KIBI - Solución de Inteligencia de Negocios - SoftLinkIA')</title>
     <meta name="description" content="@yield('description', 'Transforma tus datos en decisiones inteligentes con KIBI Business Intelligence. La plataforma más avanzada para análisis de datos empresariales.')">
 

@@ -48,18 +48,65 @@ class KibiContactManagementController extends Controller
         
         // Filtros
         if ($request->filled('status')) {
-            $contactosQuery->where('status', $request->status);
+            // Si se filtra por 'nuevo', incluir también 'pendiente' (compatibilidad)
+            if ($request->status === 'nuevo') {
+                $contactosQuery->whereIn('status', ['nuevo', 'pendiente']);
+            } else {
+                $contactosQuery->where('status', $request->status);
+            }
+        } else {
+            // Por defecto, mostrar todos los contactos (sin filtro de status)
         }
 
         if ($request->filled('search')) {
-            $contactosQuery->where(function($q) use ($request) {
-                $q->where('nombre', 'like', '%' . $request->search . '%')
-                  ->orWhere('email', 'like', '%' . $request->search . '%')
-                  ->orWhere('institucion', 'like', '%' . $request->search . '%');
+            $searchTerm = '%' . $request->search . '%';
+            $contactosQuery->where(function($q) use ($searchTerm, $request) {
+                $q->where('nombre', 'like', $searchTerm)
+                  ->orWhere('email', 'like', $searchTerm)
+                  ->orWhere('telefono', 'like', $searchTerm)
+                  ->orWhere('asunto', 'like', $searchTerm)
+                  ->orWhereRaw("JSON_EXTRACT(informacion_adicional, '$.institucion') LIKE ?", [$searchTerm])
+                  ->orWhereRaw("JSON_EXTRACT(informacion_adicional, '$.puesto') LIKE ?", [$searchTerm])
+                  ->orWhereRaw("JSON_EXTRACT(informacion_adicional, '$.ciudad') LIKE ?", [$searchTerm])
+                  ->orWhereRaw("JSON_EXTRACT(informacion_adicional, '$.estado') LIKE ?", [$searchTerm]);
             });
         }
 
+        // Log para depuración - antes de la consulta
+        \Log::info('Consultando contactos', [
+            'total_before' => KibiContact::count(),
+            'nuevos_count' => KibiContact::where('status', 'nuevo')->count(),
+            'pendientes_count' => KibiContact::where('status', 'pendiente')->count(),
+            'filters' => $request->all(),
+            'query_sql' => $contactosQuery->toSql(),
+            'query_bindings' => $contactosQuery->getBindings(),
+        ]);
+
         $contactos = $contactosQuery->latest()->paginate(10);
+        
+        // Log para depuración - después de la consulta
+        \Log::info('Contactos encontrados', [
+            'count' => $contactos->count(),
+            'total' => $contactos->total(),
+            'current_page' => $contactos->currentPage(),
+            'last_page' => $contactos->lastPage(),
+            'ids_encontrados' => $contactos->pluck('id')->toArray(),
+        ]);
+        
+        // Log de los primeros 3 contactos para verificar
+        if ($contactos->count() > 0) {
+            \Log::info('Primeros contactos encontrados', [
+                'contactos' => $contactos->take(3)->map(function($c) {
+                    return [
+                        'id' => $c->id,
+                        'nombre' => $c->nombre,
+                        'email' => $c->email,
+                        'status' => $c->status,
+                        'created_at' => $c->created_at,
+                    ];
+                })->toArray(),
+            ]);
+        }
 
         // Calcular estadísticas
         $stats = [

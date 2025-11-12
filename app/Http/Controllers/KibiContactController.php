@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\DB;
 use App\Models\KibiContact;
 
 class KibiContactController extends Controller
@@ -21,7 +22,18 @@ class KibiContactController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
+        // Log inicial para verificar que la petición llegue
+        \Log::info('Petición recibida en store()', [
+            'method' => $request->method(),
+            'url' => $request->fullUrl(),
+            'ajax' => $request->ajax(),
+            'expects_json' => $request->expectsJson(),
+            'has_csrf' => $request->has('_token'),
+            'usuario_autenticado' => auth('kibi')->check(),
+        ]);
+        
+        try {
+            $validated = $request->validate([
             'nombre' => ['required', 'string', 'max:255'],
             'apellidos' => ['nullable', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
@@ -40,6 +52,16 @@ class KibiContactController extends Controller
             'mensaje' => ['nullable', 'string', 'max:5000'],
             'terminos' => ['required'],
         ]);
+            
+            \Log::info('Validación exitosa', [
+                'validated' => array_keys($validated),
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            \Log::error('Error de validación', [
+                'errors' => $e->errors(),
+            ]);
+            throw $e;
+        }
 
         // Generar asunto automáticamente desde tipo_solicitud si no se proporciona
         $asunto = $request->input('asunto');
@@ -74,10 +96,11 @@ class KibiContactController extends Controller
         }
         
         // Validar que al menos una preferencia esté seleccionada
+        // NOTA: Si no hay preferencias, usar email por defecto para evitar bloquear el envío
         if (!$whatsapp && !$emailContact) {
-            return back()->withErrors([
-                'preferencia_contacto' => 'Debes seleccionar al menos una preferencia de contacto.'
-            ])->withInput();
+            // En lugar de rechazar, usar email como preferencia por defecto
+            $emailContact = true;
+            \Log::info('No se seleccionó preferencia de contacto, usando email por defecto');
         }
 
         // Preparar información adicional
@@ -98,16 +121,93 @@ class KibiContactController extends Controller
             return $value !== null && $value !== '';
         });
 
-        KibiContact::create([
-            'nombre' => $validated['nombre'],
-            'email' => $validated['email'],
-            'telefono' => $telefono,
-            'asunto' => $asunto,
-            'mensaje' => $validated['mensaje'] ?? '',
-            'tipo_solicitud' => $validated['tipo_solicitud'],
-            'informacion_adicional' => !empty($informacionAdicional) ? $informacionAdicional : null,
-            'status' => 'pendiente',
-        ]);
+        try {
+            // Log antes de crear
+            \Log::info('Intentando crear contacto', [
+                'nombre' => $validated['nombre'],
+                'email' => $validated['email'],
+                'telefono' => $telefono,
+                'asunto' => $asunto,
+                'tipo_solicitud' => $validated['tipo_solicitud'],
+                'usuario_autenticado' => auth('kibi')->check(),
+                'user_id' => auth('kibi')->id(),
+                'informacion_adicional' => $informacionAdicional,
+            ]);
+            
+            // Usar transacción para asegurar que se guarde correctamente
+            $contacto = DB::transaction(function () use ($validated, $telefono, $asunto, $informacionAdicional) {
+                // Crear el contacto
+                $contacto = new KibiContact();
+                $contacto->nombre = $validated['nombre'];
+                $contacto->email = $validated['email'];
+                $contacto->telefono = $telefono;
+                $contacto->asunto = $asunto;
+                $contacto->mensaje = $validated['mensaje'] ?? '';
+                $contacto->tipo_solicitud = $validated['tipo_solicitud'];
+                $contacto->informacion_adicional = !empty($informacionAdicional) ? $informacionAdicional : null;
+                $contacto->status = 'nuevo'; // Forzar status a 'nuevo'
+                
+                // Guardar el contacto
+                $saved = $contacto->save();
+                
+                if (!$saved) {
+                    \Log::error('ERROR: El método save() retornó false');
+                    throw new \Exception('No se pudo guardar el contacto. El método save() retornó false.');
+                }
+                
+                if (!$contacto->id) {
+                    \Log::error('ERROR: El contacto no tiene ID después de guardar');
+                    throw new \Exception('No se pudo guardar el contacto. No se generó un ID.');
+                }
+                
+                \Log::info('Contacto guardado en transacción', [
+                    'saved' => $saved,
+                    'id' => $contacto->id,
+                    'nombre' => $contacto->nombre,
+                    'email' => $contacto->email,
+                    'status' => $contacto->status,
+                ]);
+                
+                return $contacto;
+            });
+            
+            // Verificar que realmente se guardó en la base de datos
+            $verificacion = KibiContact::find($contacto->id);
+            if (!$verificacion) {
+                \Log::error('ERROR CRÍTICO: El contacto no se encontró después de guardar', [
+                    'id_intentado' => $contacto->id,
+                ]);
+                throw new \Exception('El contacto se guardó pero no se encontró en la base de datos.');
+            } else {
+                \Log::info('Contacto verificado en BD', [
+                    'id' => $verificacion->id,
+                    'status' => $verificacion->status,
+                    'nombre' => $verificacion->nombre,
+                    'email' => $verificacion->email,
+                ]);
+            }
+            
+            // Recargar el modelo para asegurar que tenemos los datos actualizados
+            $contacto->refresh();
+            
+        } catch (\Exception $e) {
+            \Log::error('Error al crear contacto', [
+                'error' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error al guardar el contacto: ' . $e->getMessage(),
+                    'error_details' => config('app.debug') ? $e->getMessage() : null
+                ], 500);
+            }
+            
+            return back()->withErrors(['error' => 'Error al guardar el contacto: ' . $e->getMessage()])->withInput();
+        }
 
         // Verificar si el usuario está autenticado y tiene los permisos necesarios
         $user = auth('kibi')->user();
@@ -120,7 +220,8 @@ class KibiContactController extends Controller
                 return response()->json([
                     'success' => true,
                     'message' => 'Contacto creado exitosamente. Puedes gestionarlo desde aquí.',
-                    'redirect' => route('kibi.contacts.index')
+                    'redirect' => route('kibi.contacts.index'),
+                    'contact_id' => $contacto->id
                 ]);
             }
 

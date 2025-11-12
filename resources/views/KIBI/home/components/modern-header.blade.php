@@ -167,9 +167,9 @@
     width: 100%;
 }
 
-/* Ajustar el body para compensar el header fijo */
+/* Ajustar el body para compensar el header fijo y agregar separación */
 body {
-    padding-top: 0;
+    padding-top: 20px; /* Separación entre header y contenido */
 }
 
 /* Transición suave para el menú móvil */
@@ -275,8 +275,12 @@ function handleHeaderScroll() {
         header.classList.remove('scrolled');
     }
 
-    if (currentScrollTop > lastScrollTop && currentScrollTop > 100) {
-        // Scrolling hacia abajo - ocultar header
+    // Si está hasta arriba (scrollTop = 0), siempre mostrar el header
+    if (currentScrollTop <= 0) {
+        header.style.transform = 'translateY(0)';
+        header.classList.remove('header-hidden');
+    } else if (currentScrollTop > lastScrollTop && currentScrollTop > 100) {
+        // Scrolling hacia abajo y no está arriba - ocultar header
         header.style.transform = 'translateY(-100%)';
         header.classList.add('header-hidden');
     } else if (currentScrollTop < lastScrollTop) {
@@ -395,6 +399,13 @@ function throttledScroll() {
 
     // Inicializar posición del scroll
     lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    // Asegurar que el header esté visible si estamos en la parte superior
+    const header = document.getElementById('main-header');
+    if (header && lastScrollTop <= 0) {
+        header.style.transform = 'translateY(0)';
+        header.classList.remove('header-hidden');
+    }
 
     console.log('Mobile menu and scroll behavior initialized');
 });

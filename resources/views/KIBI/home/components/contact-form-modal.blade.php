@@ -1,13 +1,50 @@
 <!-- intl-tel-input CSS -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.min.css" />
 
+<!-- SweetAlert2 CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
 <!-- Estilos CSS para optimización móvil -->
 <style>
 /* Ajustes para que intl-tel-input combine con el diseño */
-.iti { width: 100%; }
+.iti { 
+    width: 100%; 
+    position: relative;
+}
 .iti__flag { box-shadow: none; }
 .iti--allow-dropdown input { padding-left: 58px; }
 .tel-input-custom { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+
+/* Asegurar que el dropdown de intl-tel-input no se superponga al header sticky */
+#contact-modal .iti__country-list {
+    z-index: 10 !important;
+    max-height: 200px;
+    overflow-y: auto;
+    position: absolute !important;
+}
+
+/* Asegurar que el header sticky esté por encima del dropdown */
+#contact-modal .sticky {
+    z-index: 100 !important;
+    background-color: white !important;
+}
+
+/* Asegurar que el contenedor del modal tenga el contexto de apilamiento correcto */
+#contact-modal .bg-white {
+    position: relative;
+    z-index: 1;
+}
+
+/* Asegurar que el campo de teléfono se comporte como los demás campos */
+#contact-modal .iti {
+    position: relative;
+    z-index: 1;
+}
+
+/* Cuando el dropdown está abierto, asegurar que no se superponga al header */
+#contact-modal .iti--show-flags {
+    z-index: 1;
+}
 
 /* Contornos azules en campos del formulario del modal */
 #contact-modal input[type="text"],
@@ -108,6 +145,74 @@
         gap: 0.75rem;
     }
 }
+
+/* Aplicar fuente Gotham a todo el formulario */
+#contact-modal {
+    font-family: 'Gotham', sans-serif !important;
+}
+
+/* Títulos del modal */
+#contact-modal h2,
+#contact-modal h3 {
+    font-family: 'Gotham', sans-serif !important;
+    font-weight: bold !important;
+}
+
+/* Labels */
+#contact-modal label {
+    font-family: 'Gotham', sans-serif !important;
+    font-weight: bold !important;
+}
+
+/* Inputs, textareas y selects */
+#contact-modal input,
+#contact-modal textarea,
+#contact-modal select,
+#contact-modal option {
+    font-family: 'Gotham', sans-serif !important;
+}
+
+/* Placeholders */
+#contact-modal input::placeholder,
+#contact-modal textarea::placeholder {
+    font-family: 'Gotham', sans-serif !important;
+}
+
+/* Botones */
+#contact-modal button {
+    font-family: 'Gotham', sans-serif !important;
+    font-weight: bold !important;
+}
+
+/* Mensajes de éxito y error */
+#contact-modal .bg-green-50,
+#contact-modal .bg-red-50,
+#contact-modal .alert-message {
+    font-family: 'Gotham', sans-serif !important;
+}
+
+/* Títulos de mensajes de éxito y error */
+#contact-modal .bg-green-50 h3,
+#contact-modal .bg-red-50 h3,
+#contact-modal .alert-message h3 {
+    font-weight: bold !important;
+}
+
+/* Texto del modal */
+#contact-modal p {
+    font-family: 'Gotham', sans-serif !important;
+}
+
+/* Formulario y todos sus elementos */
+#contact-form,
+#contact-form * {
+    font-family: 'Gotham', sans-serif !important;
+}
+
+/* Excepción: mantener Inter solo para el logo Kibi */
+#contact-modal .font-bold[style*="Inter"] {
+    font-family: 'Inter', sans-serif !important;
+}
 </style>
 
 <!-- Modal de Formulario de Contacto -->
@@ -139,51 +244,7 @@
         <form id="contact-form" action="{{ route('kibi.contact.store') }}" method="POST" class="p-4 sm:p-6 space-y-4 sm:space-y-6">
             @csrf
 
-            <!-- Mostrar mensaje de éxito -->
-            @if (session('success'))
-                <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
-                    <div class="flex">
-                        <div class="flex-shrink-0">
-                            <svg class="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                        <div class="ml-3">
-                            <h3 class="text-sm font-medium text-green-800">
-                                ¡Mensaje enviado exitosamente!
-                            </h3>
-                            <div class="mt-2 text-sm text-green-700">
-                                {{ session('success') }}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @endif
-
-            <!-- Mostrar errores de validación -->
-            @if ($errors->any())
-                <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
-                    <div class="flex">
-                        <div class="flex-shrink-0">
-                            <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                        <div class="ml-3">
-                            <h3 class="text-sm font-medium text-red-800">
-                                Por favor corrige los siguientes errores:
-                            </h3>
-                            <div class="mt-2 text-sm text-red-700">
-                                <ul class="list-disc pl-5 space-y-1">
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @endif
+            <!-- Los mensajes de éxito y error se mostrarán con SweetAlert2 -->
             <!-- Nombre -->
             <div>
                 <label for="nombre" class="block text-sm font-medium text-slate-700 mb-2">
@@ -391,15 +452,33 @@ function openContactModal() {
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
 
+        // Asegurar que el event listener del formulario esté agregado
+        const form = document.getElementById('contact-form');
+        if (form && !form.hasAttribute('data-listener-added')) {
+            form.addEventListener('submit', handleContactFormSubmit);
+            form.setAttribute('data-listener-added', 'true');
+        }
+
         // Inicializar intl-tel-input si no está inicializado
         const phoneInputModal = modal.querySelector('#celular');
         if (phoneInputModal && window.intlTelInput && !phoneInputModal.classList.contains('iti__tel-input')) {
-            window.intlTelInput(phoneInputModal, {
+            const itiInstance = window.intlTelInput(phoneInputModal, {
                 initialCountry: 'mx',
                 separateDialCode: true,
                 preferredCountries: ['mx', 'us', 'es', 'co'],
                 utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js'
             });
+
+            // Cerrar el dropdown cuando se hace scroll en el modal
+            const modalContent = modal.querySelector('.bg-white');
+            if (modalContent) {
+                modalContent.addEventListener('scroll', function() {
+                    const countryList = modal.querySelector('.iti__country-list');
+                    if (countryList && !countryList.classList.contains('iti__hide')) {
+                        itiInstance.closeDropdown();
+                    }
+                }, { passive: true });
+            }
         }
 
         // Enfocar el primer campo
@@ -424,138 +503,387 @@ function closeContactModal() {
         if (form) {
             form.reset();
         }
+        
+        // Resetear la bandera de envío
+        isSubmitting = false;
     }
 }
 
+// Variable para prevenir doble envío
+let isSubmitting = false;
+
 // Función para manejar el envío del formulario
 function handleContactFormSubmit(e) {
-    e.preventDefault(); // Prevenir el envío normal del formulario
+    // Prevenir el envío normal del formulario
+    if (e && e.preventDefault) {
+        e.preventDefault();
+    }
+    
+    // Obtener el formulario
+    const form = e?.target || document.getElementById('contact-form');
+    if (!form) {
+        console.error('No se encontró el formulario');
+        return false;
+    }
 
-    console.log('Formulario enviándose vía AJAX...', e.target);
+    // Prevenir doble envío
+    if (isSubmitting) {
+        console.warn('El formulario ya se está enviando, ignorando solicitud duplicada');
+        return false;
+    }
+
+    // Marcar como enviándose
+    isSubmitting = true;
+
+    console.log('Formulario enviándose vía AJAX...', form);
 
     // Mostrar loading en el botón
-    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (!submitBtn) {
+        console.error('No se encontró el botón de envío');
+        return false;
+    }
+    
     const originalText = submitBtn.textContent;
     submitBtn.textContent = 'Enviando...';
     submitBtn.disabled = true;
 
     // Recopilar datos del formulario
-    const formData = new FormData(e.target);
+    const formData = new FormData(form);
 
+    // Formatear el teléfono con intl-tel-input si está disponible
+    const phoneInput = form.querySelector('#celular');
+    if (phoneInput && window.intlTelInput) {
+        try {
+            // Intentar obtener la instancia usando getInstance si está disponible
+            let itiInstance = null;
+            if (typeof window.intlTelInput.getInstance === 'function') {
+                itiInstance = window.intlTelInput.getInstance(phoneInput);
+            } else {
+                // Si getInstance no está disponible, buscar la instancia en el elemento
+                itiInstance = phoneInput._itiInstance || phoneInput.iti || null;
+            }
+            
+            if (itiInstance && typeof itiInstance.getNumber === 'function') {
+                // Obtener el número completo con código de país
+                const fullNumber = itiInstance.getNumber();
+                if (fullNumber) {
+                    formData.set('celular', fullNumber);
+                    console.log('Número formateado:', fullNumber);
+                }
+            }
+        } catch (error) {
+            console.warn('Error al obtener número de teléfono:', error);
+            // Continuar sin formatear el número
+        }
+    }
+
+    // Obtener el token CSRF
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || 
+                     form.querySelector('input[name="_token"]')?.value;
+
+    if (!csrfToken) {
+        showErrorMessage('Error de seguridad. Por favor, recarga la página e inténtalo de nuevo.');
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+        isSubmitting = false; // Permitir nuevos envíos
+        return;
+    }
+
+    // Log para depuración
+    console.log('URL del formulario:', form.action);
+    console.log('Token CSRF:', csrfToken ? 'Presente' : 'Faltante');
+    console.log('Datos del formulario:', Object.fromEntries(formData));
+    
+    // Crear un timeout para evitar que se quede colgado
+    const timeoutId = setTimeout(() => {
+        console.error('Timeout: La petición está tardando demasiado');
+        showErrorMessage('La petición está tardando demasiado. Por favor, verifica tu conexión e inténtalo de nuevo.');
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    }, 30000); // 30 segundos
+    
     // Enviar datos vía AJAX
-    fetch(e.target.action, {
+    fetch(form.action, {
         method: 'POST',
         body: formData,
         headers: {
             'X-Requested-With': 'XMLHttpRequest',
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            'X-CSRF-TOKEN': csrfToken,
+            'Accept': 'application/json'
         }
     })
-    .then(response => {
+    .then(async response => {
+        console.log('Respuesta recibida:', response.status, response.statusText);
+        
+        const contentType = response.headers.get('content-type');
+        console.log('Content-Type:', contentType);
+        
         if (response.ok) {
-            return response.json();
+            if (contentType && contentType.includes('application/json')) {
+                try {
+                    const data = await response.json();
+                    console.log('Datos JSON recibidos:', data);
+                    return data;
+                } catch (jsonError) {
+                    console.error('Error al parsear JSON:', jsonError);
+                    return { success: true, message: 'Mensaje enviado exitosamente' };
+                }
+            }
+            return { success: true, message: 'Mensaje enviado exitosamente' };
         }
-        throw new Error('Error en la respuesta del servidor');
+
+        // Manejar errores de validación (422)
+        if (response.status === 422) {
+            try {
+                const errorData = await response.json();
+                console.log('Errores de validación completos:', JSON.stringify(errorData, null, 2));
+                
+                // Extraer todos los mensajes de error
+                let allErrors = {};
+                let errorMessage = '';
+                
+                if (errorData.errors) {
+                    allErrors = errorData.errors;
+                    // Construir mensaje con todos los errores
+                    const errorMessages = [];
+                    for (const [field, messages] of Object.entries(errorData.errors)) {
+                        if (Array.isArray(messages)) {
+                            errorMessages.push(...messages);
+                        } else if (typeof messages === 'string') {
+                            errorMessages.push(messages);
+                        }
+                    }
+                    errorMessage = errorMessages.join('\n');
+                } else if (errorData.message) {
+                    errorMessage = errorData.message;
+                    allErrors = { general: [errorData.message] };
+                } else {
+                    errorMessage = 'Error de validación en el formulario. Por favor, verifica todos los campos requeridos.';
+                    allErrors = { general: [errorMessage] };
+                }
+                
+                // Mostrar el mensaje de error directamente
+                showErrorMessage(errorMessage || 'Error de validación en el formulario. Por favor, verifica todos los campos.');
+                
+                // Restaurar el botón y la bandera de envío
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                isSubmitting = false; // Permitir nuevos envíos
+                
+                // No continuar con el flujo normal
+                return;
+            } catch (jsonError) {
+                console.error('Error al parsear errores de validación:', jsonError);
+                const errorMsg = jsonError.message || 'Error de validación en el formulario. Por favor, verifica todos los campos.';
+                showErrorMessage(errorMsg);
+                
+                // Restaurar el botón y la bandera de envío
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                isSubmitting = false; // Permitir nuevos envíos
+                return;
+            }
+        }
+
+        // Otros errores
+        try {
+            const errorText = await response.text();
+            console.log('Error del servidor:', errorText);
+            throw { type: 'server', message: errorText || 'Error en el servidor' };
+        } catch (textError) {
+            console.error('Error al leer respuesta:', textError);
+            throw { type: 'server', message: `Error ${response.status}: ${response.statusText}` };
+        }
     })
     .then(data => {
-        if (data.success) {
-            // Mostrar mensaje de éxito
-            showSuccessMessage(data.message);
-
+        clearTimeout(timeoutId); // Limpiar el timeout
+        
+        if (data && data.success) {
             // Limpiar el formulario
-            e.target.reset();
+            form.reset();
+            
+            // Limpiar intl-tel-input si está disponible
+            if (phoneInput && window.intlTelInput) {
+                try {
+                    let itiInstance = null;
+                    if (typeof window.intlTelInput.getInstance === 'function') {
+                        itiInstance = window.intlTelInput.getInstance(phoneInput);
+                    } else {
+                        itiInstance = phoneInput._itiInstance || phoneInput.iti || null;
+                    }
+                    
+                    if (itiInstance && typeof itiInstance.setNumber === 'function') {
+                        itiInstance.setNumber('');
+                    }
+                } catch (error) {
+                    console.warn('Error al limpiar teléfono:', error);
+                }
+            }
 
-            // Restaurar el botón
+            // Restaurar el botón y la bandera de envío
             submitBtn.textContent = originalText;
             submitBtn.disabled = false;
+            isSubmitting = false; // Permitir nuevos envíos
 
-            // Cerrar modal después de 3 segundos
-            setTimeout(() => {
-                closeContactModal();
-            }, 3000);
+            // Si hay una redirección (para usuarios marketing/admin), redirigir después de mostrar el mensaje
+            if (data.redirect) {
+                // Mostrar mensaje de éxito brevemente y luego redirigir
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        title: '¡Éxito!',
+                        text: data.message,
+                        icon: 'success',
+                        confirmButtonText: 'Ver Contactos',
+                        confirmButtonColor: '#10b981',
+                        customClass: {
+                            popup: 'rounded-2xl shadow-2xl',
+                            title: 'font-bold',
+                            confirmButton: 'font-bold'
+                        },
+                        buttonsStyling: true,
+                        timer: 3000,
+                        timerProgressBar: true
+                    }).then(() => {
+                        window.location.href = data.redirect;
+                    });
+                } else {
+                    // Fallback si SweetAlert2 no está disponible - usar showSuccessMessage
+                    showSuccessMessage(data.message, false);
+                    setTimeout(() => {
+                        window.location.href = data.redirect;
+                    }, 2000);
+                }
+            } else {
+                // Mostrar mensaje de éxito y cerrar el modal después de aceptar
+                showSuccessMessage(data.message, true);
+            }
         } else {
             // Mostrar mensaje de error
-            showErrorMessage(data.message);
+            showErrorMessage(data?.message || 'Hubo un error al procesar tu solicitud');
 
-            // Restaurar el botón
+            // Restaurar el botón y la bandera de envío
             submitBtn.textContent = originalText;
             submitBtn.disabled = false;
+            isSubmitting = false; // Permitir nuevos envíos
         }
     })
     .catch(error => {
-        console.error('Error:', error);
+        clearTimeout(timeoutId); // Limpiar el timeout
+        
+        console.error('Error completo:', error);
+        if (error.stack) {
+            console.error('Stack trace:', error.stack);
+        }
 
-        // Mostrar mensaje de error
-        showErrorMessage('Hubo un error al enviar tu solicitud. Por favor, inténtalo de nuevo.');
+        // Manejar errores de validación
+        if (error && error.type === 'validation' && error.errors) {
+            let errorMessages = [];
+            for (const [field, messages] of Object.entries(error.errors)) {
+                if (Array.isArray(messages)) {
+                    errorMessages.push(...messages);
+                } else if (typeof messages === 'string') {
+                    errorMessages.push(messages);
+                } else {
+                    errorMessages.push(String(messages));
+                }
+            }
+            
+            // Si hay mensajes específicos, mostrarlos; si no, mostrar mensaje genérico
+            if (errorMessages.length > 0) {
+                showErrorMessage(errorMessages.join('\n'));
+            } else {
+                showErrorMessage('Por favor, completa todos los campos requeridos correctamente.');
+            }
+        } else if (error && error.message) {
+            // Mostrar mensaje de error específico
+            showErrorMessage(error.message);
+        } else {
+            // Mostrar mensaje de error genérico
+            showErrorMessage('Hubo un error al enviar tu solicitud. Por favor, verifica tu conexión e inténtalo de nuevo.');
+        }
 
-        // Restaurar el botón
+        // Restaurar el botón y la bandera de envío
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
+        isSubmitting = false; // Permitir nuevos envíos
     });
 }
 
-// Función para mostrar mensaje de éxito
-function showSuccessMessage(message) {
-    // Remover mensajes anteriores
-    const existingMessages = document.querySelectorAll('.alert-message');
-    existingMessages.forEach(msg => msg.remove());
-
-    // Crear mensaje de éxito
-    const successDiv = document.createElement('div');
-    successDiv.className = 'alert-message bg-green-50 border border-green-200 rounded-lg p-4 mb-4';
-    successDiv.innerHTML = `
-        <div class="flex">
-            <div class="flex-shrink-0">
-                <svg class="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                </svg>
-            </div>
-            <div class="ml-3">
-                <h3 class="text-sm font-medium text-green-800">
-                    ¡Mensaje enviado exitosamente!
-                </h3>
-                <div class="mt-2 text-sm text-green-700">
-                    ${message}
-                </div>
-            </div>
-        </div>
-    `;
-
-    // Insertar al inicio del formulario
-    const form = document.getElementById('contact-form');
-    form.insertBefore(successDiv, form.firstChild);
+// Función para mostrar mensaje de éxito con SweetAlert2
+function showSuccessMessage(message, closeModal = false) {
+    // Asegurar que SweetAlert2 esté cargado
+    if (typeof Swal === 'undefined') {
+        console.error('SweetAlert2 no está cargado. Asegúrate de incluir la librería.');
+        // Intentar cargar SweetAlert2 dinámicamente
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/sweetalert2@11';
+        script.onload = () => {
+            mostrarMensajeExito(message, closeModal);
+        };
+        document.head.appendChild(script);
+        return;
+    }
+    
+    mostrarMensajeExito(message, closeModal);
 }
 
-// Función para mostrar mensaje de error
+function mostrarMensajeExito(message, closeModal) {
+    const swalConfig = {
+        title: '¡Éxito!',
+        text: message || '¡Mensaje enviado exitosamente!',
+        icon: 'success',
+        confirmButtonText: 'Aceptar',
+        confirmButtonColor: '#10b981',
+        customClass: {
+            popup: 'rounded-2xl shadow-2xl',
+            title: 'font-bold',
+            confirmButton: 'font-bold'
+        },
+        buttonsStyling: true
+    };
+
+    if (closeModal) {
+        Swal.fire(swalConfig).then(() => {
+            closeContactModal();
+        });
+    } else {
+        Swal.fire(swalConfig);
+    }
+}
+
+// Función para mostrar mensaje de error con SweetAlert2
 function showErrorMessage(message) {
-    // Remover mensajes anteriores
-    const existingMessages = document.querySelectorAll('.alert-message');
-    existingMessages.forEach(msg => msg.remove());
+    // Asegurar que SweetAlert2 esté cargado
+    if (typeof Swal === 'undefined') {
+        console.error('SweetAlert2 no está cargado. Asegúrate de incluir la librería.');
+        // Intentar cargar SweetAlert2 dinámicamente
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/sweetalert2@11';
+        script.onload = () => {
+            mostrarMensajeError(message);
+        };
+        document.head.appendChild(script);
+        return;
+    }
+    
+    mostrarMensajeError(message);
+}
 
-    // Crear mensaje de error
-    const errorDiv = document.createElement('div');
-    errorDiv.className = 'alert-message bg-red-50 border border-red-200 rounded-lg p-4 mb-4';
-    errorDiv.innerHTML = `
-        <div class="flex">
-            <div class="flex-shrink-0">
-                <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
-                </svg>
-            </div>
-            <div class="ml-3">
-                <h3 class="text-sm font-medium text-red-800">
-                    Error al enviar el formulario
-                </h3>
-                <div class="mt-2 text-sm text-red-700">
-                    ${message}
-                </div>
-            </div>
-        </div>
-    `;
-
-    // Insertar al inicio del formulario
-    const form = document.getElementById('contact-form');
-    form.insertBefore(errorDiv, form.firstChild);
+function mostrarMensajeError(message) {
+    Swal.fire({
+        title: 'Error',
+        text: message || 'Hubo un error al procesar tu solicitud',
+        icon: 'error',
+        confirmButtonText: 'Aceptar',
+        confirmButtonColor: '#ef4444',
+        customClass: {
+            popup: 'rounded-2xl shadow-2xl',
+            title: 'font-bold',
+            confirmButton: 'font-bold'
+        },
+        buttonsStyling: true
+    });
 }
 
 // Inicializar cuando el DOM esté listo
@@ -572,9 +900,16 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
+    // Agregar el event listener del formulario (solo una vez)
     const form = document.getElementById('contact-form');
-    if (form) {
+    if (form && !form.hasAttribute('data-listener-added')) {
         form.addEventListener('submit', handleContactFormSubmit);
+        form.setAttribute('data-listener-added', 'true');
+        console.log('Event listener agregado al formulario');
+    } else if (form) {
+        console.log('Event listener ya estaba agregado al formulario');
+    } else {
+        console.warn('Formulario no encontrado en DOMContentLoaded');
     }
 
     // Cerrar modal al hacer clic fuera de él
@@ -594,11 +929,60 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Cerrar modal automáticamente después de 3 segundos si hay mensaje de éxito
+    // Cerrar el dropdown de intl-tel-input cuando se hace scroll en el modal
+    const modalContent = document.querySelector('#contact-modal .bg-white');
+    if (modalContent && itiInstanceModal) {
+        modalContent.addEventListener('scroll', function() {
+            // Cerrar el dropdown si está abierto
+            const countryList = document.querySelector('#contact-modal .iti__country-list');
+            if (countryList && !countryList.classList.contains('iti__hide')) {
+                itiInstanceModal.closeDropdown();
+            }
+        });
+    }
+
+    // Mostrar mensajes de sesión con SweetAlert2 al cargar la página
     @if (session('success'))
-        setTimeout(() => {
-            closeContactModal();
-        }, 3000);
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                title: '¡Éxito!',
+                text: '{{ session('success') }}',
+                icon: 'success',
+                confirmButtonText: 'Aceptar',
+                confirmButtonColor: '#10b981',
+                customClass: {
+                    popup: 'rounded-2xl shadow-2xl',
+                    title: 'font-bold',
+                    confirmButton: 'font-bold'
+                },
+                buttonsStyling: true
+            }).then(() => {
+                closeContactModal();
+            });
+        }
+    @endif
+
+    @if ($errors->any())
+        if (typeof Swal !== 'undefined') {
+            let errorMessages = '';
+            @foreach ($errors->all() as $error)
+                errorMessages += '{{ $error }}\n';
+            @endforeach
+            
+            Swal.fire({
+                title: 'Error de validación',
+                text: errorMessages.trim(),
+                icon: 'error',
+                confirmButtonText: 'Aceptar',
+                confirmButtonColor: '#ef4444',
+                customClass: {
+                    popup: 'rounded-2xl shadow-2xl',
+                    title: 'font-bold',
+                    confirmButton: 'font-bold'
+                },
+                buttonsStyling: true
+            });
+        }
     @endif
 });
 </script>
@@ -606,3 +990,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- intl-tel-input JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"></script>
+
+<!-- SweetAlert2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

@@ -1,5 +1,10 @@
 <!-- Footer KIBI Compacto -->
-<footer class="bg-[#018BB0] text-white">
+@php
+    $footerBgColor = $footerBgColor ?? 'bg-[#018BB0]';
+    $footerPrimaryColor = $footerBgColor === 'bg-[#6D9F3E]' ? '#6D9F3E' : '#018BB0';
+    $focusRingColor = $footerBgColor === 'bg-[#6D9F3E]' ? 'focus:ring-[#6D9F3E]' : 'focus:ring-[#018BB0]';
+@endphp
+<footer class="{{ $footerBgColor }} text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <!-- Contenido principal del footer -->
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
@@ -7,7 +12,7 @@
             <div class="lg:col-span-2">
                 <div class="flex items-center mb-4">
                     <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center mr-3">
-                        <span class="text-[#018BB0] font-bold text-sm">K</span>
+                        <span class="font-bold text-sm" style="color: {{ $footerPrimaryColor }};">K</span>
                     </div>
                     <span class="text-white font-bold text-xl" style="font-family: 'Piala', sans-serif;">KIBI</span>
                 </div>
@@ -16,13 +21,13 @@
                 </p>
                 <!-- Newsletter compacto -->
                 <div class="bg-white rounded-lg p-4 mb-4">
-                    <p class="text-[#018BB0] text-sm mb-3" style="font-family: 'Piala', sans-serif;">Mantente actualizado</p>
+                    <p class="text-sm mb-3" style="font-family: 'Piala', sans-serif; color: {{ $footerPrimaryColor }};">Mantente actualizado</p>
                     <form id="subscription-form" class="space-y-3">
                         @csrf
                         <div class="flex space-x-2">
                             <input type="email" name="email" id="subscription-email" placeholder="tu@email.com" required
-                                   class="flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-[#018BB0] focus:border-transparent">
-                            <button type="submit" id="subscription-btn" class="bg-[#018BB0] text-white px-4 py-2 rounded text-sm font-bold hover:bg-[#016a8a] transition-colors" style="font-family: 'Piala', sans-serif;">
+                                   class="flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 {{ $focusRingColor }} focus:border-transparent">
+                            <button type="submit" id="subscription-btn" class="text-white px-4 py-2 rounded text-sm font-bold hover:opacity-90 transition-colors" style="font-family: 'Piala', sans-serif; background-color: {{ $footerPrimaryColor }};">
                                 Suscribirse
                             </button>
                         </div>
@@ -83,7 +88,7 @@
                     <div class="bg-[#F4C336] rounded-lg p-3 mb-3">
                         <p class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif;">SOPORTE 24/7</p>
                         <p class="text-white text-xs mb-2" style="font-family: 'Piala', sans-serif;">Clientes Premium</p>
-                        <a href="https://wa.me/5215522614633" target="_blank" rel="noopener noreferrer" class="block text-center bg-white text-[#018BB0] px-3 py-1 rounded text-xs font-bold hover:bg-gray-100 transition-colors w-full" style="font-family: 'Piala', sans-serif;">
+                        <a href="https://wa.me/5215522614633" target="_blank" rel="noopener noreferrer" class="block text-center bg-white px-3 py-1 rounded text-xs font-bold hover:bg-gray-100 transition-colors w-full" style="font-family: 'Piala', sans-serif; color: {{ $footerPrimaryColor }};">
                             Contactar Soporte
                         </a>
                     </div>

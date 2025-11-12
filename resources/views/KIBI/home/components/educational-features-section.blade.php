@@ -81,11 +81,11 @@
         @keyframes rippleWave-educational {
             0% {
                 transform: scale(1);
-                box-shadow: 0 0 0 0 rgba(1, 139, 176, 0.7);
+                box-shadow: 0 0 0 0 rgba(1, 139, 176, 0.8);
             }
             50% {
-                transform: scale(1.05);
-                box-shadow: 0 0 0 20px rgba(1, 139, 176, 0);
+                transform: scale(1.005);
+                box-shadow: 0 0 0 5px rgba(1, 139, 176, 0);
             }
             100% {
                 transform: scale(1);
@@ -118,7 +118,7 @@
 
         @keyframes ping-educational {
             75%, 100% {
-                transform: scale(2);
+                transform: scale(1.3);
                 opacity: 0;
             }
         }
@@ -126,9 +126,10 @@
         .ripple-ring-educational {
             position: absolute;
             inset: 0;
-            border-radius: 1rem;
+            border-radius: 2rem;
             background: rgba(1, 139, 176, 0.4);
             animation: ping-educational 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+            z-index: 0;
         }
 
         .ripple-ring-educational:nth-child(2) {
@@ -232,8 +233,8 @@
             <img src="/kibbi-images/lapiz.png" alt="Lápiz" class="w-full h-full object-contain drop-shadow-lg">
         </div>
         
-        <!-- Libro - Centro inferior derecha -->
-        <div class="hidden md:block absolute bottom-20 right-[12%] md:right-[15%] w-28 h-28 md:w-36 md:h-36 floating-decorative-image-educational z-10" style="animation: float2-educational 9s ease-in-out infinite, decorativeGlow-educational 3.5s ease-in-out infinite, decorativePulse-educational 4.5s ease-in-out infinite;">
+        <!-- Libro - Centro izquierda -->
+        <div class="hidden md:block absolute top-1/2 -translate-y-1/2 left-[8%] md:left-[10%] w-28 h-28 md:w-36 md:h-36 floating-decorative-image-educational z-10" style="animation: float2-educational 9s ease-in-out infinite, decorativeGlow-educational 3.5s ease-in-out infinite, decorativePulse-educational 4.5s ease-in-out infinite;">
             <img src="/kibbi-images/libro.png" alt="Libro" class="w-full h-full object-contain drop-shadow-lg">
         </div>
         
@@ -264,7 +265,7 @@
                 <div class="absolute inset-0 bg-[#018BB0] rounded-2xl transform rotate-2"></div>
                 
                 <!-- Contenedor del contenido -->
-                <div class="relative bg-[#018BB0] rounded-2xl p-8 transform -rotate-1 feature-hero-card feature-hero-card-educational w-80 h-64 md:w-96 md:h-72 mx-auto flex flex-col items-center justify-center overflow-hidden">
+                <div class="relative bg-[#018BB0] rounded-2xl p-8 transform -rotate-1 feature-hero-card feature-hero-card-educational w-80 h-64 md:w-96 md:h-72 mx-auto flex flex-col items-center justify-center" style="overflow: visible;">
                     <!-- Anillos de onda -->
                     <div class="ripple-ring-educational"></div>
                     <div class="ripple-ring-educational"></div>

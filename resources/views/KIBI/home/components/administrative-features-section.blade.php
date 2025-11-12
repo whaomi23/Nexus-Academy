@@ -81,11 +81,11 @@
         @keyframes rippleWave-administrative {
             0% {
                 transform: scale(1);
-                box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7);
+                box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.8);
             }
             50% {
-                transform: scale(1.05);
-                box-shadow: 0 0 0 20px rgba(250, 204, 21, 0);
+                transform: scale(1.005);
+                box-shadow: 0 0 0 5px rgba(250, 204, 21, 0);
             }
             100% {
                 transform: scale(1);
@@ -117,7 +117,7 @@
 
         @keyframes ping-administrative {
             75%, 100% {
-                transform: scale(2);
+                transform: scale(1.3);
                 opacity: 0;
             }
         }
@@ -125,9 +125,10 @@
         .ripple-ring-administrative {
             position: absolute;
             inset: 0;
-            border-radius: 1rem;
+            border-radius: 2rem;
             background: rgba(250, 204, 21, 0.4);
             animation: ping-administrative 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+            z-index: 0;
         }
 
         .ripple-ring-administrative:nth-child(2) {
@@ -264,7 +265,7 @@
                 <div class="absolute inset-0 bg-yellow-400 rounded-2xl transform rotate-2"></div>
                 
                 <!-- Contenedor del contenido -->
-                <div class="relative bg-yellow-400 rounded-2xl p-8 transform -rotate-1 feature-hero-card feature-hero-card-administrative w-80 h-64 md:w-96 md:h-72 mx-auto flex flex-col items-center justify-center overflow-hidden">
+                <div class="relative bg-yellow-400 rounded-2xl p-8 transform -rotate-1 feature-hero-card feature-hero-card-administrative w-80 h-64 md:w-96 md:h-72 mx-auto flex flex-col items-center justify-center" style="overflow: visible;">
                     <!-- Anillos de onda -->
                     <div class="ripple-ring-administrative"></div>
                     <div class="ripple-ring-administrative"></div>

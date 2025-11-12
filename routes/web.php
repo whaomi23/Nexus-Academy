@@ -58,6 +58,7 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
 
     Route::get('blog-descargas', [MarketingController::class, 'blogDescargas'])->name('blog.descargas');
     Route::get('articulos/{articulo:slug}/descargar-pdf', [MarketingController::class, 'descargarPDF'])->name('articulos.descargar-pdf');
+    Route::get('articulos/{articulo:slug}', [MarketingController::class, 'ver'])->name('articulos.ver');
 
     // Rutas de autenticación públicas
     Route::get('login', [KibiAuthController::class, 'showLoginForm'])->name('login');
@@ -119,7 +120,6 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
 
             // Artículos - Lectura (requieren email verificado)
             Route::get('articulos', [MarketingController::class, 'catalogo'])->name('articulos.catalogo');
-            Route::get('articulos/{articulo:slug}', [MarketingController::class, 'ver'])->name('articulos.ver');
 
             // Solicitar rol de marketing (requiere email verificado)
             Route::post('solicitar-marketing', [UserController::class, 'solicitarRolMarketing'])->name('solicitar.marketing');

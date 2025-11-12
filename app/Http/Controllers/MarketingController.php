@@ -118,6 +118,19 @@ class MarketingController extends Controller
      */
     public function ver(Articulo $articulo)
     {
+        // Verificar que el artículo esté publicado (para usuarios no autenticados)
+        if (!auth('kibi')->check() && $articulo->status !== 'publicado') {
+            abort(404, 'Artículo no encontrado');
+        }
+
+        // Si el usuario está autenticado pero no es el autor ni admin, solo puede ver artículos publicados
+        if (auth('kibi')->check()) {
+            $user = auth('kibi')->user();
+            if ($articulo->status !== 'publicado' && $articulo->autor_id !== $user->id && !$user->isAdmin()) {
+                abort(404, 'Artículo no encontrado');
+            }
+        }
+
         $articulo->load('autor');
 
         // Parsear contenido para mostrar secciones

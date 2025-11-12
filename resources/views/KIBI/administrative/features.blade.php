@@ -540,17 +540,19 @@
 
     <!-- Modal de Formulario de Contacto -->
     @include('KIBI.home.components.contact-form-modal')
+
     <!-- Footer -->
     @include('KIBI.home.components.modern-footer')
+    @include('KIBI.home.components.styles.scripts')
+
 
     <!-- Scripts -->
     <!-- intl-tel-input JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"></script>
-        <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    @include('KIBI.home.components.styles.scripts')
 
+    
     <script>
         // Inicializar intl-tel-input
         let itiInstance = null;

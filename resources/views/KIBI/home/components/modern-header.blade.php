@@ -31,8 +31,8 @@
                     PLANES
                     <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
                 </a>
-                <a href="{{ route('kibi.blog-descargas') }}" class="text-white hover:text-white font-medium transition-colors duration-300 text-xs xl:text-sm nav-link-piala relative group no-underline">
-                    BLOG
+                <a href="#blog" class="text-white hover:text-white font-medium transition-colors duration-300 text-xs xl:text-sm nav-link-piala relative group no-underline">
+                    BLOG Y DESCARGABLES
                     <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
                 </a>
             </nav>
@@ -98,15 +98,6 @@
                         </svg>
                     </div>
                     <span class="font-medium">PLANES</span>
-                </a>
-
-                <a href="{{ route('kibi.blog-descargas') }}" class="mobile-menu-link flex items-center space-x-3 px-3 py-3 text-white hover:text-[#018BB0] hover:bg-white hover:bg-opacity-10 rounded-lg transition-all">
-                    <div class="w-8 h-8 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
-                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                        </svg>
-                    </div>
-                    <span class="font-medium">BLOG</span>
                 </a>
             </nav>
 
@@ -314,18 +305,11 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         link.addEventListener('click', function(e) {
+            e.preventDefault();
             const href = this.getAttribute('href');
-            
-            // Solo interceptar enlaces que empiezan con #
             if (href && href.startsWith('#')) {
-                e.preventDefault();
                 const targetId = href.substring(1);
                 navigateToSection(targetId);
-            } else {
-                // Para enlaces normales (rutas), cerrar el menú y permitir navegación normal
-                setTimeout(() => {
-                    closeMobileMenu();
-                }, 100);
             }
 
             // Cerrar modal de contacto si está abierto

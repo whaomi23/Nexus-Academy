@@ -661,7 +661,7 @@
             <h1 class="text-white text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold uppercase mb-6 drop-shadow-2xl tracking-tight leading-tight" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);">
                 CONOCE NUESTROS PLANES
             </h1>
-            <p class="mt-4 text-white text-lg sm:text-xl max-w-2xl mx-auto opacity-95 font-medium" style="font-family: 'Piala', sans-serif; font-style: italic; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">
+            <p class="mt-4 text-white text-lg sm:text-xl max-w-2xl mx-auto opacity-95 font-medium" style="font-family: 'Montserrat', sans-serif; font-weight: 500; font-style: normal; letter-spacing: 0.02em; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">
                 Revisa qué plan se adapta mejor a las necesidades de tu institución
             </p>
         </div>
@@ -790,7 +790,7 @@
                     <div class="atropos-rotate">
                         <div class="atropos-inner plan-card ultimate-card-wrapper rounded-3xl relative" style="overflow: visible;">
                             <!-- Badge Premium ultra destacado -->
-                            <div class="absolute top-4 left-1/2 transform -translate-x-1/2 z-30" data-atropos-offset="20" style="pointer-events: none;">
+                            <div class="absolute top-4 right-4 z-30" data-atropos-offset="20" style="pointer-events: none;">
                                 <div class="ultimate-badge px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider whitespace-nowrap">
                                     ⭐ MÁS VENDIDO ⭐
                                 </div>
@@ -893,9 +893,6 @@
             <!-- Botón CTA separado Ultimate -->
             <button onclick="openContactModal(); return false;" class="ultimate-button plan-button w-full max-w-sm mt-6 py-4 text-white font-black rounded-xl transition-all duration-500 shadow-2xl hover:shadow-3xl relative z-10 uppercase text-sm tracking-wider" style="font-family: 'Piala', sans-serif;">
                 <span class="relative z-10 flex items-center justify-center space-x-2">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path>
-                    </svg>
                     <span>QUIERO UNA DEMO</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>

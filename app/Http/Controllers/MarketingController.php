@@ -35,6 +35,41 @@ class MarketingController extends Controller
     }
 
     /**
+     * Mostrar página de Blog y Descargas (Pública)
+     */
+    public function blogDescargas(Request $request)
+    {
+        $query = Articulo::query()
+            ->where('status', 'publicado')
+            ->with('autor')
+            ->latest();
+
+        // Filtro por categoría
+        if ($request->filled('categoria')) {
+            $query->where('categoria', 'LIKE', '%' . $request->get('categoria') . '%');
+        }
+
+        // Filtro por búsqueda de texto
+        if ($request->filled('search') || $request->filled('busqueda')) {
+            $busqueda = $request->input('search') ?: $request->input('busqueda');
+            $query->where(function($q) use ($busqueda) {
+                $q->where('titulo', 'LIKE', '%' . $busqueda . '%')
+                  ->orWhere('subtitulo', 'LIKE', '%' . $busqueda . '%')
+                  ->orWhere('contenido', 'LIKE', '%' . $busqueda . '%')
+                  ->orWhere('categoria', 'LIKE', '%' . $busqueda . '%');
+            });
+        }
+
+        $articulos = $query->paginate(9);
+        $categorias = self::getCategorias();
+
+        return view('KIBI.blog-descargas', [
+            'articulos' => $articulos,
+            'categorias' => $categorias,
+        ]);
+    }
+
+    /**
      * Mostrar catálogo de artículos de KIBI
      */
     public function catalogo(Request $request)

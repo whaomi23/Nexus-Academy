@@ -27,7 +27,7 @@
         <div class="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
             <!-- Imagen KIBI -->
             <div class="relative order-2 lg:order-1 hidden md:block">
-                <div class="relative">
+                <div class="relative scroll-ornament" data-direction="right" data-distance="200" style="will-change: transform, opacity;">
                     <!-- Imagen principal K.png -->
                     <div class="relative w-full h-96 lg:h-[500px] kibi-hero-card rounded-3xl">
                         <img src="/kibbi-images/K.png" alt="KIBI Platform" class="w-full h-full object-contain">
@@ -76,7 +76,7 @@
     </div>
 
     <!-- Flecha de scroll hacia abajo -->
-    <div class="hidden md:flex justify-center pb-8 pt-8">
+    <div class="hidden md:flex justify-center pb-16 pt-16">
         <a href="#multimedia" onclick="event.preventDefault(); document.getElementById('multimedia').scrollIntoView({ behavior: 'smooth', block: 'start' });" class="group animate-bounce cursor-pointer">
             <div class="w-12 h-12 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110 backdrop-blur-sm">
                 <svg class="w-6 h-6 text-white group-hover:text-yellow-300 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

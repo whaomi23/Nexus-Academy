@@ -323,7 +323,7 @@
                 <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-white uppercase" style="font-family: 'Piala Outline', sans-serif;">
                     EXPERIENCIA
                 </h1>
-                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-300 uppercase" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white uppercase" style="font-family: 'Piala', sans-serif; font-style: italic;">
                     KIBI VR
                 </h2>
                 
@@ -371,6 +371,7 @@
                         <!-- Video -->
                         <div class="relative aspect-video bg-black">
                             <video
+                                id="kibi-vr-video"
                                 class="w-full h-full object-contain"
                                 controls
                                 preload="metadata"
@@ -385,3 +386,33 @@
         </div>
     </div>
 </section>
+
+<script>
+// Ocultar el icono de play cuando el video se reproduce
+document.addEventListener('DOMContentLoaded', function() {
+    const video = document.getElementById('kibi-vr-video');
+    const playIcon = document.querySelector('.video-play-icon');
+    
+    if (video && playIcon) {
+        // Ocultar icono cuando el video se reproduce
+        video.addEventListener('play', function() {
+            playIcon.style.display = 'none';
+        });
+        
+        // Mostrar icono cuando el video se pausa
+        video.addEventListener('pause', function() {
+            playIcon.style.display = 'flex';
+        });
+        
+        // Ocultar icono cuando el video termina
+        video.addEventListener('ended', function() {
+            playIcon.style.display = 'flex';
+        });
+        
+        // Verificar estado inicial
+        if (!video.paused) {
+            playIcon.style.display = 'none';
+        }
+    }
+});
+</script>

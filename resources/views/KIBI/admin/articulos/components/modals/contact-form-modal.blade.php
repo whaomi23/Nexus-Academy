@@ -1,9 +1,8 @@
 <!-- Modal de Contacto -->
-<div id="contactFormModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm overflow-y-auto h-full w-full hidden z-[9999999] transition-all duration-500 ease-out">
-    <div class="relative top-8 mx-auto p-0 border-0 w-11/12 max-w-2xl shadow-2xl rounded-3xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl transform transition-all duration-500 ease-out scale-90 opacity-0 overflow-hidden border border-white/20 dark:border-slate-700/50"
-        id="contactFormModalContent">
+<div id="contactFormModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm overflow-y-auto h-full w-full hidden z-[9999999] transition-all duration-500 ease-out flex items-center justify-center p-2 sm:p-4">
+    <div class="relative mx-auto p-0 border-0 w-11/12 max-w-2xl shadow-2xl rounded-3xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl overflow-hidden border border-white/20 dark:border-slate-700/50 max-h-[95vh] overflow-y-auto">
         <!-- Header con gradiente -->
-        <div class="relative bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 p-6 text-white overflow-hidden">
+        <div class="sticky top-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 p-6 text-white overflow-hidden z-10">
             <div class="absolute inset-0 bg-gradient-to-r from-blue-600/90 via-purple-600/90 to-pink-600/90"></div>
             <div class="absolute -top-10 -right-10 w-20 h-20 bg-white/10 rounded-full blur-2xl"></div>
             <div class="absolute -bottom-10 -left-10 w-20 h-20 bg-white/10 rounded-full blur-2xl"></div>
@@ -26,7 +25,7 @@
 
         <!-- Contenido del formulario -->
         <div class="p-8">
-            <form id="contactForm" class="space-y-6">
+            <form id="contactForm" action="{{ route('kibi.contact.store') }}" method="POST" class="space-y-6">
                 @csrf
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -86,3 +85,197 @@
         </div>
     </div>
 </div>
+
+<!-- JavaScript para el Modal de Contacto -->
+<script>
+// Función para abrir el modal de contacto
+function openContactForm() {
+    const modal = document.getElementById('contactFormModal');
+    if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        // Enfocar el primer campo
+        setTimeout(() => {
+            const firstInput = modal.querySelector('input[required]');
+            if (firstInput) {
+                firstInput.focus();
+            }
+        }, 100);
+    }
+}
+
+// Función para cerrar el modal de contacto
+function closeContactForm() {
+    const modal = document.getElementById('contactFormModal');
+    if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+
+        // Limpiar el formulario
+        const form = document.getElementById('contactForm');
+        if (form) {
+            form.reset();
+            // Remover mensajes anteriores
+            const existingMessages = document.querySelectorAll('.alert-message');
+            existingMessages.forEach(msg => msg.remove());
+        }
+    }
+}
+
+// Función para manejar el envío del formulario
+function handleContactFormSubmit(e) {
+    e.preventDefault(); // Prevenir el envío normal del formulario
+
+    console.log('Formulario enviándose vía AJAX...', e.target);
+
+    // Mostrar loading en el botón
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Enviando...';
+    submitBtn.disabled = true;
+
+    // Recopilar datos del formulario
+    const formData = new FormData(e.target);
+
+    // Enviar datos vía AJAX
+    fetch(e.target.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+        }
+    })
+    .then(response => {
+        if (response.ok) {
+            return response.json();
+        }
+        throw new Error('Error en la respuesta del servidor');
+    })
+    .then(data => {
+        if (data.success) {
+            // Mostrar mensaje de éxito
+            showContactSuccessMessage(data.message);
+
+            // Limpiar el formulario
+            e.target.reset();
+
+            // Restaurar el botón
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+
+            // Cerrar modal después de 3 segundos
+            setTimeout(() => {
+                closeContactForm();
+            }, 3000);
+        } else {
+            // Mostrar mensaje de error
+            showContactErrorMessage(data.message);
+
+            // Restaurar el botón
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+
+        // Mostrar mensaje de error
+        showContactErrorMessage('Hubo un error al enviar tu solicitud. Por favor, inténtalo de nuevo.');
+
+        // Restaurar el botón
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    });
+}
+
+// Función para mostrar mensaje de éxito
+function showContactSuccessMessage(message) {
+    // Remover mensajes anteriores
+    const existingMessages = document.querySelectorAll('.alert-message');
+    existingMessages.forEach(msg => msg.remove());
+
+    // Crear mensaje de éxito
+    const successDiv = document.createElement('div');
+    successDiv.className = 'alert-message bg-green-50 border border-green-200 rounded-lg p-4 mb-4';
+    successDiv.innerHTML = `
+        <div class="flex">
+            <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+            </div>
+            <div class="ml-3">
+                <h3 class="text-sm font-medium text-green-800">
+                    ¡Mensaje enviado exitosamente!
+                </h3>
+                <div class="mt-2 text-sm text-green-700">
+                    ${message}
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Insertar al inicio del formulario
+    const form = document.getElementById('contactForm');
+    form.insertBefore(successDiv, form.firstChild);
+}
+
+// Función para mostrar mensaje de error
+function showContactErrorMessage(message) {
+    // Remover mensajes anteriores
+    const existingMessages = document.querySelectorAll('.alert-message');
+    existingMessages.forEach(msg => msg.remove());
+
+    // Crear mensaje de error
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'alert-message bg-red-50 border border-red-200 rounded-lg p-4 mb-4';
+    errorDiv.innerHTML = `
+        <div class="flex">
+            <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                </svg>
+            </div>
+            <div class="ml-3">
+                <h3 class="text-sm font-medium text-red-800">
+                    Error al enviar el formulario
+                </h3>
+                <div class="mt-2 text-sm text-red-700">
+                    ${message}
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Insertar al inicio del formulario
+    const form = document.getElementById('contactForm');
+    form.insertBefore(errorDiv, form.firstChild);
+}
+
+// Inicializar cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('contactForm');
+    if (form) {
+        form.addEventListener('submit', handleContactFormSubmit);
+    }
+
+    // Cerrar modal al hacer clic fuera de él
+    const modal = document.getElementById('contactFormModal');
+    if (modal) {
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeContactForm();
+            }
+        });
+    }
+
+    // Cerrar modal con tecla Escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+            closeContactForm();
+        }
+    });
+});
+</script>

@@ -79,6 +79,9 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
         return view('KIBI.contacto');
     })->name('contact.form');
 
+    // Blog y Descargas (Público)
+    Route::get('blog-descargas', [MarketingController::class, 'blogDescargas'])->name('blog-descargas');
+
     // Rutas públicas de suscripciones
     Route::post('subscriptions', [SubscriptionController::class, 'store'])->name('subscriptions.store');
 

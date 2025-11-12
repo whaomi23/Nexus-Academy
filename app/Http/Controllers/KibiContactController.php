@@ -34,6 +34,8 @@ class KibiContactController extends Controller
             'sitio_web' => ['nullable', 'url', 'max:255'],
             'whatsapp' => ['nullable'],
             'email_contact' => ['nullable'],
+            'preferencia_contacto' => ['nullable', 'array'],
+            'preferencia_contacto.*' => ['nullable', 'in:whatsapp,email'],
             'tipo_solicitud' => ['required', 'in:experiencia_vr,demo'],
             'mensaje' => ['nullable', 'string', 'max:5000'],
             'terminos' => ['required'],
@@ -50,6 +52,34 @@ class KibiContactController extends Controller
         // Obtener teléfono (puede venir como celular o telefono)
         $telefono = $validated['celular'] ?? $validated['telefono'] ?? null;
 
+        // Mapear preferencia_contacto a whatsapp y email_contact
+        $preferenciaContacto = $validated['preferencia_contacto'] ?? [];
+        $whatsapp = false;
+        $emailContact = false;
+        
+        // Si es un array (checkboxes), verificar qué opciones están seleccionadas
+        if (is_array($preferenciaContacto)) {
+            $whatsapp = in_array('whatsapp', $preferenciaContacto);
+            $emailContact = in_array('email', $preferenciaContacto);
+        } elseif ($preferenciaContacto === 'whatsapp') {
+            // Compatibilidad con radio button antiguo
+            $whatsapp = true;
+        } elseif ($preferenciaContacto === 'email') {
+            // Compatibilidad con radio button antiguo
+            $emailContact = true;
+        } else {
+            // Mantener compatibilidad con los checkboxes antiguos
+            $whatsapp = isset($request->whatsapp) && $request->whatsapp == '1';
+            $emailContact = isset($request->email_contact) && $request->email_contact == '1';
+        }
+        
+        // Validar que al menos una preferencia esté seleccionada
+        if (!$whatsapp && !$emailContact) {
+            return back()->withErrors([
+                'preferencia_contacto' => 'Debes seleccionar al menos una preferencia de contacto.'
+            ])->withInput();
+        }
+
         // Preparar información adicional
         $informacionAdicional = [
             'apellidos' => $validated['apellidos'] ?? null,
@@ -58,8 +88,9 @@ class KibiContactController extends Controller
             'ciudad' => $validated['ciudad'] ?? null,
             'estado' => $validated['estado'] ?? null,
             'sitio_web' => $validated['sitio_web'] ?? null,
-            'whatsapp' => isset($request->whatsapp) && $request->whatsapp == '1',
-            'email_contact' => isset($request->email_contact) && $request->email_contact == '1',
+            'whatsapp' => $whatsapp,
+            'email_contact' => $emailContact,
+            'preferencia_contacto' => $preferenciaContacto,
         ];
 
         // Limpiar valores null del array

@@ -100,18 +100,21 @@
            h1, h2, h3, h4, h5, h6 {
                font-family: 'Piala', 'Poppins', sans-serif;
                font-weight: 600;
+               letter-spacing: 0.05em;
            }
 
            /* Títulos principales con fuente outline para mayor impacto */
            .hero-title, .section-title {
                font-family: 'Piala Outline', 'Piala', sans-serif;
                font-weight: 400;
+               letter-spacing: 0.05em;
            }
 
            /* Textos especiales con cursiva */
            .accent-text, .highlight-text {
                font-family: 'Piala', sans-serif;
                font-style: italic;
+               letter-spacing: 0.05em;
            }
 
         /* Smooth scrolling */
@@ -158,6 +161,81 @@
 
         .btn-modern:hover::before {
             left: 100%;
+        }
+
+        /* Animaciones de scroll */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Delay para animaciones escalonadas */
+        .delay-100 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-200 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-300 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-400 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-500 {
+            transition-delay: 0.5s;
         }
     </style>
 </head>
@@ -289,6 +367,42 @@
 
                    // Iniciar lluvia controlada después de 5 segundos
                    setTimeout(controlledEmojiRain, 5000);
+               });
+
+               // Intersection Observer para animaciones al hacer scroll
+               const observerOptions = {
+                   threshold: 0.1,
+                   rootMargin: '0px 0px -50px 0px'
+               };
+
+               const observer = new IntersectionObserver((entries) => {
+                   entries.forEach(entry => {
+                       if (entry.isIntersecting) {
+                           entry.target.classList.add('visible');
+                       } else {
+                           // Remover la clase visible al salir del viewport para re-animación al hacer scroll hacia arriba
+                           // Solo si no es un elemento del hero section
+                           if (!entry.target.closest('.hero-section')) {
+                               entry.target.classList.remove('visible');
+                           }
+                       }
+                   });
+               }, observerOptions);
+
+               // Observar todos los elementos con clases de animación
+               const animatedElements = document.querySelectorAll('.fade-in-up, .fade-in, .fade-in-left, .fade-in-right, .scale-in');
+               animatedElements.forEach(el => {
+                   observer.observe(el);
+               });
+
+               // Animar elementos del hero inmediatamente al cargar y mantenerlos siempre visibles
+               window.addEventListener('load', () => {
+                   const heroElements = document.querySelectorAll('.hero-section .fade-in-up, .hero-section .fade-in');
+                   heroElements.forEach(el => {
+                       setTimeout(() => {
+                           el.classList.add('visible');
+                       }, 100);
+                   });
                });
            </script>
        </body>

@@ -326,15 +326,15 @@
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Contenido superior -->
-        <div class="text-center mb-16 relative z-20 max-w-5xl mx-auto">
+        <div class="text-center mb-16 relative z-20 max-w-5xl mx-auto fade-in-up">
             <div class="space-y-4">
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white uppercase leading-tight" style="font-family: 'Piala', sans-serif; font-style: normal;">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white uppercase leading-tight" style="font-family: 'Piala', sans-serif; font-style: normal; letter-spacing: 0.08em;">
                     TU ESCUELA PODRÍA SER LA PRÓXIMA EN VIVIR LA
                 </h2>
-                <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-white uppercase" style="font-family: 'Piala Outline', sans-serif;">
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-white uppercase" style="font-family: 'Piala Outline', sans-serif; letter-spacing: 0.08em;">
                     EXPERIENCIA
                 </h1>
-                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white uppercase" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white uppercase" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.1em;">
                     KIBI VR
                 </h2>
                 
@@ -348,7 +348,7 @@
         </div>
 
         <!-- Video Player mejorado -->
-        <div class="relative z-20">
+        <div class="relative z-20 fade-in-up delay-200">
             <div class="max-w-5xl mx-auto">
                 <div class="video-container">
                     <!-- Esquinas decorativas -->
@@ -360,7 +360,7 @@
                     <div class="video-wrapper rounded-3xl overflow-hidden">
                         <!-- Label superior -->
                         <div class="video-overlay-label">
-                            <span class="text-sm font-bold text-gray-900 flex items-center space-x-2" style="font-family: 'Piala', sans-serif;">
+                            <span class="text-sm font-bold text-gray-900 flex items-center space-x-2" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">
                                 <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 24 24">
                                     <circle cx="12" cy="12" r="10" fill="currentColor"/>
                                     <path d="M12 8v8m0-4h.01" stroke="white" stroke-width="2" stroke-linecap="round"/>

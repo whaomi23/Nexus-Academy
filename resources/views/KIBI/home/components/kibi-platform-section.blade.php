@@ -26,7 +26,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
             <!-- Imagen KIBI -->
-            <div class="relative order-2 lg:order-1 hidden md:block">
+            <div class="relative order-2 lg:order-1 hidden md:block fade-in-left">
                 <div class="relative scroll-ornament" data-direction="right" data-distance="200" style="will-change: transform, opacity;">
                     <!-- Imagen principal K.png -->
                     <div class="relative w-full h-96 lg:h-[500px] kibi-hero-card rounded-3xl">
@@ -43,9 +43,9 @@
             </div>
 
             <!-- Contenido de texto -->
-            <div class="order-1 lg:order-2 space-y-6 sm:space-y-8">
+            <div class="order-1 lg:order-2 space-y-6 sm:space-y-8 fade-in-right">
                 <!-- Título principal -->
-                <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold text-white leading-tight px-2 sm:px-0" style="font-family: 'Piala', sans-serif; font-weight: 400; font-style: normal; word-wrap: break-word; overflow-wrap: break-word;">
+                <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold text-white leading-tight px-2 sm:px-0" style="font-family: 'Piala', sans-serif; font-weight: 400; font-style: normal; word-wrap: break-word; overflow-wrap: break-word; letter-spacing: 0.05em;">
                     KIBI es la plataforma que está revolucionando la gestión escolar en instituciones privadas de educación básica.
                 </h2>
 

@@ -161,16 +161,16 @@
     </style>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Hero Section -->
-        <div class="text-center mb-16 relative z-20">
+        <div class="text-center mb-16 relative z-20 fade-in-up">
             <div class="space-y-6">
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white uppercase leading-tight" style="font-family: 'Piala', sans-serif;">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white uppercase leading-tight" style="font-family: 'Piala', sans-serif; letter-spacing: 0.08em;">
                     ¿LISTO PARA TRANSFORMAR TU ESCUELA?
                 </h1>
                 <p class="text-xl lg:text-2xl text-white opacity-90 max-w-4xl mx-auto" style="font-family: 'Montserrat', sans-serif; font-weight: 500; font-style: normal; letter-spacing: 0.02em;">
                     Contáctanos y descubre cómo KIBI puede revolucionar el análisis de datos en tu empresa.
                 </p>
                 <div class="mt-8">
-                    <button onclick="openContactModal(); return false;" class="bg-[#018BB0] hover:bg-[#016a8a] text-white font-bold py-4 px-8 rounded-lg text-lg uppercase transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl" style="font-family: 'Piala', sans-serif;">
+                    <button onclick="openContactModal(); return false;" class="bg-[#018BB0] hover:bg-[#016a8a] text-white font-bold py-4 px-8 rounded-lg text-lg uppercase transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl" style="font-family: 'Piala', sans-serif; letter-spacing: 0.1em;">
                         QUIERO UNA DEMO
                     </button>
                 </div>
@@ -238,10 +238,10 @@
         </div>
 
         <!-- Formulario de Contacto -->
-        <div class="relative z-20">
+        <div class="relative z-20 fade-in-up delay-200">
             <div class="max-w-7xl mx-auto flex items-center justify-center">
                 <!-- Mochila a la izquierda -->
-                <div class="hidden lg:block w-80 h-80 opacity-90 transform rotate-12 mr-8 scroll-ornament contact-floating-mochila" data-direction="right" data-distance="240" style="will-change: transform, opacity;">
+                <div class="hidden lg:block w-80 h-80 opacity-90 transform rotate-12 mr-8 scroll-ornament contact-floating-mochila fade-in-left delay-300" data-direction="right" data-distance="240" style="will-change: transform, opacity;">
                     <img src="/kibbi-images/mochila.png" alt="Mochila" class="w-full h-full object-contain">
                 </div>
                 
@@ -250,7 +250,7 @@
                     <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 contact-card" id="contactCard">
                     <!-- Header del formulario -->
                     <div class="bg-gradient-to-r from-[#018BB0] to-[#016a8a] px-8 py-6">
-                        <h2 class="text-2xl font-bold text-white uppercase text-center" style="font-family: 'Piala', sans-serif;">
+                        <h2 class="text-2xl font-bold text-white uppercase text-center" style="font-family: 'Piala', sans-serif; letter-spacing: 0.08em;">
                             Envíanos un mensaje
                         </h2>
                     </div>
@@ -261,7 +261,7 @@
                             <!-- Primera fila: Nombre y Email -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
-                                    <label for="nombre" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif;">
+                                    <label for="nombre" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">
                                         Nombre completo
                                     </label>
                                     <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" 
@@ -269,7 +269,7 @@
                                 </div>
 
                                 <div>
-                                    <label for="email" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif;">
+                                    <label for="email" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">
                                         Email
                                     </label>
                                     <input type="email" id="email" name="email" placeholder="tu@empresa.com" 
@@ -280,7 +280,7 @@
                             <!-- Segunda fila: Empresa y Teléfono -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
-                                    <label for="empresa" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif;">
+                                    <label for="empresa" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">
                                         Empresa
                                     </label>
                                     <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" 
@@ -288,7 +288,7 @@
                                 </div>
 
                                 <div>
-                                    <label for="telefono" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif;">
+                                    <label for="telefono" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">
                                         Teléfono
                                     </label>
                                     <input type="tel" id="telefono" name="telefono" placeholder="+1 (555) 123-4557" 
@@ -298,7 +298,7 @@
 
                             <!-- Asunto -->
                             <div>
-                                <label for="asunto" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif;">
+                                <label for="asunto" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">
                                     Asunto
                                 </label>
                                 <div class="relative">
@@ -321,7 +321,7 @@
 
                             <!-- Mensaje -->
                             <div>
-                                <label for="mensaje" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif;">
+                                <label for="mensaje" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">
                                     Mensaje <span class="text-red-500">*</span>
                                 </label>
                                 <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cuéntanos más sobre tu proyecto..." 
@@ -332,7 +332,7 @@
                             <div class="flex items-center">
                                 <input type="checkbox" id="terminos" name="terminos" 
                                        class="h-5 w-5 text-[#018BB0] border-2 border-[#018BB0] rounded focus:ring-[#018BB0] focus:ring-2">
-                                <label for="terminos" class="ml-3 text-base text-[#018BB0] leading-relaxed" style="font-family: 'Piala', sans-serif;">
+                                <label for="terminos" class="ml-3 text-base text-[#018BB0] leading-relaxed" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">
                                     Acepto los términos y condiciones y la política de privacidad
                                 </label>
                             </div>
@@ -341,7 +341,7 @@
                             <div class="pt-4">
                                 <button type="submit" 
                                         class="w-full contact-submit bg-gradient-to-r from-[#018BB0] to-[#016a8a] hover:from-[#016a8a] hover:to-[#018BB0] text-white font-bold py-4 px-8 rounded-xl text-lg uppercase transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl" 
-                                        style="font-family: 'Piala', sans-serif;">
+                                        style="font-family: 'Piala', sans-serif; letter-spacing: 0.1em;">
                                     ENVIAR MENSAJE
                                 </button>
                             </div>
@@ -351,7 +351,7 @@
                 </div>
                 
                 <!-- Sombrero de graduación a la derecha -->
-                <div class="hidden lg:block w-80 h-80 opacity-90 transform -rotate-12 ml-8 scroll-ornament contact-floating-sombrero" data-direction="left" data-distance="240" style="will-change: transform, opacity;">
+                <div class="hidden lg:block w-80 h-80 opacity-90 transform -rotate-12 ml-8 scroll-ornament contact-floating-sombrero fade-in-right delay-300" data-direction="left" data-distance="240" style="will-change: transform, opacity;">
                     <img src="/kibbi-images/sombrero.png" alt="Sombrero" class="w-full h-full object-contain">
                 </div>
             </div>

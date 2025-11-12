@@ -657,8 +657,8 @@
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
         <!-- Título principal mejorado -->
-        <div class="mb-12">
-            <h1 class="text-white text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold uppercase mb-6 drop-shadow-2xl tracking-tight leading-tight" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);">
+        <div class="mb-12 fade-in-up">
+            <h1 class="text-white text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold uppercase mb-6 drop-shadow-2xl tracking-tight leading-tight" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); letter-spacing: 0.08em;">
                 CONOCE NUESTROS PLANES
             </h1>
             <p class="mt-4 text-white text-lg sm:text-xl max-w-2xl mx-auto opacity-95 font-medium" style="font-family: 'Montserrat', sans-serif; font-weight: 500; font-style: normal; letter-spacing: 0.02em; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">
@@ -667,7 +667,7 @@
         </div>
 
         <!-- Tarjetas de planes -->
-        <div class="flex flex-col lg:flex-row justify-center items-start lg:items-stretch lg:space-x-4 space-y-8 lg:space-y-0 mt-16">
+        <div class="flex flex-col lg:flex-row justify-center items-start lg:items-stretch lg:space-x-4 space-y-8 lg:space-y-0 mt-16 fade-in-up delay-200">
             <!-- Plan Profesional -->
             <div class="flex flex-col items-center w-full lg:flex-1">
             <div class="atropos my-atropos-professional w-full">
@@ -689,7 +689,7 @@
                                 </div>
                                 
                                 <!-- Título del plan -->
-                                <h3 class="text-2xl font-bold text-white mb-2 uppercase tracking-tight drop-shadow-lg" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);" data-atropos-offset="10">
+                                <h3 class="text-2xl font-bold text-white mb-2 uppercase tracking-tight drop-shadow-lg" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); letter-spacing: 0.08em;" data-atropos-offset="10">
                                     PROFESSIONAL
                                 </h3>
                                 <p class="text-white/90 text-sm font-medium" style="text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);" data-atropos-offset="7">
@@ -773,7 +773,7 @@
             </div>
             
             <!-- Botón CTA separado Professional -->
-            <button onclick="openContactModal(); return false;" class="plan-button w-full max-w-sm mt-6 py-3.5 bg-gradient-to-r from-[#018BB0] via-[#02AFC9] to-[#018BB0] bg-[length:200%_200%] text-white font-bold rounded-xl hover:from-[#02AFC9] hover:via-[#018BB0] hover:to-[#02AFC9] transition-all duration-500 shadow-xl hover:shadow-2xl relative z-10 uppercase tracking-wide text-sm" style="font-family: 'Piala', sans-serif; animation: buttonGradient 4s ease infinite;">
+            <button onclick="openContactModal(); return false;" class="plan-button w-full max-w-sm mt-6 py-3.5 bg-gradient-to-r from-[#018BB0] via-[#02AFC9] to-[#018BB0] bg-[length:200%_200%] text-white font-bold rounded-xl hover:from-[#02AFC9] hover:via-[#018BB0] hover:to-[#02AFC9] transition-all duration-500 shadow-xl hover:shadow-2xl relative z-10 uppercase tracking-wide text-sm" style="font-family: 'Piala', sans-serif; animation: buttonGradient 4s ease infinite; letter-spacing: 0.1em;">
                 <span class="relative z-10 flex items-center justify-center space-x-2">
                     <span>QUIERO UNA DEMO</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -806,7 +806,7 @@
                                 </div>
                                 
                                 <!-- Título del plan con efecto shimmer mejorado -->
-                                <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight drop-shadow-2xl" style="font-family: 'Piala', sans-serif; background: linear-gradient(45deg, #fff, #F4C336, #FFD700, #F4C336, #fff); background-size: 300% 300%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: titleShimmer 4s ease-in-out infinite; text-shadow: 0 0 30px rgba(244, 195, 54, 0.5);" data-atropos-offset="12">
+                                <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight drop-shadow-2xl" style="font-family: 'Piala', sans-serif; background: linear-gradient(45deg, #fff, #F4C336, #FFD700, #F4C336, #fff); background-size: 300% 300%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: titleShimmer 4s ease-in-out infinite; text-shadow: 0 0 30px rgba(244, 195, 54, 0.5); letter-spacing: 0.08em;" data-atropos-offset="12">
                                     ULTIMATE
                                 </h3>
                                 <p class="text-white/90 text-sm font-medium" style="text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);" data-atropos-offset="9">
@@ -891,7 +891,7 @@
             </div>
             
             <!-- Botón CTA separado Ultimate -->
-            <button onclick="openContactModal(); return false;" class="ultimate-button plan-button w-full max-w-sm mt-6 py-4 text-white font-black rounded-xl transition-all duration-500 shadow-2xl hover:shadow-3xl relative z-10 uppercase text-sm tracking-wider" style="font-family: 'Piala', sans-serif;">
+            <button onclick="openContactModal(); return false;" class="ultimate-button plan-button w-full max-w-sm mt-6 py-4 text-white font-black rounded-xl transition-all duration-500 shadow-2xl hover:shadow-3xl relative z-10 uppercase text-sm tracking-wider" style="font-family: 'Piala', sans-serif; letter-spacing: 0.1em;">
                 <span class="relative z-10 flex items-center justify-center space-x-2">
                     <span>QUIERO UNA DEMO</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

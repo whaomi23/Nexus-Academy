@@ -14,20 +14,20 @@
                     <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center mr-3">
                         <span class="font-bold text-sm" style="color: {{ $footerPrimaryColor }};">K</span>
                     </div>
-                    <span class="text-white font-bold text-xl" style="font-family: 'Piala', sans-serif;">KIBI</span>
+                    <span class="text-white font-bold text-xl" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">KIBI</span>
                 </div>
-                <p class="text-white text-sm leading-relaxed mb-4 max-w-md" style="font-family: 'Piala', sans-serif;">
+                <p class="text-white text-sm leading-relaxed mb-4 max-w-md" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">
                     Transformamos la educación empresarial a través de tecnología de vanguardia y contenido especializado.
                 </p>
                 <!-- Newsletter compacto -->
                 <div class="bg-white rounded-lg p-4 mb-4">
-                    <p class="text-sm mb-3" style="font-family: 'Piala', sans-serif; color: {{ $footerPrimaryColor }};">Mantente actualizado</p>
+                    <p class="text-sm mb-3" style="font-family: 'Piala', sans-serif; color: {{ $footerPrimaryColor }}; letter-spacing: 0.02em;">Mantente actualizado</p>
                     <form id="subscription-form" class="space-y-3">
                         @csrf
                         <div class="flex space-x-2">
                             <input type="email" name="email" id="subscription-email" placeholder="tu@email.com" required
                                    class="flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 {{ $focusRingColor }} focus:border-transparent">
-                            <button type="submit" id="subscription-btn" class="text-white px-4 py-2 rounded text-sm font-bold hover:opacity-90 transition-colors" style="font-family: 'Piala', sans-serif; background-color: {{ $footerPrimaryColor }};">
+                            <button type="submit" id="subscription-btn" class="text-white px-4 py-2 rounded text-sm font-bold hover:opacity-90 transition-colors" style="font-family: 'Piala', sans-serif; background-color: {{ $footerPrimaryColor }}; letter-spacing: 0.02em;">
                                 Suscribirse
                             </button>
                         </div>
@@ -37,7 +37,7 @@
 
             <!-- Información de Contacto -->
             <div>
-                <h3 class="text-base font-semibold mb-3" style="font-family: 'Piala', sans-serif;">Contacto</h3>
+                <h3 class="text-base font-semibold mb-3" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">Contacto</h3>
                 <div class="space-y-3">
                     <!-- Email -->
                     <div class="flex items-start">
@@ -47,8 +47,8 @@
                             </svg>
                         </div>
                         <div>
-                            <h4 class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif;">Email</h4>
-                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif;">ventas@kibi-plataforma.com.mx</p>
+                            <h4 class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">Email</h4>
+                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">ventas@kibi-plataforma.com.mx</p>
                         </div>
                     </div>
                     
@@ -60,8 +60,8 @@
                             </svg>
                         </div>
                         <div>
-                            <h4 class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif;">Teléfono</h4>
-                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif;">+52 55 2261 4633</p>
+                            <h4 class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">Teléfono</h4>
+                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">+52 55 2261 4633</p>
                         </div>
                     </div>
                     
@@ -73,9 +73,9 @@
                             </svg>
                         </div>
                         <div>
-                            <h4 class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif;">Oficina Principal</h4>
-                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif;">123 Business District</p>
-                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif;">San Francisco, CA 94105</p>
+                            <h4 class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">Oficina Principal</h4>
+                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">123 Business District</p>
+                            <p class="text-white text-xs" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">San Francisco, CA 94105</p>
                         </div>
                     </div>
                 </div>
@@ -83,27 +83,27 @@
 
             <!-- Soporte y Horarios -->
             <div>
-                <h3 class="text-base font-semibold mb-3" style="font-family: 'Piala', sans-serif;">Soporte</h3>
+                <h3 class="text-base font-semibold mb-3" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">Soporte</h3>
                 <div class="space-y-3">
                     <div class="bg-[#F4C336] rounded-lg p-3 mb-3">
-                        <p class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif;">SOPORTE 24/7</p>
-                        <p class="text-white text-xs mb-2" style="font-family: 'Piala', sans-serif;">Clientes Premium</p>
-                        <a href="https://wa.me/5215522614633" target="_blank" rel="noopener noreferrer" class="block text-center bg-white px-3 py-1 rounded text-xs font-bold hover:bg-gray-100 transition-colors w-full" style="font-family: 'Piala', sans-serif; color: {{ $footerPrimaryColor }};">
+                        <p class="text-white text-sm font-bold mb-1" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">SOPORTE 24/7</p>
+                        <p class="text-white text-xs mb-2" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">Clientes Premium</p>
+                        <a href="https://wa.me/5215522614633" target="_blank" rel="noopener noreferrer" class="block text-center bg-white px-3 py-1 rounded text-xs font-bold hover:bg-gray-100 transition-colors w-full" style="font-family: 'Piala', sans-serif; color: {{ $footerPrimaryColor }}; letter-spacing: 0.02em;">
                             Contactar Soporte
                         </a>
                     </div>
                     <div class="text-white text-xs space-y-1">
                         <div class="flex justify-between">
-                            <span style="font-family: 'Piala', sans-serif;">Lun-Vie:</span>
-                            <span style="font-family: 'Piala', sans-serif;">09:00-15:00</span>
+                            <span style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">Lun-Vie:</span>
+                            <span style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">09:00-15:00</span>
                         </div>
                         <div class="flex justify-between">
-                            <span style="font-family: 'Piala', sans-serif;">Sáb:</span>
-                            <span style="font-family: 'Piala', sans-serif;">10:00-16:00</span>
+                            <span style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">Sáb:</span>
+                            <span style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">10:00-16:00</span>
                         </div>
                         <div class="flex justify-between">
-                            <span style="font-family: 'Piala', sans-serif;">Dom:</span>
-                            <span style="font-family: 'Piala', sans-serif;">Cerrado</span>
+                            <span style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">Dom:</span>
+                            <span style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">Cerrado</span>
                         </div>
                     </div>
                 </div>
@@ -150,20 +150,20 @@
         <!-- Línea divisoria y copyright -->
         <div class="border-t border-white/20 pt-4">
             <div class="flex flex-col lg:flex-row justify-between items-center space-y-2 lg:space-y-0">
-                <div class="text-xs text-white/80" style="font-family: 'Piala', sans-serif;">
+                <div class="text-xs text-white/80" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">
                     © {{ date('Y') }} SoftLinkIA. Todos los derechos reservados.
                 </div>
                 <div class="flex items-center space-x-2 text-xs text-white/80">
-                    <span class="font-bold" style="font-family: 'Piala', sans-serif;">KIBI</span>
-                    <span style="font-family: 'Piala', sans-serif;">HECHO POR</span>
-                    <span class="font-bold" style="font-family: 'Piala', sans-serif;">SOFTLINKIA</span>
+                    <span class="font-bold" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">KIBI</span>
+                    <span style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">HECHO POR</span>
+                    <span class="font-bold" style="font-family: 'Piala', sans-serif; letter-spacing: 0.05em;">SOFTLINKIA</span>
                 </div>
                 <div class="flex space-x-3 text-xs">
-                    <a href="#" class="text-white/80 hover:text-white transition-colors" style="font-family: 'Piala', sans-serif;">Privacidad</a>
+                    <a href="#" class="text-white/80 hover:text-white transition-colors" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">Privacidad</a>
                     <span class="text-white/60">|</span>
-                    <a href="#" class="text-white/80 hover:text-white transition-colors" style="font-family: 'Piala', sans-serif;">Términos</a>
+                    <a href="#" class="text-white/80 hover:text-white transition-colors" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">Términos</a>
                     <span class="text-white/60">|</span>
-                    <a href="#" class="text-white/80 hover:text-white transition-colors" style="font-family: 'Piala', sans-serif;">Cookies</a>
+                    <a href="#" class="text-white/80 hover:text-white transition-colors" style="font-family: 'Piala', sans-serif; letter-spacing: 0.02em;">Cookies</a>
                 </div>
             </div>
         </div>

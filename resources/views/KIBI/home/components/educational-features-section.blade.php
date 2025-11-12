@@ -246,20 +246,20 @@
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Contenido principal -->
-        <div class="text-center mb-16">
+        <div class="text-center mb-16 fade-in-up">
             <!-- Título principal -->
             <div class="space-y-4 mb-8 max-w-5xl mx-auto">
-                <h2 class="text-4xl lg:text-5xl xl:text-6xl font-bold text-white uppercase leading-tight" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <h2 class="text-4xl lg:text-5xl xl:text-6xl font-bold text-white uppercase leading-tight" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.08em;">
                     KIBI ES UNA PLATAFORMA MULTIFUNCIONAL
                 </h2>
-                <p class="text-2xl lg:text-3xl text-white uppercase mt-4" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <p class="text-2xl lg:text-3xl text-white uppercase mt-4" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.08em;">
                     CON 2 GRANDES FUNCIONALIDADES:
                 </p>
             </div>
         </div>
 
         <!-- Sección central con libro y bombilla -->
-        <div class="text-center mb-16">
+        <div class="text-center mb-16 fade-in-up delay-200">
             <div class="relative inline-block">
                 <!-- Fondo azul redondeado -->
                 <div class="absolute inset-0 bg-[#018BB0] rounded-2xl transform rotate-2"></div>
@@ -280,7 +280,7 @@
                         </div>
                         
                         <!-- Texto EDUCATIVAS -->
-                        <h5 class="text-3xl lg:text-4xl font-bold text-white uppercase text-center transition-all duration-300" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                        <h5 class="text-3xl lg:text-4xl font-bold text-white uppercase text-center transition-all duration-300" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.1em;">
                             EDUCATIVAS
                         </h5>
                     </a>
@@ -289,7 +289,7 @@
         </div>
 
         <!-- Características educativas -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 fade-in-up delay-300">
             <!-- Clases extracurriculares -->
             <div class="text-center group">
                 <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
@@ -297,7 +297,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                     </svg>
                 </div>
-                <h6 class="text-lg font-semibold text-white mb-2" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <h6 class="text-lg font-semibold text-white mb-2" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.05em;">
                     Clases extracurriculares
                 </h6>
             </div>
@@ -309,7 +309,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
                     </svg>
                 </div>
-                <h6 class="text-lg font-semibold text-white mb-2" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <h6 class="text-lg font-semibold text-white mb-2" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.05em;">
                     Material didáctico e interactivo
                 </h6>
             </div>
@@ -321,7 +321,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
                     </svg>
                 </div>
-                <h6 class="text-lg font-semibold text-white mb-2" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <h6 class="text-lg font-semibold text-white mb-2" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.05em;">
                     Libros y material digital
                 </h6>
             </div>
@@ -333,7 +333,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m0 0V1a1 1 0 011-1h2a1 1 0 011 1v18a1 1 0 01-1 1H4a1 1 0 01-1-1V1a1 1 0 011-1h2a1 1 0 011 1v3m0 0h8m-8 0v16h8V4M9 8h2m-2 4h2m-2 4h2"></path>
                     </svg>
                 </div>
-                <h6 class="text-lg font-semibold text-white mb-2" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <h6 class="text-lg font-semibold text-white mb-2" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.05em;">
                     Juegos educativos
                 </h6>
             </div>

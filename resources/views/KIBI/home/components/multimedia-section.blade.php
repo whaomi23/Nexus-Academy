@@ -37,14 +37,14 @@
 
     <div class="relative max-w-7xl mx-auto px-2 sm:px-4 md:px-6 lg:px-8">
         <!-- Header de la sección -->
-        <div class="text-center mb-8 sm:mb-12 md:mb-16">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6" style="font-family: 'Piala', sans-serif; font-style: italic;">
+        <div class="text-center mb-8 sm:mb-12 md:mb-16 fade-in-up">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.08em;">
                 CONOCE KIBI
             </h2>
         </div>
 
         <!-- Contenedor del video -->
-        <div class="relative">
+        <div class="relative fade-in-up delay-200">
             <!-- Contenedor principal del video -->
             <div class="relative bg-white rounded-xl sm:rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden max-w-4xl mx-auto">
                 <!-- Navegación del carrusel -->
@@ -98,7 +98,7 @@
                             </iframe>
                         </div>
                         <div class="p-3 sm:p-4 md:p-6">
-                            <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 mb-2" style="font-family: 'Piala', sans-serif; font-style: italic;">KIBI - Comercial Oficial</h3>
+                            <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 mb-2" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.05em;">KIBI - Comercial Oficial</h3>
                             <p class="text-sm sm:text-base text-slate-600 mb-4">
                                 Descubre cómo KIBI revoluciona la inteligencia de negocios con tecnología de vanguardia.
                                 Ve testimonios reales de nuestros clientes y conoce las capacidades de nuestra plataforma.
@@ -120,7 +120,7 @@
                             </video>
                         </div>
                         <div class="p-3 sm:p-4 md:p-6">
-                            <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 mb-2" style="font-family: 'Piala', sans-serif; font-style: italic;">KIBI en Acción</h3>
+                            <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 mb-2" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.05em;">KIBI en Acción</h3>
                             <p class="text-sm sm:text-base text-slate-600 mb-4">
                                 Ve cómo KIBI transforma la forma en que las empresas analizan sus datos y toman decisiones estratégicas.
                             </p>

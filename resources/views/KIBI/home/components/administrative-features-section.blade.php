@@ -185,7 +185,7 @@
                     <div class="ripple-ring-administrative"></div>
                     
                     <!-- Contenido -->
-                    <div class="relative z-10">
+                    <a href="{{ route('kibi.administrative.features') }}" class="relative z-10 block cursor-pointer hover:opacity-90 transition-opacity">
                         <!-- Imagen de libros con sombrero -->
                         <div class="mb-6">
                             <div class="w-32 h-32 mx-auto">
@@ -197,7 +197,7 @@
                         <h5 class="text-3xl lg:text-4xl font-bold text-white uppercase text-center" style="font-family: 'Piala', sans-serif; font-style: italic;">
                             ADMINISTRATIVAS
                         </h5>
-                    </div>
+                    </a>
                 </div>
             </div>
         </div>

@@ -1,5 +1,14 @@
+<!-- intl-tel-input CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.min.css" />
+
 <!-- Estilos CSS para optimización móvil -->
 <style>
+/* Ajustes para que intl-tel-input combine con el diseño */
+.iti { width: 100%; }
+.iti__flag { box-shadow: none; }
+.iti--allow-dropdown input { padding-left: 58px; }
+.tel-input-custom { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+
 /* Contornos azules en campos del formulario del modal */
 #contact-modal input[type="text"],
 #contact-modal input[type="email"],
@@ -202,9 +211,9 @@
                 <label for="celular" class="block text-sm font-medium text-slate-700 mb-2">
                     Celular <span class="text-red-500">*</span>
                 </label>
-                <input type="tel" id="celular" name="celular" required
-                       class="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-kibi-primary focus:border-transparent transition-colors text-sm sm:text-base"
-                       placeholder="Número de celular (10 dígitos)"
+                <input type="tel" id="celular" name="celular" required aria-required="true"
+                       class="tel-input-custom w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-kibi-primary focus:border-transparent transition-colors text-sm sm:text-base"
+                       placeholder="Teléfono"
                        value="{{ old('celular') }}">
             </div>
 
@@ -256,10 +265,41 @@
                     <label for="estado" class="block text-sm font-medium text-slate-700 mb-2">
                         Estado <span class="text-red-500">*</span>
                     </label>
-                    <input type="text" id="estado" name="estado" required
-                           class="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-kibi-primary focus:border-transparent transition-colors text-sm sm:text-base"
-                           placeholder="Tu estado"
-                           value="{{ old('estado') }}">
+                    <select id="estado" name="estado" required
+                            class="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-kibi-primary focus:border-transparent transition-colors text-sm sm:text-base">
+                        <option value="">Selecciona tu estado</option>
+                        <option value="CDMX" {{ old('estado') == 'CDMX' ? 'selected' : '' }}>Ciudad de México</option>
+                        <option value="Jalisco" {{ old('estado') == 'Jalisco' ? 'selected' : '' }}>Jalisco</option>
+                        <option value="Nuevo León" {{ old('estado') == 'Nuevo León' ? 'selected' : '' }}>Nuevo León</option>
+                        <option value="Puebla" {{ old('estado') == 'Puebla' ? 'selected' : '' }}>Puebla</option>
+                        <option value="Veracruz" {{ old('estado') == 'Veracruz' ? 'selected' : '' }}>Veracruz</option>
+                        <option value="Guanajuato" {{ old('estado') == 'Guanajuato' ? 'selected' : '' }}>Guanajuato</option>
+                        <option value="Yucatán" {{ old('estado') == 'Yucatán' ? 'selected' : '' }}>Yucatán</option>
+                        <option value="Quintana Roo" {{ old('estado') == 'Quintana Roo' ? 'selected' : '' }}>Quintana Roo</option>
+                        <option value="Chihuahua" {{ old('estado') == 'Chihuahua' ? 'selected' : '' }}>Chihuahua</option>
+                        <option value="Sonora" {{ old('estado') == 'Sonora' ? 'selected' : '' }}>Sonora</option>
+                        <option value="Coahuila" {{ old('estado') == 'Coahuila' ? 'selected' : '' }}>Coahuila</option>
+                        <option value="Tamaulipas" {{ old('estado') == 'Tamaulipas' ? 'selected' : '' }}>Tamaulipas</option>
+                        <option value="Michoacán" {{ old('estado') == 'Michoacán' ? 'selected' : '' }}>Michoacán</option>
+                        <option value="Oaxaca" {{ old('estado') == 'Oaxaca' ? 'selected' : '' }}>Oaxaca</option>
+                        <option value="Chiapas" {{ old('estado') == 'Chiapas' ? 'selected' : '' }}>Chiapas</option>
+                        <option value="Tabasco" {{ old('estado') == 'Tabasco' ? 'selected' : '' }}>Tabasco</option>
+                        <option value="Campeche" {{ old('estado') == 'Campeche' ? 'selected' : '' }}>Campeche</option>
+                        <option value="Durango" {{ old('estado') == 'Durango' ? 'selected' : '' }}>Durango</option>
+                        <option value="Sinaloa" {{ old('estado') == 'Sinaloa' ? 'selected' : '' }}>Sinaloa</option>
+                        <option value="Zacatecas" {{ old('estado') == 'Zacatecas' ? 'selected' : '' }}>Zacatecas</option>
+                        <option value="San Luis Potosí" {{ old('estado') == 'San Luis Potosí' ? 'selected' : '' }}>San Luis Potosí</option>
+                        <option value="Aguascalientes" {{ old('estado') == 'Aguascalientes' ? 'selected' : '' }}>Aguascalientes</option>
+                        <option value="Querétaro" {{ old('estado') == 'Querétaro' ? 'selected' : '' }}>Querétaro</option>
+                        <option value="Hidalgo" {{ old('estado') == 'Hidalgo' ? 'selected' : '' }}>Hidalgo</option>
+                        <option value="Tlaxcala" {{ old('estado') == 'Tlaxcala' ? 'selected' : '' }}>Tlaxcala</option>
+                        <option value="Morelos" {{ old('estado') == 'Morelos' ? 'selected' : '' }}>Morelos</option>
+                        <option value="Guerrero" {{ old('estado') == 'Guerrero' ? 'selected' : '' }}>Guerrero</option>
+                        <option value="Colima" {{ old('estado') == 'Colima' ? 'selected' : '' }}>Colima</option>
+                        <option value="Nayarit" {{ old('estado') == 'Nayarit' ? 'selected' : '' }}>Nayarit</option>
+                        <option value="Baja California" {{ old('estado') == 'Baja California' ? 'selected' : '' }}>Baja California</option>
+                        <option value="Baja California Sur" {{ old('estado') == 'Baja California Sur' ? 'selected' : '' }}>Baja California Sur</option>
+                    </select>
                 </div>
             </div>
 
@@ -272,6 +312,29 @@
                        class="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-kibi-primary focus:border-transparent transition-colors text-sm sm:text-base"
                        placeholder="https://tu-sitio-web.com"
                        value="{{ old('sitio_web') }}">
+            </div>
+
+            <!-- Tipo de Solicitud -->
+            <div>
+                <label for="tipo_solicitud" class="block text-sm font-medium text-slate-700 mb-2">
+                    ¿Qué deseas? <span class="text-red-500">*</span>
+                </label>
+                <select id="tipo_solicitud" name="tipo_solicitud" required
+                        class="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-kibi-primary focus:border-transparent transition-colors text-sm sm:text-base">
+                    <option value="">Selecciona una opción</option>
+                    <option value="experiencia_vr" {{ old('tipo_solicitud') == 'experiencia_vr' ? 'selected' : '' }}>Experiencia VR</option>
+                    <option value="demo" {{ old('tipo_solicitud') == 'demo' ? 'selected' : '' }}>Demo</option>
+                </select>
+            </div>
+
+            <!-- Mensaje -->
+            <div>
+                <label for="mensaje" class="block text-sm font-medium text-slate-700 mb-2">
+                    Mensaje
+                </label>
+                <textarea id="mensaje" name="mensaje" rows="4"
+                          class="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-kibi-primary focus:border-transparent transition-colors text-sm sm:text-base resize-none"
+                          placeholder="Cuéntanos sobre tu proyecto o necesidades específicas...">{{ old('mensaje') }}</textarea>
             </div>
 
             <!-- Checkboxes de Términos y Condiciones -->
@@ -327,6 +390,17 @@ function openContactModal() {
     if (modal) {
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+
+        // Inicializar intl-tel-input si no está inicializado
+        const phoneInputModal = modal.querySelector('#celular');
+        if (phoneInputModal && window.intlTelInput && !phoneInputModal.classList.contains('iti__tel-input')) {
+            window.intlTelInput(phoneInputModal, {
+                initialCountry: 'mx',
+                separateDialCode: true,
+                preferredCountries: ['mx', 'us', 'es', 'co'],
+                utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js'
+            });
+        }
 
         // Enfocar el primer campo
         setTimeout(() => {
@@ -486,6 +560,18 @@ function showErrorMessage(message) {
 
 // Inicializar cuando el DOM esté listo
 document.addEventListener('DOMContentLoaded', function() {
+    // Inicializar intl-tel-input para el modal
+    let itiInstanceModal = null;
+    const phoneInputModal = document.querySelector('#contact-modal #celular');
+    if (window.intlTelInput && phoneInputModal) {
+        itiInstanceModal = window.intlTelInput(phoneInputModal, {
+            initialCountry: 'mx',
+            separateDialCode: true,
+            preferredCountries: ['mx', 'us', 'es', 'co'],
+            utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js'
+        });
+    }
+    
     const form = document.getElementById('contact-form');
     if (form) {
         form.addEventListener('submit', handleContactFormSubmit);
@@ -516,3 +602,7 @@ document.addEventListener('DOMContentLoaded', function() {
     @endif
 });
 </script>
+
+<!-- intl-tel-input JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"></script>

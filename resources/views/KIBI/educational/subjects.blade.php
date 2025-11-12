@@ -6,6 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Materias Educativas - KIBI</title>
     <meta name="description" content="Kibi se adapta a las necesidades por escuela, grupo e incluso las habilidades de los alumnos">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/kibbi-images/kibi-icono.ico">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -62,6 +65,7 @@
         h1, h2, h3, h4, h5, h6 {
             font-family: 'Piala', 'Poppins', sans-serif;
             font-weight: 600;
+            letter-spacing: 0.05em;
         }
 
         html {
@@ -292,6 +296,12 @@
         .delay-500 {
             transition-delay: 0.5s;
         }
+
+        /* Estilos para el reproductor de video */
+        #kibi-video {
+            background-color: #000;
+            object-fit: contain;
+        }
     </style>
 </head>
 <body class="bg-[#018BB0] min-h-screen">
@@ -310,7 +320,7 @@
                 
                 <!-- Texto principal -->
                 <div class="relative z-10 text-center max-w-5xl mx-auto px-8 md:px-12 fade-in-up">
-                    <h1 class="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold uppercase leading-tight" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold uppercase leading-tight" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.08em;">
                         <span class="text-white block">¡TODO EN UN</span>
                         <span class="text-white block opacity-70">SOLO LUGAR!</span>
                     </h1>
@@ -324,7 +334,7 @@
             
             <!-- Texto secundario -->
             <div class="relative z-10 text-center mt-2 md:mt-4 max-w-5xl mx-auto fade-in-up delay-200">
-                <p class="text-xl md:text-2xl lg:text-3xl xl:text-4xl text-white uppercase leading-tight" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <p class="text-xl md:text-2xl lg:text-3xl xl:text-4xl text-white uppercase leading-tight" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.05em;">
                     <span class="block">CLASES QUE DESPIERTAN TALENTOS</span>
                     <span class="block">Y POTENCIAN SU FUTURO</span>
                 </p>
@@ -336,7 +346,7 @@
     <section class="pt-4 pb-12 px-4 sm:px-6 lg:px-8 fade-in-up">
         <div class="max-w-5xl mx-auto">
             <div class="border-t-2 border-white border-opacity-30 pt-4">
-                <p class="text-center text-white text-lg md:text-xl lg:text-2xl" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <p class="text-center text-white text-lg md:text-xl lg:text-2xl" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.05em;">
                     Kibi se adapta las necesidades por escuela, grupo e incluso las habilidades de los alumnos
                 </p>
             </div>
@@ -353,7 +363,7 @@
                     <div class="subject-icon">
                         <img src="/kibbi-images/matematicas.png" alt="Matemáticas" class="w-full h-full object-contain">
                     </div>
-                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic;">
+                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.15em;">
                         MATEMÁTICAS
                     </h3>
                 </div>
@@ -363,7 +373,7 @@
                     <div class="subject-icon">
                         <img src="/kibbi-images/ciencias.png" alt="Ciencias Naturales" class="w-full h-full object-contain">
                     </div>
-                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic;">
+                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.15em;">
                         CIENCIA<br>NATURALES
                     </h3>
                 </div>
@@ -373,7 +383,7 @@
                     <div class="subject-icon">
                         <img src="/kibbi-images/espanol.png" alt="Español" class="w-full h-full object-contain">
                     </div>
-                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic;">
+                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.15em;">
                         ESPAÑOL
                     </h3>
                 </div>
@@ -386,7 +396,7 @@
                     <div class="subject-icon">
                         <img src="/kibbi-images/geografia.png" alt="Geografía" class="w-full h-full object-contain">
                     </div>
-                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic;">
+                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.15em;">
                         GEOGRAFÍA
                     </h3>
                 </div>
@@ -396,7 +406,7 @@
                     <div class="subject-icon">
                         <img src="/kibbi-images/historia.png" alt="Historia" class="w-full h-full object-contain">
                     </div>
-                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic;">
+                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.15em;">
                         HISTORIA
                     </h3>
                 </div>
@@ -407,7 +417,7 @@
     <!-- Sección de texto intermedio -->
     <section class="pt-4 pb-12 px-4 sm:px-6 lg:px-8 fade-in-up">
         <div class="max-w-5xl mx-auto">
-            <p class="text-center text-white text-lg md:text-xl lg:text-2xl" style="font-family: 'Piala', sans-serif; font-style: italic;">
+            <p class="text-center text-white text-lg md:text-xl lg:text-2xl" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.05em;">
                 Brinda modulos, clases extreacurriculares que se asignan a los alumnos
             </p>
         </div>
@@ -422,7 +432,7 @@
                     <div class="subject-icon">
                         <img src="/kibbi-images/arte.png" alt="Arte" class="w-full h-full object-contain">
                     </div>
-                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic;">
+                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.15em;">
                         ARTE
                     </h3>
                 </div>
@@ -432,7 +442,7 @@
                     <div class="subject-icon">
                         <img src="/kibbi-images/foto.png" alt="Fotografía" class="w-full h-full object-contain">
                     </div>
-                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic;">
+                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.15em;">
                         FOTOGRAFÍA
                     </h3>
                 </div>
@@ -442,7 +452,7 @@
                     <div class="subject-icon">
                         <img src="/kibbi-images/ajedrez.png" alt="Ajedrez" class="w-full h-full object-contain">
                     </div>
-                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic;">
+                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.15em;">
                         AJEDREZ
                     </h3>
                 </div>
@@ -452,7 +462,7 @@
                     <div class="subject-icon">
                         <img src="/kibbi-images/musica.png" alt="Música" class="w-full h-full object-contain">
                     </div>
-                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic;">
+                    <h3 style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.15em;">
                         MÚSICA
                     </h3>
                 </div>
@@ -463,7 +473,7 @@
     <!-- Sección de texto final -->
     <section class="py-6 px-4 sm:px-6 lg:px-8 fade-in-up">
         <div class="max-w-5xl mx-auto">
-            <p class="text-center text-white text-lg md:text-xl lg:text-2xl" style="font-family: 'Piala', sans-serif; font-style: italic;">
+            <p class="text-center text-white text-lg md:text-xl lg:text-2xl" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.05em;">
                 La única solución ediucativa que vuelve divertido e interactivo el aprerndizaje, mejorando significativamente el rendimiento de nuestros alumnos
             </p>
         </div>
@@ -472,36 +482,40 @@
     <!-- Sección de Video Player / Demo -->
     <section class="py-8 px-4 sm:px-6 lg:px-8 fade-in-up">
         <div class="max-w-4xl mx-auto">
-            <!-- Contenedor con borde teal -->
-            <div class="bg-[#018BB0] rounded-3xl p-5 md:p-6 mb-8 scale-in">
-                <!-- Rectángulo blanco interno con línea blanca -->
-                <div class="bg-white rounded-2xl border-4 border-white p-8 md:p-12">
-                    <div class="flex items-center justify-center min-h-[300px] md:min-h-[400px]">
-                        <!-- Logo Kibi con botón de play -->
-                        <div class="relative">
-                            <img src="/kibbi-images/kibi-logo.webp" alt="KIBI Logo" class="w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 object-contain mx-auto">
-                            <!-- Botón de play circular rosa -->
-                            <button class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 bg-pink-500 hover:bg-pink-600 rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110 z-10">
-                                <svg class="w-10 h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M8 5v14l11-7z"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
+            <!-- Video Player con borde simple -->
+            <div class="relative w-full mb-8 scale-in border-4 border-white rounded-3xl p-4 md:p-6">
+                <div class="relative w-full" style="aspect-ratio: 16/9;">
+                    <video 
+                        id="kibi-video" 
+                        class="w-full h-full rounded-xl bg-black" 
+                        controls 
+                        controlsList="nodownload"
+                        preload="metadata"
+                        poster="{{ asset('kibbi-images/kibi-logo.webp') }}">
+                        <source src="{{ asset('video/KIBI en acción.mp4') }}" type="video/mp4">
+                        Tu navegador no soporta la reproducción de video.
+                    </video>
                 </div>
             </div>
 
             <!-- Botón CTA -->
             <div class="text-center fade-in-up delay-200">
-                <button onclick="openContactModal()" class="inline-block bg-[#F5C234] hover:bg-[#E5B224] text-white font-bold py-4 px-8 md:py-5 md:px-12 rounded-xl text-lg md:text-xl uppercase transition-all transform hover:scale-105 shadow-lg" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <button onclick="openContactModal()" class="inline-block bg-[#F5C234] hover:bg-[#E5B224] text-white font-bold py-4 px-8 md:py-5 md:px-12 rounded-xl text-lg md:text-xl uppercase transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-2 mx-auto" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.12em;">
                     QUIERO UNA DEMO
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
                 </button>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <!-- @include('KIBI.home.components.modern-footer') -->
+    @php
+        $isEducationalPage = request()->routeIs('kibi.educational.subjects');
+        $footerBgColor = $isEducationalPage ? 'bg-[#6D9F3E]' : 'bg-[#018BB0]';
+    @endphp
+    @include('KIBI.home.components.modern-footer', ['footerBgColor' => $footerBgColor])
 
     <!-- Modal de Formulario de Contacto -->
     @include('KIBI.home.components.contact-form-modal')
@@ -561,6 +575,62 @@
                     el.classList.add('visible');
                 }, 100);
             });
+        });
+
+        // Lluvia de Emojis
+        document.addEventListener('DOMContentLoaded', function() {
+            const emojis = ['😊', '😊', '🙂', '🎓', '🎓', '📚', '✏️', '🎓', '📝', '🌟', '💡', '🎯', '📖', '🎨', '🎵', '🧮'];
+            const container = document.createElement('div');
+            container.id = 'emoji-rain-container';
+            container.className = 'fixed inset-0 pointer-events-none z-10 overflow-hidden';
+            document.body.appendChild(container);
+
+            function createEmoji() {
+                const emoji = document.createElement('div');
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.position = 'absolute';
+                emoji.style.left = Math.random() * window.innerWidth + 'px';
+                emoji.style.top = '-50px';
+                emoji.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                emoji.style.opacity = Math.random() * 0.8 + 0.2;
+                emoji.style.zIndex = '1000';
+                emoji.style.pointerEvents = 'none';
+                emoji.style.userSelect = 'none';
+
+                // Animación de caída
+                const fallDuration = Math.random() * 3 + 2;
+                emoji.style.animation = `emojiFall ${fallDuration}s linear forwards`;
+
+                container.appendChild(emoji);
+
+                // Remover emoji después de la animación
+                setTimeout(() => {
+                    if (emoji.parentNode) {
+                        emoji.parentNode.removeChild(emoji);
+                    }
+                }, fallDuration * 1000 + 100);
+            }
+
+            // CSS para la animación de caída
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes emojiFall {
+                    to {
+                        transform: translateY(${window.innerHeight + 100}px) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Función para iniciar la lluvia continuamente
+            function startEmojiRain() {
+                createEmoji();
+                setTimeout(startEmojiRain, Math.random() * 1000 + 500);
+            }
+
+            // Iniciar lluvia después de 2 segundos
+            setTimeout(startEmojiRain, 2000);
         });
     </script>
 </body>

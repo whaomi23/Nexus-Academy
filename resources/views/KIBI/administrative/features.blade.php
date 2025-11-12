@@ -6,6 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Características Administrativas - KIBI</title>
     <meta name="description" content="KIBI centraliza la operación escolar en un solo ecosistema digital. Es fácil de usar, segura y adaptable.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/kibbi-images/kibi-icono.ico">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -66,6 +69,14 @@
             font-display: swap;
         }
 
+        @font-face {
+            font-family: 'Gotham Medium';
+            src: url('/kibbi-fonts/Gotham Medium/Gotham Medium.otf') format('opentype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+
         body {
             font-family: 'Piala', 'Inter', sans-serif;
         }
@@ -73,6 +84,7 @@
         h1, h2, h3, h4, h5, h6 {
             font-family: 'Piala', 'Poppins', sans-serif;
             font-weight: 600;
+            letter-spacing: 0.05em;
         }
 
         html {
@@ -219,13 +231,41 @@
             min-width: fit-content;
         }
 
+        .logo-icon-wrapper {
+            width: 5rem;
+            height: 5rem;
+            min-width: 5rem;
+            min-height: 5rem;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
         .logo-item img {
-            height: 4rem;
+            max-width: 3.5rem;
+            max-height: 3.5rem;
+            width: auto;
+            height: auto;
+            object-fit: contain;
         }
 
         @media (min-width: 768px) {
+            .logo-icon-wrapper {
+                width: 7rem;
+                height: 7rem;
+                min-width: 7rem;
+                min-height: 7rem;
+                padding: 0.75rem;
+            }
+
             .logo-item img {
-                height: 6rem;
+                max-width: 5rem;
+                max-height: 5rem;
             }
         }
     </style>
@@ -246,7 +286,7 @@
                 
                 <!-- Texto principal centrado -->
                 <div class="relative z-10 text-center max-w-6xl mx-auto px-8 md:px-12 fade-in-up">
-                    <h1 class="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold uppercase leading-tight mb-[-1rem] md:mb-[-1.5rem]" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                    <h1 class="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold uppercase leading-tight mb-[-1rem] md:mb-[-1.5rem]" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.08em;">
                         <span class="text-white block">¡TODO EN UN</span>
                         <span class="text-white block opacity-70">SOLO LUGAR!</span>
                     </h1>
@@ -260,7 +300,7 @@
             
             <!-- Texto secundario debajo del principal -->
             <div class="relative z-10 text-center -mt-4 md:-mt-6 max-w-6xl mx-auto fade-in-up delay-200">
-                <p class="text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-white uppercase leading-relaxed" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <p class="text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-white uppercase leading-relaxed" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.12em;">
                     LA PLATAFORMA QUE MODERNIZA<br>
                     LA GESTIÓN ESCOLAR Y<br>
                     TRANSFORMA EL APRENDIZAJE
@@ -277,29 +317,41 @@
                 <div class="logo-scroll-wrapper">
                     <!-- Primera copia -->
                     <div class="logo-item">
-                        <img src="/apps/meta.png" alt="Meta" class="object-contain">
-                        <span class="text-white font-semibold text-2xl md:text-3xl lg:text-4xl whitespace-nowrap">Meta Quest 3</span>
+                        <div class="logo-icon-wrapper">
+                            <img src="/apps/meta.png" alt="Meta">
+                        </div>
+                        <span class="text-white font-semibold text-2xl md:text-3xl lg:text-4xl whitespace-nowrap" style="font-family: 'Gotham Medium', sans-serif;">Meta Quest 3</span>
                     </div>
                     <div class="logo-item">
-                        <img src="/apps/zoom.png" alt="Zoom" class="object-contain">
-                        <span class="text-white font-semibold text-2xl md:text-3xl lg:text-4xl whitespace-nowrap">Zoom</span>
+                        <div class="logo-icon-wrapper">
+                            <img src="/apps/zoom.png" alt="Zoom">
+                        </div>
+                        <span class="text-white font-semibold text-2xl md:text-3xl lg:text-4xl whitespace-nowrap" style="font-family: 'Gotham Medium', sans-serif;">Zoom</span>
                     </div>
                     <div class="logo-item">
-                        <img src="/apps/drive.png" alt="Google Drive" class="object-contain">
-                        <span class="text-white font-semibold text-2xl md:text-3xl lg:text-4xl whitespace-nowrap">Google Drive</span>
+                        <div class="logo-icon-wrapper">
+                            <img src="/apps/drive.png" alt="Google Drive">
+                        </div>
+                        <span class="text-white font-semibold text-2xl md:text-3xl lg:text-4xl whitespace-nowrap" style="font-family: 'Gotham Medium', sans-serif;">Google Drive</span>
                     </div>
                     <!-- Segunda copia (para efecto infinito) -->
                     <div class="logo-item">
-                        <img src="/apps/meta.png" alt="Meta" class="object-contain">
-                        <span class="text-white font-semibold text-2xl md:text-3xl lg:text-4xl whitespace-nowrap">Meta Quest 3</span>
+                        <div class="logo-icon-wrapper">
+                            <img src="/apps/meta.png" alt="Meta">
+                        </div>
+                        <span class="text-white font-semibold text-2xl md:text-3xl lg:text-4xl whitespace-nowrap" style="font-family: 'Gotham Medium', sans-serif;">Meta Quest 3</span>
                     </div>
                     <div class="logo-item">
-                        <img src="/apps/zoom.png" alt="Zoom" class="object-contain">
-                        <span class="text-white font-semibold text-2xl md:text-3xl lg:text-4xl whitespace-nowrap">Zoom</span>
+                        <div class="logo-icon-wrapper">
+                            <img src="/apps/zoom.png" alt="Zoom">
+                        </div>
+                        <span class="text-white font-semibold text-2xl md:text-3xl lg:text-4xl whitespace-nowrap" style="font-family: 'Gotham Medium', sans-serif;">Zoom</span>
                     </div>
                     <div class="logo-item">
-                        <img src="/apps/drive.png" alt="Google Drive" class="object-contain">
-                        <span class="text-white font-semibold text-2xl md:text-3xl lg:text-4xl whitespace-nowrap">Google Drive</span>
+                        <div class="logo-icon-wrapper">
+                            <img src="/apps/drive.png" alt="Google Drive">
+                        </div>
+                        <span class="text-white font-semibold text-2xl md:text-3xl lg:text-4xl whitespace-nowrap" style="font-family: 'Gotham Medium', sans-serif;">Google Drive</span>
                     </div>
                 </div>
             </div>
@@ -332,25 +384,18 @@
                 <!-- Texto descriptivo -->
                 <div class="space-y-6 fade-in-up delay-600">
                     <div class="text-white">
-                        <p class="text-lg md:text-xl leading-relaxed mb-4 text-justify">
+                        <p class="text-lg md:text-xl leading-relaxed mb-4 text-justify" style="font-family: 'Gotham Medium', sans-serif;">
                             <strong>KIBI</strong> centraliza la operación escolar en un solo ecosistema digital. Es fácil de usar, segura y adaptable, con planes escalables que se adaptan al tamaño de tu institución.
                         </p>
-                        <p class="text-lg md:text-xl leading-relaxed text-justify">
+                        <p class="text-lg md:text-xl leading-relaxed text-justify" style="font-family: 'Gotham Medium', sans-serif;">
                             Permite automatizar procesos administrativos, mejorar la comunicación con la comunidad educativa y gamificar el aprendizaje para hacerlo más dinámico y atractivo. Todo esto con soporte.
                         </p>
-                        <p class="text-lg md:text-xl leading-relaxed mt-4 text-justify">
+                        <p class="text-lg md:text-xl leading-relaxed mt-4 text-justify" style="font-family: 'Gotham Medium', sans-serif;">
                             Ecosistema digital. Es fácil de usar, segura y adaptable, con planes escalables que se adaptan al tamaño de tu institución.
                         </p>
-                        <p class="text-lg md:text-xl leading-relaxed mt-4 text-justify">
+                        <p class="text-lg md:text-xl leading-relaxed mt-4 text-justify" style="font-family: 'Gotham Medium', sans-serif;">
                             Permite automatizar procesos administrativos, mejorar la comunicación con la comunidad educativa y gamificar el aprendizaje para hacerlo más dinámico y atractivo. Todo esto con soporte.
                         </p>
-                    </div>
-
-                    <!-- Botón CTA -->
-                    <div class="text-center fade-in-up delay-200">
-                        <button onclick="openContactModal()" class="inline-block text-white font-bold py-4 px-8 md:py-5 md:px-12 rounded-xl text-lg md:text-xl uppercase transition-all transform hover:scale-105 shadow-lg hover:opacity-90" style="font-family: 'Piala', sans-serif; font-style: italic; background-color: #018BB0;">
-                            QUIERO UNA DEMO
-                        </button>
                     </div>
                 </div>
             </div>
@@ -362,7 +407,7 @@
         <div class="max-w-4xl mx-auto">
             <!-- Título -->
             <div class="text-center mb-12 fade-in-up">
-                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold uppercase text-white opacity-90" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold uppercase text-white opacity-90" style="font-family: 'Piala', sans-serif; font-style: italic; letter-spacing: 0.07em;">
                     ¡SOLICITA TU DEMO GRATUITA!
                 </h2>
             </div>
@@ -528,9 +573,12 @@
                     <!-- Botón de envío -->
                     <div class="text-center">
                         <button type="submit"
-                                class="text-white font-bold py-4 px-12 rounded-lg text-lg uppercase transition-all duration-300 transform hover:scale-105 shadow-lg hover:opacity-90"
-                                style="font-family: 'Piala', sans-serif; font-style: italic; background-color: #018BB0;">
-                            ENVIAR MENSAJE
+                                class="text-white font-bold py-4 px-12 rounded-lg text-lg uppercase transition-all duration-300 transform hover:scale-105 shadow-lg hover:opacity-90 flex items-center justify-center gap-2 mx-auto"
+                                style="font-family: 'Piala', sans-serif; font-style: italic; background-color: #018BB0; letter-spacing: 0.12em;">
+                            QUIERO UNA DEMO
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
                         </button>
                     </div>
                 </form>
@@ -616,6 +664,62 @@
                     el.classList.add('visible');
                 }, 100);
             });
+        });
+
+        // Lluvia de Emojis
+        document.addEventListener('DOMContentLoaded', function() {
+            const emojis = ['😊', '😊', '🙂', '🎓', '📚', '✏️', '🎓', '📝', '🌟', '💡', '🎯', '📖', '🎨', '🎵', '🧮', '📊', '💼', '🔧', '⚙️'];
+            const container = document.createElement('div');
+            container.id = 'emoji-rain-container';
+            container.className = 'fixed inset-0 pointer-events-none z-10 overflow-hidden';
+            document.body.appendChild(container);
+
+            function createEmoji() {
+                const emoji = document.createElement('div');
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.position = 'absolute';
+                emoji.style.left = Math.random() * window.innerWidth + 'px';
+                emoji.style.top = '-50px';
+                emoji.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                emoji.style.opacity = Math.random() * 0.8 + 0.2;
+                emoji.style.zIndex = '1000';
+                emoji.style.pointerEvents = 'none';
+                emoji.style.userSelect = 'none';
+
+                // Animación de caída
+                const fallDuration = Math.random() * 3 + 2;
+                emoji.style.animation = `emojiFall ${fallDuration}s linear forwards`;
+
+                container.appendChild(emoji);
+
+                // Remover emoji después de la animación
+                setTimeout(() => {
+                    if (emoji.parentNode) {
+                        emoji.parentNode.removeChild(emoji);
+                    }
+                }, fallDuration * 1000 + 100);
+            }
+
+            // CSS para la animación de caída
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes emojiFall {
+                    to {
+                        transform: translateY(${window.innerHeight + 100}px) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Función para iniciar la lluvia continuamente
+            function startEmojiRain() {
+                createEmoji();
+                setTimeout(startEmojiRain, Math.random() * 1000 + 500);
+            }
+
+            // Iniciar lluvia después de 2 segundos
+            setTimeout(startEmojiRain, 2000);
         });
     </script>
 </body>

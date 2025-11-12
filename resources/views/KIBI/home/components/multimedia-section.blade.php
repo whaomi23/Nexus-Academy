@@ -99,7 +99,7 @@
                         </div>
                         <div class="p-3 sm:p-4 md:p-6">
                             <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 mb-2" style="font-family: 'Piala', sans-serif; font-style: italic;">KIBI - Comercial Oficial</h3>
-                            <p class="text-sm sm:text-base text-slate-600 mb-4">
+                            <p class="text-sm sm:text-base text-slate-600 mb-4" style="font-family: 'Gotham', sans-serif;">
                                 Descubre cómo KIBI revoluciona la inteligencia de negocios con tecnología de vanguardia.
                                 Ve testimonios reales de nuestros clientes y conoce las capacidades de nuestra plataforma.
                             </p>
@@ -121,7 +121,7 @@
                         </div>
                         <div class="p-3 sm:p-4 md:p-6">
                             <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 mb-2" style="font-family: 'Piala', sans-serif; font-style: italic;">KIBI en Acción</h3>
-                            <p class="text-sm sm:text-base text-slate-600 mb-4">
+                            <p class="text-sm sm:text-base text-slate-600 mb-4" style="font-family: 'Gotham', sans-serif;">
                                 Ve cómo KIBI transforma la forma en que las empresas analizan sus datos y toman decisiones estratégicas.
                             </p>
                         </div>

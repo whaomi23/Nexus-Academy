@@ -16,14 +16,14 @@
 
         <div class="relative z-10 text-center px-4 max-w-5xl mx-auto py-20">
             <div class="mb-6">
-                <span class="text-kibi-primary text-sm font-medium uppercase tracking-wider">KIBI RESOURCES</span>
+                <span class="text-kibi-primary text-sm font-medium uppercase tracking-wider" style="font-family: 'Gotham', sans-serif;">KIBI RESOURCES</span>
             </div>
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-800 mb-6 leading-tight">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-800 mb-6 leading-tight" style="font-family: 'Piala', sans-serif; font-style: italic;">
                 <span class="bg-gradient-to-r from-slate-800 via-kibi-primary to-kibi-accent bg-clip-text text-transparent">
                     Blog y Descargas
                 </span>
             </h1>
-            <p class="text-lg md:text-xl text-gray-700 max-w-2xl mx-auto">
+            <p class="text-lg md:text-xl text-gray-700 max-w-2xl mx-auto" style="font-family: 'Gotham', sans-serif;">
                 Explora artículos técnicos, guías prácticas y recursos descargables para potenciar tu conocimiento
             </p>
         </div>
@@ -37,7 +37,7 @@
             @if(isset($articulosDestacados) && $articulosDestacados->count() > 0)
                 <div class="mb-12">
                     <div class="flex items-center justify-between mb-6">
-                        <h2 class="text-3xl font-bold text-slate-800 flex items-center gap-3">
+                        <h2 class="text-3xl font-bold text-slate-800 flex items-center gap-3" style="font-family: 'Piala', sans-serif; font-style: italic;">
                             <span class="material-icons text-kibi-primary text-4xl">star</span>
                             Artículos Destacados
                         </h2>
@@ -79,7 +79,7 @@
                                     @if(count($categorias) > 0)
                                         <div class="flex flex-wrap gap-2 mb-3">
                                             @foreach(array_slice($categorias, 0, 2) as $categoria)
-                                                <span class="article-content px-2 py-1 bg-kibi-primary/10 text-kibi-primary text-xs font-medium rounded-lg" style="font-family: 'Inter', sans-serif;">
+                                                <span class="article-content px-2 py-1 bg-kibi-primary/10 text-kibi-primary text-xs font-medium rounded-lg" style="font-family: 'Gotham', sans-serif;">
                                                     {{ $categoria }}
                                                 </span>
                                             @endforeach
@@ -92,21 +92,21 @@
                                     </h3>
 
                                     <!-- Subtitle -->
-                                    <p class="article-content text-gray-600 text-sm line-clamp-2 mb-4" style="font-family: 'Inter', sans-serif;">
+                                    <p class="article-content text-gray-600 text-sm line-clamp-2 mb-4" style="font-family: 'Gotham', sans-serif;">
                                         {{ $articulo->subtitulo ?? 'Sin descripción disponible' }}
                                     </p>
 
                                     <!-- Footer with Buttons -->
                                     <div class="pt-4 border-t border-gray-200 space-y-3">
                                         <div class="flex justify-between items-center">
-                                            <span class="article-content text-xs text-gray-500" style="font-family: 'Inter', sans-serif;">{{ $articulo->created_at->format('d M Y') }}</span>
+                                            <span class="article-content text-xs text-gray-500" style="font-family: 'Gotham', sans-serif;">{{ $articulo->created_at->format('d M Y') }}</span>
                                         </div>
                                         <div class="flex gap-2">
-                                            <a href="{{ route('kibi.articulos.ver', $articulo) }}" class="flex-1 px-4 py-2 bg-kibi-primary text-white rounded-lg font-semibold text-sm hover:bg-kibi-accent transition-colors flex items-center justify-center gap-2" style="font-family: 'Inter', sans-serif;">
+                                            <a href="{{ route('kibi.articulos.ver', $articulo) }}" class="flex-1 px-4 py-2 bg-kibi-primary text-white rounded-lg font-semibold text-sm hover:bg-kibi-accent transition-colors flex items-center justify-center gap-2" style="font-family: 'Gotham', sans-serif;">
                                                 <span class="material-icons text-sm">visibility</span>
                                                 Ver más
                                             </a>
-                                            <a href="{{ route('kibi.articulos.descargar-pdf', $articulo) }}" class="px-4 py-2 bg-white border-2 border-kibi-primary text-kibi-primary rounded-lg font-semibold text-sm hover:bg-kibi-primary hover:text-white transition-colors flex items-center justify-center gap-2" title="Descargar PDF" style="font-family: 'Inter', sans-serif;">
+                                            <a href="{{ route('kibi.articulos.descargar-pdf', $articulo) }}" class="px-4 py-2 bg-white border-2 border-kibi-primary text-kibi-primary rounded-lg font-semibold text-sm hover:bg-kibi-primary hover:text-white transition-colors flex items-center justify-center gap-2" title="Descargar PDF" style="font-family: 'Gotham', sans-serif;">
                                                 <span class="material-icons text-sm">download</span>
                                                 <span class="hidden sm:inline">PDF</span>
                                             </a>
@@ -126,7 +126,7 @@
 
             <!-- Todos los Artículos -->
             <div class="mb-6">
-                <h2 class="text-3xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 flex items-center gap-3" style="font-family: 'Piala', sans-serif; font-style: italic;">
                     <span class="material-icons text-kibi-primary text-4xl">article</span>
                     Todos los Artículos
                 </h2>
@@ -143,12 +143,13 @@
                                 value="{{ request('search') }}"
                                 placeholder="Buscar artículos..." 
                                 class="w-full px-4 py-3 pl-12 rounded-xl border border-gray-300 focus:border-kibi-primary focus:ring-2 focus:ring-kibi-primary/20 outline-none transition-all"
+                                style="font-family: 'Gotham', sans-serif;"
                             >
                             <span class="material-icons absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">search</span>
                         </div>
                     </div>
                     <div class="md:w-64">
-                        <select name="categoria" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-kibi-primary focus:ring-2 focus:ring-kibi-primary/20 outline-none transition-all">
+                        <select name="categoria" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-kibi-primary focus:ring-2 focus:ring-kibi-primary/20 outline-none transition-all" style="font-family: 'Gotham', sans-serif;">
                             <option value="">Todas las categorías</option>
                             @foreach($categorias ?? [] as $categoria)
                                 <option value="{{ $categoria }}" {{ request('categoria') == $categoria ? 'selected' : '' }}>
@@ -157,7 +158,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <button type="submit" class="px-6 py-3 bg-kibi-primary text-white rounded-xl font-semibold hover:bg-kibi-accent transition-colors flex items-center justify-center gap-2">
+                    <button type="submit" class="px-6 py-3 bg-kibi-primary text-white rounded-xl font-semibold hover:bg-kibi-accent transition-colors flex items-center justify-center gap-2" style="font-family: 'Gotham', sans-serif;">
                         <span class="material-icons">filter_list</span>
                         <span>Filtrar</span>
                     </button>
@@ -195,7 +196,7 @@
                                 @if(count($categorias) > 0)
                                     <div class="flex flex-wrap gap-2 mb-3">
                                         @foreach(array_slice($categorias, 0, 2) as $categoria)
-                                            <span class="px-2 py-1 bg-kibi-primary/10 text-kibi-primary text-xs font-medium rounded-lg">
+                                            <span class="px-2 py-1 bg-kibi-primary/10 text-kibi-primary text-xs font-medium rounded-lg" style="font-family: 'Gotham', sans-serif;">
                                                 {{ $categoria }}
                                             </span>
                                         @endforeach
@@ -208,21 +209,21 @@
                                 </h3>
 
                                 <!-- Subtitle -->
-                                <p class="article-content text-gray-600 text-sm line-clamp-2 mb-4" style="font-family: 'Inter', sans-serif;">
+                                <p class="article-content text-gray-600 text-sm line-clamp-2 mb-4" style="font-family: 'Gotham', sans-serif;">
                                     {{ $articulo->subtitulo ?? 'Sin descripción disponible' }}
                                 </p>
 
                                 <!-- Footer -->
                                 <div class="pt-4 border-t border-gray-200 space-y-3">
                                     <div class="flex justify-between items-center">
-                                        <span class="article-content text-xs text-gray-500" style="font-family: 'Inter', sans-serif;">{{ $articulo->created_at->format('d M Y') }}</span>
+                                        <span class="article-content text-xs text-gray-500" style="font-family: 'Gotham', sans-serif;">{{ $articulo->created_at->format('d M Y') }}</span>
                                     </div>
                                     <div class="flex gap-2">
-                                        <a href="{{ route('kibi.articulos.ver', $articulo) }}" class="flex-1 px-4 py-2 bg-kibi-primary text-white rounded-lg font-semibold text-sm hover:bg-kibi-accent transition-colors flex items-center justify-center gap-2" style="font-family: 'Inter', sans-serif;">
+                                        <a href="{{ route('kibi.articulos.ver', $articulo) }}" class="flex-1 px-4 py-2 bg-kibi-primary text-white rounded-lg font-semibold text-sm hover:bg-kibi-accent transition-colors flex items-center justify-center gap-2" style="font-family: 'Gotham', sans-serif;">
                                             <span class="material-icons text-sm">visibility</span>
                                             Ver más
                                         </a>
-                                        <a href="{{ route('kibi.articulos.descargar-pdf', $articulo) }}" class="px-4 py-2 bg-white border-2 border-kibi-primary text-kibi-primary rounded-lg font-semibold text-sm hover:bg-kibi-primary hover:text-white transition-colors flex items-center justify-center gap-2" title="Descargar PDF" style="font-family: 'Inter', sans-serif;">
+                                        <a href="{{ route('kibi.articulos.descargar-pdf', $articulo) }}" class="px-4 py-2 bg-white border-2 border-kibi-primary text-kibi-primary rounded-lg font-semibold text-sm hover:bg-kibi-primary hover:text-white transition-colors flex items-center justify-center gap-2" title="Descargar PDF" style="font-family: 'Gotham', sans-serif;">
                                             <span class="material-icons text-sm">download</span>
                                             <span class="hidden sm:inline">PDF</span>
                                         </a>
@@ -244,8 +245,8 @@
                     <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-kibi-primary/20 to-kibi-secondary/20 rounded-3xl mb-6">
                         <span class="material-icons text-4xl text-kibi-primary">article</span>
                     </div>
-                    <h3 class="text-2xl font-bold text-slate-800 mb-3">No se encontraron artículos</h3>
-                    <p class="text-gray-600 max-w-md mx-auto">Intenta ajustar tus filtros de búsqueda</p>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3" style="font-family: 'Piala', sans-serif; font-style: italic;">No se encontraron artículos</h3>
+                    <p class="text-gray-600 max-w-md mx-auto" style="font-family: 'Gotham', sans-serif;">Intenta ajustar tus filtros de búsqueda</p>
                 </div>
             @endif
         </div>
@@ -261,12 +262,13 @@
     }
     
     .article-content {
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'Gotham', sans-serif !important;
     }
     
     /* Asegurar que los títulos de secciones también usen Piala */
-    h2 {
+    h1, h2, h3 {
         font-family: 'Piala', sans-serif !important;
+        font-style: italic;
     }
 </style>
 @endpush

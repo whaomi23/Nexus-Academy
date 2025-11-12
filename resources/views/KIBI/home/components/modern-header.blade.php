@@ -1,7 +1,15 @@
 @php
     $isAdminPage = request()->routeIs('kibi.administrative.features') || request()->is('kibi/caracteristicas-administrativas');
+    $isEducationalPage = request()->routeIs('kibi.educational.subjects') || request()->is('kibi/materias-educativas');
+    $isHomePage = request()->routeIs('kibi.home') || request()->is('kibi') || request()->is('kibi/');
     $headerBg = $isAdminPage ? 'bg-yellow-400' : 'bg-[#018BB0]';
     $headerBorder = $isAdminPage ? 'border-yellow-400' : 'border-[#018BB0]';
+    
+    // Generar URLs para los enlaces de navegación
+    // Si estamos en home, usar anclas, si no, redirigir a home con ancla
+    $multimediaUrl = $isHomePage ? '#multimedia' : route('kibi.home') . '#multimedia';
+    $planesUrl = $isHomePage ? '#planes' : route('kibi.home') . '#planes';
+    $blogUrl = route('kibi.blog.descargas');
 @endphp
 <!-- Header Moderno inspirado en Edifice -->
 <header id="main-header" class="{{ $headerBg }} {{ $headerBorder }} border-b sticky top-0 z-40 backdrop-blur-sm transition-transform duration-300 ease-in-out">
@@ -19,7 +27,7 @@
             <!-- Navegación Principal -->
             @unless(request()->is('kibi/login') || request()->is('kibi/register') || request()->is('kibi/forgot-password'))
             <nav class="hidden lg:flex items-center space-x-16 xl:space-x-20">
-                <a href="#multimedia" class="text-white hover:text-white font-medium transition-colors duration-300 text-xs xl:text-sm nav-link-piala relative group no-underline">
+                <a href="{{ $multimediaUrl }}" class="text-white hover:text-white font-medium transition-colors duration-300 text-xs xl:text-sm nav-link-piala relative group no-underline">
                     CONOCE KIBI
                     <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
                 </a>
@@ -27,11 +35,11 @@
                     DEMO
                     <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
                 </a>
-                <a href="#planes" class="text-white hover:text-white font-medium transition-colors duration-300 text-xs xl:text-sm nav-link-piala relative group no-underline">
+                <a href="{{ $planesUrl }}" class="text-white hover:text-white font-medium transition-colors duration-300 text-xs xl:text-sm nav-link-piala relative group no-underline">
                     PLANES
                     <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
                 </a>
-                <a href="#blog" class="text-white hover:text-white font-medium transition-colors duration-300 text-xs xl:text-sm nav-link-piala relative group no-underline">
+                <a href="{{ $blogUrl }}" class="text-white hover:text-white font-medium transition-colors duration-300 text-xs xl:text-sm nav-link-piala relative group no-underline">
                     BLOG Y DESCARGABLES
                     <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
                 </a>
@@ -73,7 +81,7 @@
         <div class="px-4 py-8 space-y-6">
             <!-- Enlaces de Navegación -->
             <nav class="space-y-4">
-                <a href="#multimedia" class="mobile-menu-link flex items-center space-x-3 px-3 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition-all" style="--hover-color: {{ $isAdminPage ? '#FACC22' : '#018BB0' }};" onmouseover="this.style.color='var(--hover-color)';" onmouseout="this.style.color='white';">
+                <a href="{{ $multimediaUrl }}" class="mobile-menu-link flex items-center space-x-3 px-3 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition-all" style="--hover-color: {{ $isAdminPage ? '#FACC22' : '#018BB0' }};" onmouseover="this.style.color='var(--hover-color)';" onmouseout="this.style.color='white';">
                     <div class="w-8 h-8 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
@@ -91,13 +99,22 @@
                     <span class="font-medium">DEMO</span>
                 </a>
 
-                <a href="#planes" class="mobile-menu-link flex items-center space-x-3 px-3 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition-all" style="--hover-color: {{ $isAdminPage ? '#FACC22' : '#018BB0' }};" onmouseover="this.style.color='var(--hover-color)';" onmouseout="this.style.color='white';">
+                <a href="{{ $planesUrl }}" class="mobile-menu-link flex items-center space-x-3 px-3 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition-all" style="--hover-color: {{ $isAdminPage ? '#FACC22' : '#018BB0' }};" onmouseover="this.style.color='var(--hover-color)';" onmouseout="this.style.color='white';">
                     <div class="w-8 h-8 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
                         </svg>
                     </div>
                     <span class="font-medium">PLANES</span>
+                </a>
+
+                <a href="{{ $blogUrl }}" class="mobile-menu-link flex items-center space-x-3 px-3 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition-all" style="--hover-color: {{ $isAdminPage ? '#FACC22' : '#018BB0' }};" onmouseover="this.style.color='var(--hover-color)';" onmouseout="this.style.color='white';">
+                    <div class="w-8 h-8 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <span class="font-medium">BLOG Y DESCARGABLES</span>
                 </a>
             </nav>
 
@@ -282,9 +299,32 @@ function throttledScroll() {
     }
 }
 
-// Inicializar cuando el DOM esté listo
-document.addEventListener('DOMContentLoaded', function() {
-    console.log('DOM loaded, initializing mobile menu and scroll behavior');
+    // Función para hacer scroll a una sección cuando se carga la página con hash
+    function scrollToHashOnLoad() {
+        if (window.location.hash) {
+            const hash = window.location.hash.substring(1);
+            setTimeout(() => {
+                const targetElement = document.getElementById(hash);
+                if (targetElement) {
+                    // Calcular offset para el header fijo
+                    const headerOffset = 80;
+                    const elementPosition = targetElement.offsetTop - headerOffset;
+                    
+                    window.scrollTo({
+                        top: elementPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }, 100);
+        }
+    }
+
+    // Inicializar cuando el DOM esté listo
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM loaded, initializing mobile menu and scroll behavior');
+        
+        // Hacer scroll a la sección si hay un hash en la URL
+        scrollToHashOnLoad();
 
     // Event listeners para los enlaces del menú
     const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
@@ -305,16 +345,23 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         link.addEventListener('click', function(e) {
-            e.preventDefault();
             const href = this.getAttribute('href');
-            if (href && href.startsWith('#')) {
+            
+            // Si el enlace es solo un ancla (#), navegar en la misma página
+            if (href && href.startsWith('#') && !href.includes('/')) {
+                e.preventDefault();
                 const targetId = href.substring(1);
                 navigateToSection(targetId);
+                
+                // Cerrar modal de contacto si está abierto
+                if (typeof closeContactModal === 'function') {
+                    closeContactModal();
+                }
             }
-
-            // Cerrar modal de contacto si está abierto
-            if (typeof closeContactModal === 'function') {
-                closeContactModal();
+            // Si el enlace es una URL completa (a otra página), dejar que el navegador lo maneje
+            // Solo cerrar el menú móvil
+            else {
+                closeMobileMenu();
             }
         });
     });

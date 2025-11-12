@@ -12,10 +12,70 @@
         .feature-hero-card {
             animation: tileFloat 5.5s ease-in-out infinite, tileGlow 5.5s ease-in-out infinite;
             will-change: transform, box-shadow;
-            transition: transform .35s ease;
+            transition: all .35s ease;
             position: relative;
+            cursor: pointer;
         }
-        .feature-hero-card:hover { transform: translateY(-8px) scale(1.03); }
+        .feature-hero-card:hover { 
+            transform: translateY(-12px) scale(1.08);
+            box-shadow: 0 25px 60px rgba(250, 204, 21, 0.5);
+        }
+        
+        /* Animación de pulso para indicar que es clicable */
+        @keyframes clickablePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        /* Animación de brillo que se mueve */
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+        
+        /* Efecto de brillo en el borde */
+        .feature-hero-card-administrative::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(255, 255, 255, 0.3) 25%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0.3) 75%,
+                rgba(255, 255, 255, 0.1) 100%);
+            background-size: 200% 200%;
+            border-radius: 1rem;
+            opacity: 0;
+            z-index: -1;
+            animation: shimmer 3s linear infinite;
+            transition: opacity 0.3s ease;
+        }
+        
+        .feature-hero-card-administrative:hover::before {
+            opacity: 1;
+        }
+        
+        /* Animación de rebote sutil */
+        @keyframes gentleBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
 
         /* Efectos de onda para la tarjeta administrativa */
         @keyframes rippleWave-administrative {
@@ -34,7 +94,25 @@
         }
 
         .feature-hero-card-administrative {
-            animation: tileFloat 5.5s ease-in-out infinite, tileGlow 5.5s ease-in-out infinite, rippleWave-administrative 3s ease-in-out infinite;
+            animation: tileFloat 5.5s ease-in-out infinite, 
+                       tileGlow 5.5s ease-in-out infinite, 
+                       rippleWave-administrative 3s ease-in-out infinite,
+                       gentleBounce 2s ease-in-out infinite;
+        }
+        
+        /* Efecto de brillo en la imagen al hacer hover */
+        .feature-hero-card-administrative a:hover img {
+            filter: brightness(1.2) drop-shadow(0 0 15px rgba(255, 255, 255, 0.6));
+            transform: scale(1.1);
+            transition: all 0.3s ease;
+        }
+        
+        /* Efecto de brillo en el texto al hacer hover */
+        .feature-hero-card-administrative a:hover h5 {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                         0 0 30px rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+            transition: all 0.3s ease;
         }
 
         @keyframes ping-administrative {
@@ -148,6 +226,13 @@
             animation-duration: 28s;
             animation-delay: -7s;
         }
+
+        /* Ocultar estrellas decorativas en móvil */
+        @media (max-width: 1023px) {
+            .administrative-stars-container {
+                display: none !important;
+            }
+        }
     </style>
     <!-- Fondo sólido -->
     <div class="absolute inset-0 bg-[#70a241]"></div>
@@ -166,7 +251,7 @@
         </div>
         
         <!-- Estrellas - Centro inferior derecha -->
-        <div class="absolute bottom-20 right-[12%] md:right-[15%] w-20 h-20 md:w-28 md:h-28 floating-decorative-image-administrative z-10" style="animation: float4-administrative 8.5s ease-in-out infinite, decorativeGlow-administrative 3.3s ease-in-out infinite, decorativePulse-administrative 4.3s ease-in-out infinite;">
+        <div class="absolute bottom-20 right-[12%] md:right-[15%] w-20 h-20 md:w-28 md:h-28 floating-decorative-image-administrative z-10 administrative-stars-container" style="animation: float4-administrative 8.5s ease-in-out infinite, decorativeGlow-administrative 3.3s ease-in-out infinite, decorativePulse-administrative 4.3s ease-in-out infinite;">
             <img src="/kibbi-images/estrellas.png" alt="Estrellas" class="w-full h-full object-contain drop-shadow-lg">
         </div>
     </div>
@@ -185,16 +270,16 @@
                     <div class="ripple-ring-administrative"></div>
                     
                     <!-- Contenido -->
-                    <a href="{{ route('kibi.administrative.features') }}" class="relative z-10 block cursor-pointer hover:opacity-90 transition-opacity">
+                    <a href="{{ route('kibi.administrative.features') }}" class="relative z-10 block cursor-pointer group">
                         <!-- Imagen de libros con sombrero -->
                         <div class="mb-6">
-                            <div class="w-32 h-32 mx-auto">
-                                <img src="/kibbi-images/libros2.png" alt="Libros con sombrero de graduación" class="w-full h-full object-contain">
+                            <div class="w-32 h-32 mx-auto transition-transform duration-300 group-hover:scale-110">
+                                <img src="/kibbi-images/libros2.png" alt="Libros con sombrero de graduación" class="w-full h-full object-contain transition-all duration-300">
                             </div>
                         </div>
                         
                         <!-- Texto ADMINISTRATIVAS -->
-                        <h5 class="text-3xl lg:text-4xl font-bold text-white uppercase text-center" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                        <h5 class="text-3xl lg:text-4xl font-bold text-white uppercase text-center transition-all duration-300" style="font-family: 'Piala', sans-serif; font-style: italic;">
                             ADMINISTRATIVAS
                         </h5>
                     </a>

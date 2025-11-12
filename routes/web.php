@@ -56,6 +56,8 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
         return view('KIBI.administrative.features');
     })->name('administrative.features');
 
+    Route::get('blog-descargas', [MarketingController::class, 'blogDescargas'])->name('blog.descargas');
+
     // Rutas de autenticación públicas
     Route::get('login', [KibiAuthController::class, 'showLoginForm'])->name('login');
     Route::post('login', [KibiAuthController::class, 'login'])->name('login.post');

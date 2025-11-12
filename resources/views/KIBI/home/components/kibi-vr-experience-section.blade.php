@@ -26,7 +26,10 @@
         
         <!-- Arte - Abajo izquierda -->
         <div class="absolute bottom-16 left-4 md:left-12 w-20 h-20 md:w-28 md:h-28 floating-decorative-image" style="animation: float4 8.5s ease-in-out infinite, decorativeGlow 3.3s ease-in-out infinite, decorativePulse 4.3s ease-in-out infinite;">
-            <img src="/kibbi-images/arte.png" alt="Arte" class="w-full h-full object-contain drop-shadow-lg">
+            <!-- Imagen para móvil: estrella -->
+            <img src="/kibbi-images/estrella.png" alt="Estrella" class="w-full h-full object-contain drop-shadow-lg block md:hidden">
+            <!-- Imagen para desktop: arte -->
+            <img src="/kibbi-images/arte.png" alt="Arte" class="w-full h-full object-contain drop-shadow-lg hidden md:block">
         </div>
     </div>
 
@@ -158,6 +161,14 @@
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
             z-index: 10;
             animation: pulse 2s ease-in-out infinite;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .video-overlay-label.hidden {
+            opacity: 0;
+            visibility: hidden;
         }
 
         @keyframes pulse {
@@ -388,30 +399,47 @@
 </section>
 
 <script>
-// Ocultar el icono de play cuando el video se reproduce
+// Ocultar el icono de play y el label cuando el video se reproduce
 document.addEventListener('DOMContentLoaded', function() {
     const video = document.getElementById('kibi-vr-video');
     const playIcon = document.querySelector('.video-play-icon');
+    const vrLabel = document.querySelector('.video-overlay-label');
     
-    if (video && playIcon) {
-        // Ocultar icono cuando el video se reproduce
-        video.addEventListener('play', function() {
-            playIcon.style.display = 'none';
-        });
+    if (video) {
+        // Función para ocultar elementos cuando se reproduce
+        function hideOverlayElements() {
+            if (playIcon) {
+                playIcon.style.display = 'none';
+            }
+            if (vrLabel) {
+                vrLabel.classList.add('hidden');
+            }
+        }
         
-        // Mostrar icono cuando el video se pausa
-        video.addEventListener('pause', function() {
-            playIcon.style.display = 'flex';
-        });
+        // Función para mostrar elementos cuando se pausa
+        function showOverlayElements() {
+            if (playIcon) {
+                playIcon.style.display = 'flex';
+            }
+            if (vrLabel) {
+                vrLabel.classList.remove('hidden');
+            }
+        }
         
-        // Ocultar icono cuando el video termina
-        video.addEventListener('ended', function() {
-            playIcon.style.display = 'flex';
-        });
+        // Ocultar cuando el video se reproduce
+        video.addEventListener('play', hideOverlayElements);
+        
+        // Mostrar cuando el video se pausa
+        video.addEventListener('pause', showOverlayElements);
+        
+        // Mostrar cuando el video termina
+        video.addEventListener('ended', showOverlayElements);
         
         // Verificar estado inicial
         if (!video.paused) {
-            playIcon.style.display = 'none';
+            hideOverlayElements();
+        } else {
+            showOverlayElements();
         }
     }
 });

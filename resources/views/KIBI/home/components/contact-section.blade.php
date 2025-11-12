@@ -151,6 +151,13 @@
         .contact-floating-sombrero img {
             animation: contactFloat2 7s ease-in-out infinite;
         }
+
+        /* Ocultar estrellas decorativas en móvil */
+        @media (max-width: 1023px) {
+            .contact-stars-container {
+                display: none !important;
+            }
+        }
     </style>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Hero Section -->
@@ -171,7 +178,7 @@
         </div>
 
         <!-- Estrellas decorativas de fondo -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none contact-stars-container">
             <!-- Estrella 1 - Superior izquierda -->
             <div class="absolute top-16 left-20 w-8 h-8 opacity-60 transform rotate-12">
                 <img src="/kibbi-images/estrellas.png" alt="Estrella" class="w-full h-full object-contain">
@@ -214,7 +221,10 @@
         
         <!-- Arte - Arriba derecha -->
         <div class="absolute top-24 right-4 md:right-8 lg:right-12 w-24 h-24 md:w-32 md:h-32 floating-decorative-image-contact z-10" style="animation: float2-contact 9s ease-in-out infinite, decorativeGlow-contact 3.5s ease-in-out infinite, decorativePulse-contact 4.5s ease-in-out infinite;">
-            <img src="/kibbi-images/arte.png" alt="Arte" class="w-full h-full object-contain drop-shadow-lg">
+            <!-- Imagen para móvil: estrella -->
+            <img src="/kibbi-images/estrella.png" alt="Estrella" class="w-full h-full object-contain drop-shadow-lg block md:hidden">
+            <!-- Imagen para desktop: arte -->
+            <img src="/kibbi-images/arte.png" alt="Arte" class="w-full h-full object-contain drop-shadow-lg hidden md:block">
         </div>
         
         <!-- Matemáticas - Más arriba y más a la izquierda, separada de la mochila -->

@@ -12,10 +12,70 @@
         .feature-hero-card {
             animation: tileFloat 5.5s ease-in-out infinite, tileGlow 5.5s ease-in-out infinite;
             will-change: transform, box-shadow;
-            transition: transform .35s ease;
+            transition: all .35s ease;
             position: relative;
+            cursor: pointer;
         }
-        .feature-hero-card:hover { transform: translateY(-8px) scale(1.03); }
+        .feature-hero-card:hover { 
+            transform: translateY(-12px) scale(1.08);
+            box-shadow: 0 25px 60px rgba(1, 139, 176, 0.5);
+        }
+        
+        /* Animación de pulso para indicar que es clicable */
+        @keyframes clickablePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        /* Animación de brillo que se mueve */
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+        
+        /* Efecto de brillo en el borde */
+        .feature-hero-card-educational::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(255, 255, 255, 0.3) 25%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0.3) 75%,
+                rgba(255, 255, 255, 0.1) 100%);
+            background-size: 200% 200%;
+            border-radius: 1rem;
+            opacity: 0;
+            z-index: -1;
+            animation: shimmer 3s linear infinite;
+            transition: opacity 0.3s ease;
+        }
+        
+        .feature-hero-card-educational:hover::before {
+            opacity: 1;
+        }
+        
+        /* Animación de rebote sutil */
+        @keyframes gentleBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
 
         /* Efectos de onda para la tarjeta educativa */
         @keyframes rippleWave-educational {
@@ -32,10 +92,29 @@
                 box-shadow: 0 0 0 0 rgba(1, 139, 176, 0);
             }
         }
-
+        
         .feature-hero-card-educational {
-            animation: tileFloat 5.5s ease-in-out infinite, tileGlow 5.5s ease-in-out infinite, rippleWave-educational 3s ease-in-out infinite;
+            animation: tileFloat 5.5s ease-in-out infinite, 
+                       tileGlow 5.5s ease-in-out infinite, 
+                       rippleWave-educational 3s ease-in-out infinite,
+                       gentleBounce 2s ease-in-out infinite;
         }
+        
+        /* Efecto de brillo en la imagen al hacer hover */
+        .feature-hero-card-educational a:hover img {
+            filter: brightness(1.2) drop-shadow(0 0 15px rgba(255, 255, 255, 0.6));
+            transform: scale(1.1);
+            transition: all 0.3s ease;
+        }
+        
+        /* Efecto de brillo en el texto al hacer hover */
+        .feature-hero-card-educational a:hover h5 {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                         0 0 30px rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+        }
+
 
         @keyframes ping-educational {
             75%, 100% {
@@ -73,6 +152,12 @@
             0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
             25% { transform: translateY(-20px) translateX(20px) rotate(8deg); }
             75% { transform: translateY(-25px) translateX(-10px) rotate(-10deg); }
+        }
+
+        @keyframes float4-educational {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            33% { transform: translateY(-22px) translateX(-14px) rotate(-9deg); }
+            66% { transform: translateY(-12px) translateX(16px) rotate(11deg); }
         }
 
         /* Animación de brillo/glow para educativas */
@@ -185,16 +270,16 @@
                     <div class="ripple-ring-educational"></div>
                     
                     <!-- Contenido -->
-                    <a href="{{ route('kibi.educational.subjects') }}" class="relative z-10 block cursor-pointer">
+                    <a href="{{ route('kibi.educational.subjects') }}" class="relative z-10 block cursor-pointer group">
                         <!-- Imagen de bombilla -->
                         <div class="mb-6">
-                            <div class="w-32 h-32 mx-auto">
-                                <img src="/kibbi-images/focos.png" alt="Bombilla educativa" class="w-full h-full object-contain">
+                            <div class="w-32 h-32 mx-auto transition-transform duration-300 group-hover:scale-110">
+                                <img src="/kibbi-images/focos.png" alt="Bombilla educativa" class="w-full h-full object-contain transition-all duration-300">
                             </div>
                         </div>
                         
                         <!-- Texto EDUCATIVAS -->
-                        <h5 class="text-3xl lg:text-4xl font-bold text-white uppercase text-center" style="font-family: 'Piala', sans-serif; font-style: italic;">
+                        <h5 class="text-3xl lg:text-4xl font-bold text-white uppercase text-center transition-all duration-300" style="font-family: 'Piala', sans-serif; font-style: italic;">
                             EDUCATIVAS
                         </h5>
                     </a>

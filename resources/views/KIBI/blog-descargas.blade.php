@@ -49,7 +49,7 @@
         <div id="section-blog" class="section-content">
             <!-- Search and Filters -->
             <div class="mb-8">
-                <form method="GET" action="{{ route('kibi.blog-descargas') }}" class="flex flex-col md:flex-row gap-4">
+                <form method="GET" action="{{ route('kibi.blog.descargas') }}" class="flex flex-col md:flex-row gap-4">
                     <div class="flex-1">
                         <div class="relative">
                             <input 

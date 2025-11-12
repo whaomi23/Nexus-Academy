@@ -218,7 +218,7 @@
 </head>
 <body class="bg-[#018BB0] min-h-screen">
     <!-- Header -->
-    <!-- @include('KIBI.home.components.modern-header') -->
+    @include('KIBI.home.components.modern-header')
 
     <!-- Hero Section -->
     <section class="hero-section relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-visible">

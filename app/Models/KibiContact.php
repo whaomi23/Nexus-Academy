@@ -94,7 +94,14 @@ class KibiContact extends Model
     public function getTipoSolicitudFormateadoAttribute()
     {
         $tipo = $this->tipo_solicitud;
-        return $tipo === 'experiencia_vr' ? 'Experiencia VR' : ($tipo === 'demo' ? 'Demo' : 'Contacto');
+        $map = [
+            'experiencia_vr' => 'Experiencia VR',
+            'demo' => 'Solicitar Demo',
+            'precios' => 'Consulta de Precios',
+            'soporte' => 'Soporte Técnico',
+            'general' => 'Consulta General',
+        ];
+        return $map[$tipo] ?? 'Contacto';
     }
 
     /**

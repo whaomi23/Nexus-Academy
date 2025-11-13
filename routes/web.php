@@ -44,11 +44,11 @@ Route::prefix('kibi')->group(function () {
 
 // Rutas de KIBI (Sistema Educativo)
 Route::prefix('kibi')->as('kibi.')->group(function () {
-    
+
     // ============================================
     // RUTAS PÚBLICAS (Sin autenticación)
     // ============================================
-    
+
     Route::get('nosotros', function () {
         return view('KIBI.nosotros.nosotros');
     })->name('nosotros');
@@ -73,6 +73,7 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     // Rutas públicas de contacto (Sin restricción de rol)
     Route::get('contacto', [KibiContactController::class, 'show'])->name('contact.show');
     Route::post('contacto', [KibiContactController::class, 'store'])->name('contact.store');
+    Route::post('contacto-home', [KibiContactController::class, 'storeHome'])->name('contact.storeHome');
     Route::get('contacto/exito', [KibiContactController::class, 'success'])->name('contact.success');
 
     // Vista independiente de contacto
@@ -83,15 +84,15 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     // ============================================
     // RUTAS AUTENTICADAS (Cualquier usuario autenticado)
     // ============================================
-    
+
     Route::middleware(['auth:kibi'])->group(function () {
-        
+
         // Verificación de email (sin verificación requerida para acceder)
         Route::get('email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
             $request->fulfill();
             return redirect()->route('kibi.dashboard')->with('status', 'Email verificado correctamente.');
         })->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
-        
+
         Route::get('email/verification-required', [KibiAuthController::class, 'showEmailVerificationRequired'])->name('email.verification.required');
         Route::post('email/resend', [KibiAuthController::class, 'resendVerificationEmail'])->name('email.resend');
 
@@ -122,9 +123,9 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     // RUTAS SOLO PARA MARKETING Y ADMINISTRADORES
     // (Requieren email verificado)
     // ============================================
-    
+
     Route::middleware(['auth:kibi', 'verified.kibi', 'role:marketing,administrador'])->group(function () {
-        
+
         // Administración de artículos
         Route::get('articulos-admin', [MarketingController::class, 'adminIndex'])->name('articulos.admin');
         Route::post('articulos', [MarketingController::class, 'store'])->name('articulos.store');
@@ -166,7 +167,7 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     // ============================================
     // RUTAS SOLO PARA ADMINISTRADORES
     // ============================================
-    
+
     Route::middleware(['auth:kibi', 'verified.kibi', 'role:administrador'])->group(function () {
         // Aquí puedes agregar rutas exclusivas para administradores
         // Por ejemplo: configuración del sistema, gestión de roles, etc.
@@ -175,7 +176,7 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     // ============================================
     // RUTAS AUTENTICADAS SIN VERIFICACIÓN DE EMAIL
     // ============================================
-    
+
     Route::middleware(['auth:kibi'])->group(function () {
         // Logout (no requiere verificación de email)
         Route::post('logout', [KibiAuthController::class, 'logout'])->name('logout');

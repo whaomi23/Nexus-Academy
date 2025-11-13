@@ -94,7 +94,7 @@
                 <div class="hidden lg:block w-80 h-80 opacity-90 transform rotate-12 mr-8 scroll-ornament" data-direction="right" data-distance="240" style="will-change: transform, opacity;">
                     <img src="/kibbi-images/mochila.png" alt="Mochila" class="w-full h-full object-contain">
                 </div>
-                
+
                 <!-- Formulario central -->
                 <div class="max-w-3xl mx-auto">
                     <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 contact-card" id="contactCard">
@@ -104,17 +104,18 @@
                             Envíanos un mensaje
                         </h2>
                     </div>
-                    
+
                     <!-- Formulario -->
                     <div class="p-8">
-                        <form class="space-y-6">
+                        <form id="contact-home-form" method="POST" action="{{ route('kibi.contact.storeHome') }}" class="space-y-6">
+                            @csrf
                             <!-- Primera fila: Nombre y Email -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label for="nombre" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif;">
                                         Nombre completo
                                     </label>
-                                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" 
+                                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required
                                            class="w-full px-4 py-3 border-2 border-[#018BB0] rounded-xl focus:ring-2 focus:ring-[#018BB0] focus:border-[#018BB0] transition-all duration-300 bg-gray-50 focus:bg-white text-base">
                                 </div>
 
@@ -122,7 +123,7 @@
                                     <label for="email" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif;">
                                         Email
                                     </label>
-                                    <input type="email" id="email" name="email" placeholder="tu@empresa.com" 
+                                    <input type="email" id="email" name="email" placeholder="tu@empresa.com" required
                                            class="w-full px-4 py-3 border-2 border-[#018BB0] rounded-xl focus:ring-2 focus:ring-[#018BB0] focus:border-[#018BB0] transition-all duration-300 bg-gray-50 focus:bg-white text-base">
                                 </div>
                             </div>
@@ -133,7 +134,7 @@
                                     <label for="empresa" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif;">
                                         Empresa
                                     </label>
-                                    <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" 
+                                    <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" required
                                            class="w-full px-4 py-3 border-2 border-[#018BB0] rounded-xl focus:ring-2 focus:ring-[#018BB0] focus:border-[#018BB0] transition-all duration-300 bg-gray-50 focus:bg-white text-base">
                                 </div>
 
@@ -141,7 +142,7 @@
                                     <label for="telefono" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif;">
                                         Teléfono
                                     </label>
-                                    <input type="tel" id="telefono" name="telefono" placeholder="+1 (555) 123-4557" 
+                                    <input type="tel" id="telefono" name="telefono" placeholder="+1 (555) 123-4557" required
                                            class="w-full px-4 py-3 border-2 border-[#018BB0] rounded-xl focus:ring-2 focus:ring-[#018BB0] focus:border-[#018BB0] transition-all duration-300 bg-gray-50 focus:bg-white text-base">
                                 </div>
                             </div>
@@ -152,7 +153,7 @@
                                     Asunto
                                 </label>
                                 <div class="relative">
-                                    <select id="asunto" name="asunto" 
+                                    <select id="asunto" name="asunto" required
                                             class="w-full px-4 py-3 border-2 border-[#018BB0] rounded-xl focus:ring-2 focus:ring-[#018BB0] focus:border-[#018BB0] transition-all duration-300 bg-gray-50 focus:bg-white appearance-none cursor-pointer text-base text-[#018BB0] pr-10">
                                         <option value="" class="text-gray-500">Selecciona un asunto</option>
                                         <option value="demo">Solicitar Demo</option>
@@ -174,13 +175,13 @@
                                 <label for="mensaje" class="block text-base font-semibold text-[#018BB0] mb-3" style="font-family: 'Piala', sans-serif;">
                                     Mensaje <span class="text-red-500">*</span>
                                 </label>
-                                <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cuéntanos más sobre tu proyecto..." 
+                                <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cuéntanos más sobre tu proyecto..." required
                                           class="w-full px-4 py-3 border-2 border-[#018BB0] rounded-xl focus:ring-2 focus:ring-[#018BB0] focus:border-[#018BB0] transition-all duration-300 resize-none bg-gray-50 focus:bg-white text-base"></textarea>
                             </div>
 
                             <!-- Checkbox de términos -->
                             <div class="flex items-center">
-                                <input type="checkbox" id="terminos" name="terminos" 
+                                <input type="checkbox" id="terminos" name="terminos" value="1" required
                                        class="h-5 w-5 text-[#018BB0] border-2 border-[#018BB0] rounded focus:ring-[#018BB0] focus:ring-2">
                                 <label for="terminos" class="ml-3 text-base text-[#018BB0] leading-relaxed" style="font-family: 'Piala', sans-serif;">
                                     Acepto los términos y condiciones y la política de privacidad
@@ -189,8 +190,8 @@
 
                             <!-- Botón de envío -->
                             <div class="pt-4">
-                                <button type="submit" 
-                                        class="w-full contact-submit bg-gradient-to-r from-[#018BB0] to-[#016a8a] hover:from-[#016a8a] hover:to-[#018BB0] text-white font-bold py-4 px-8 rounded-xl text-lg uppercase transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl" 
+                                <button type="submit"
+                                        class="w-full contact-submit bg-gradient-to-r from-[#018BB0] to-[#016a8a] hover:from-[#016a8a] hover:to-[#018BB0] text-white font-bold py-4 px-8 rounded-xl text-lg uppercase transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
                                         style="font-family: 'Piala', sans-serif;">
                                     ENVIAR MENSAJE
                                 </button>
@@ -199,7 +200,7 @@
                     </div>
                     </div>
                 </div>
-                
+
                 <!-- Sombrero de graduación a la derecha -->
                 <div class="hidden lg:block w-80 h-80 opacity-90 transform -rotate-12 ml-8 scroll-ornament" data-direction="left" data-distance="240" style="will-change: transform, opacity;">
                     <img src="/kibbi-images/sombrero.png" alt="Sombrero" class="w-full h-full object-contain">
@@ -223,4 +224,158 @@
         }, { threshold: 0.25 });
         io.observe(el);
     })();
+
+    // Manejo del formulario de contacto con SweetAlert2
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('contact-home-form');
+        if (!form) return;
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Usar validación HTML5 nativa primero
+            if (!form.checkValidity()) {
+                // Encontrar el primer campo inválido
+                const firstInvalid = form.querySelector(':invalid');
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                    // Obtener el label del campo
+                    let campoNombre = '';
+                    const label = firstInvalid.closest('div')?.querySelector('label');
+                    if (label) {
+                        campoNombre = label.textContent.trim().replace('*', '').trim();
+                    } else {
+                        campoNombre = firstInvalid.getAttribute('name') || 'campo';
+                    }
+
+                    Swal.fire({
+                        title: 'Campo requerido',
+                        text: `Por favor completa el campo: ${campoNombre}`,
+                        icon: 'warning',
+                        confirmButtonColor: '#018BB0',
+                        confirmButtonText: 'Entendido',
+                        background: '#ffffff',
+                        customClass: {
+                            popup: 'rounded-2xl shadow-2xl',
+                            title: 'text-2xl font-bold text-gray-800',
+                            content: 'text-gray-600',
+                            confirmButton: 'px-6 py-3 rounded-lg font-semibold'
+                        }
+                    });
+                }
+                return;
+            }
+
+            // Validar solo campos que necesitan validación especial
+            const terminosCheckbox = document.getElementById('terminos');
+            const terminos = terminosCheckbox ? terminosCheckbox.checked : false;
+
+            if (!terminos) {
+                terminosCheckbox.focus();
+                Swal.fire({
+                    title: 'Términos y condiciones',
+                    text: 'Debes aceptar los términos y condiciones para continuar.',
+                    icon: 'warning',
+                    confirmButtonColor: '#018BB0',
+                    confirmButtonText: 'Entendido',
+                    background: '#ffffff',
+                    customClass: {
+                        popup: 'rounded-2xl shadow-2xl',
+                        title: 'text-2xl font-bold text-gray-800',
+                        content: 'text-gray-600',
+                        confirmButton: 'px-6 py-3 rounded-lg font-semibold'
+                    }
+                });
+                return;
+            }
+
+            // Si llegamos aquí, todos los campos son válidos
+            // Proceder a enviar el formulario
+            const formData = new FormData(form);
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            // Mostrar estado de carga
+            submitBtn.innerHTML = `
+                <svg class="animate-spin w-5 h-5 mr-2 inline-block" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                ENVIANDO...
+            `;
+            submitBtn.disabled = true;
+
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                // Verificar si la respuesta es JSON
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    throw new Error('El servidor devolvió una respuesta no válida. Por favor, inténtalo de nuevo.');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    // Mostrar SweetAlert de éxito
+                    Swal.fire({
+                        title: '¡Mensaje Enviado!',
+                        text: data.message || 'Tu mensaje ha sido enviado correctamente. Nos pondremos en contacto contigo pronto.',
+                        icon: 'success',
+                        confirmButtonColor: '#018BB0',
+                        confirmButtonText: 'Perfecto',
+                        background: '#ffffff',
+                        customClass: {
+                            popup: 'rounded-2xl shadow-2xl',
+                            title: 'text-2xl font-bold text-gray-800',
+                            content: 'text-gray-600',
+                            confirmButton: 'px-6 py-3 rounded-lg font-semibold'
+                        }
+                    }).then(() => {
+                        // Limpiar formulario
+                        form.reset();
+
+                        // Redirigir según la respuesta del servidor
+                        if (data.redirect) {
+                            window.location.href = data.redirect;
+                        }
+                    });
+                } else {
+                    throw new Error(data.message || 'Error al enviar el formulario');
+                }
+            })
+            .catch(error => {
+                console.error('Error al enviar formulario:', error);
+
+                // Mostrar SweetAlert de error
+                Swal.fire({
+                    title: 'Error al Enviar',
+                    text: error.message || 'Hubo un problema al enviar tu mensaje. Por favor, inténtalo de nuevo.',
+                    icon: 'error',
+                    confirmButtonColor: '#EF4444',
+                    confirmButtonText: 'Reintentar',
+                    background: '#ffffff',
+                    customClass: {
+                        popup: 'rounded-2xl shadow-2xl',
+                        title: 'text-2xl font-bold text-gray-800',
+                        content: 'text-gray-600',
+                        confirmButton: 'px-6 py-3 rounded-lg font-semibold'
+                    }
+                });
+
+                // Restaurar botón
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        });
+    });
 </script>

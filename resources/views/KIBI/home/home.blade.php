@@ -14,7 +14,10 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <!-- Atropos.js para efectos 3D parallax -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atropos@1.0.2/atropos.css">
     <script src="https://cdn.jsdelivr.net/npm/atropos@1.0.2/atropos.min.js"></script>
@@ -163,13 +166,13 @@
 </head>
 <body class="bg-white text-gray-900">
     <!-- Loader Component -->
-    @include('kibi.home.components.loader')
+    @include('KIBI.home.components.loader')
 
     <!-- Header Moderno -->
-    @include('kibi.home.components.modern-header')
+    @include('KIBI.home.components.modern-header')
 
     <!-- Modal de Formulario de Contacto -->
-    @include('kibi.home.components.contact-form-modal')
+    @include('KIBI.home.components.contact-form-modal')
 
     <!-- Hero Section Moderno -->
     @include('KIBI.home.components.modern-hero')
@@ -178,7 +181,7 @@
     @include('KIBI.home.components.kibi-platform-section')
 
     <!-- Multimedia -->
-    @include('kibi.home.components.multimedia-section')
+    @include('KIBI.home.components.multimedia-section')
 
     <!-- Funcionalidades Educativas -->
     @include('KIBI.home.components.educational-features-section')
@@ -196,7 +199,7 @@
     @include('KIBI.home.components.contact-section')
 
     <!-- Footer Moderno -->
-    @include('kibi.home.components.modern-footer')
+    @include('KIBI.home.components.modern-footer')
 
     <!-- Botón flotante de WhatsApp -->
     @include('KIBI.home.components.whatsapp-float')

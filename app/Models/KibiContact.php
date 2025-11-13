@@ -18,12 +18,16 @@ class KibiContact extends Model
         'tipo_solicitud',
         'status',
         'contacted_at',
+        'demo_programada',
         'informacion_adicional',
+        'notas',
     ];
 
     protected $casts = [
         'contacted_at' => 'datetime',
+        'demo_programada' => 'datetime',
         'informacion_adicional' => 'array',
+        'notas' => 'array',
     ];
 
     /**
@@ -31,7 +35,14 @@ class KibiContact extends Model
      */
     public function getNombreCompletoAttribute()
     {
-        return $this->nombre;
+        $nombre = $this->nombre;
+        $apellidos = $this->apellidos;
+        
+        if ($apellidos) {
+            return trim($nombre . ' ' . $apellidos);
+        }
+        
+        return $nombre;
     }
 
     /**

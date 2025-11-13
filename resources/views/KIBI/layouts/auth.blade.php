@@ -312,7 +312,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center">
-                    <a href="{{ route('soluciones.kibi') }}" class="flex items-center space-x-3">
+                    <a href="{{ route('kibi.home') }}" class="flex items-center space-x-3">
                         <img src="/kibbi-images/kibi-logo.webp" alt="KIBI Logo" class="h-8 w-auto">
                         <span class="text-xl font-bold text-slate-800">KIBI Educación</span>
                     </a>

@@ -15,7 +15,7 @@ class KibiEmailController extends Controller
     {
         $contacto = KibiContact::findOrFail($contacto);
 
-        return view('KIBI.admin.contacts.email', [
+        return view('KIBI.admin.dashboard.contactos-solicitudes.send-email', [
             'contacto' => $contacto,
         ]);
     }

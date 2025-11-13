@@ -11,12 +11,14 @@ use App\Http\Controllers\KibiContactManagementController;
 use App\Http\Controllers\KibiEmailController;
 use App\Http\Controllers\KibiWhatsAppController;
 use App\Http\Controllers\KibiUserManagementController;
+use App\Http\Controllers\SubscriptionController;
 
 Route::get('/', function () {
-    // Si el usuario está autenticado en KIBI, mostrar el dashboard
-    if (auth('kibi')->check()) {
-        return app(\App\Http\Controllers\KibiContactManagementController::class)->dashboard(request());
+    // Si el usuario está autenticado en el guard "kibi", redirigir al dashboard
+    if (Auth::guard('kibi')->check()) {
+        return redirect()->route('kibi.dashboard');
     }
+    // Si no está autenticado, mostrar la vista de inicio
     return view('KIBI.home.home');
 });
 
@@ -24,17 +26,6 @@ Route::get('/', function () {
 Route::get('/sobre-nosotros', function () {
     return view('pages.sobre-nosotros');
 })->name('sobre-nosotros');
-
-// Soluciones
-Route::prefix('soluciones')->group(function () {
-    Route::get('kibi', function () {
-        return view('KIBI.home.home');
-    })->name('soluciones.kibi');
-
-    Route::get('track-safe', function () {
-        return view('pages.soluciones.track-safe');
-    })->name('soluciones.track-safe');
-});
 
 // Google OAuth authentication routes (outside kibi prefix to match route name expectations)
 Route::prefix('kibi')->group(function () {
@@ -56,6 +47,18 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     Route::get('/', function () {
         return view('KIBI.home.home');
     })->name('home');
+
+    Route::get('materias-educativas', function () {
+        return view('KIBI.educational.subjects');
+    })->name('educational.subjects');
+
+    Route::get('caracteristicas-administrativas', function () {
+        return view('KIBI.administrative.features');
+    })->name('administrative.features');
+
+    Route::get('blog-descargas', [MarketingController::class, 'blogDescargas'])->name('blog.descargas');
+    Route::get('articulos/{articulo:slug}/descargar-pdf', [MarketingController::class, 'descargarPDF'])->name('articulos.descargar-pdf');
+    Route::get('articulos/{articulo:slug}', [MarketingController::class, 'ver'])->name('articulos.ver');
 
     // Rutas de autenticación públicas
     Route::get('login', [KibiAuthController::class, 'showLoginForm'])->name('login');
@@ -80,6 +83,9 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     Route::get('contacto-formulario', function () {
         return view('KIBI.contacto');
     })->name('contact.form');
+
+    // Rutas públicas de suscripciones
+    Route::post('subscriptions', [SubscriptionController::class, 'store'])->name('subscriptions.store');
 
     // ============================================
     // RUTAS AUTENTICADAS (Cualquier usuario autenticado)
@@ -107,12 +113,14 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
                 return view('KIBI.profile.edit');
             })->name('profile.edit');
 
+            Route::put('profile', [KibiAuthController::class, 'updateProfile'])->name('profile.update');
+            Route::put('profile/password', [KibiAuthController::class, 'updatePassword'])->name('profile.password.update');
+
             // Dashboard (requiere email verificado)
             Route::get('dashboard', [KibiContactManagementController::class, 'dashboard'])->name('dashboard');
 
             // Artículos - Lectura (requieren email verificado)
             Route::get('articulos', [MarketingController::class, 'catalogo'])->name('articulos.catalogo');
-            Route::get('articulos/{articulo:slug}', [MarketingController::class, 'ver'])->name('articulos.ver');
 
             // Solicitar rol de marketing (requiere email verificado)
             Route::post('solicitar-marketing', [UserController::class, 'solicitarRolMarketing'])->name('solicitar.marketing');
@@ -169,8 +177,14 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
     // ============================================
 
     Route::middleware(['auth:kibi', 'verified.kibi', 'role:administrador'])->group(function () {
-        // Aquí puedes agregar rutas exclusivas para administradores
-        // Por ejemplo: configuración del sistema, gestión de roles, etc.
+        // Gestión de suscripciones (solo administradores)
+        Route::get('subscriptions', [SubscriptionController::class, 'index'])->name('subscriptions.index');
+        Route::get('subscriptions/{subscription}/send-email', [SubscriptionController::class, 'showSendEmail'])->name('subscriptions.send-email');
+        Route::post('subscriptions/{subscription}/send-email', [SubscriptionController::class, 'sendEmail'])->name('subscriptions.send-email.post');
+        Route::post('subscriptions/{subscription}/get-template-html', [SubscriptionController::class, 'getTemplateHtml'])->name('subscriptions.get-template-html');
+        Route::post('subscriptions/{subscription}/preview-email', [SubscriptionController::class, 'previewEmail'])->name('subscriptions.preview-email');
+        Route::post('subscriptions/send-bulk-email', [SubscriptionController::class, 'sendBulkEmail'])->name('subscriptions.send-bulk-email');
+        Route::delete('subscriptions/{subscription}', [SubscriptionController::class, 'destroy'])->name('subscriptions.destroy');
     });
 
     // ============================================
@@ -181,21 +195,4 @@ Route::prefix('kibi')->as('kibi.')->group(function () {
         // Logout (no requiere verificación de email)
         Route::post('logout', [KibiAuthController::class, 'logout'])->name('logout');
     });
-});
-
-// Rutas de prueba para ver las vistas de error
-Route::get('error/404', function () {
-    abort(404);
-});
-
-Route::get('error/500', function () {
-    abort(500);
-});
-
-Route::get('error/403', function () {
-    abort(403);
-});
-
-Route::get('error/419', function () {
-    abort(419);
 });

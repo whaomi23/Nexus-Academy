@@ -8,7 +8,7 @@
         <!-- Breadcrumbs -->
         <nav class="mb-4 text-sm" aria-label="Breadcrumb">
             <ol class="flex items-center space-x-2 text-slate-500">
-                <li><a href="{{ route('soluciones.kibi') }}" class="hover:text-slate-700">Inicio</a></li>
+                <li><a href="{{ route('kibi.home') }}" class="hover:text-slate-700">Inicio</a></li>
                 <li class="material-icons text-xs">chevron_right</li>
                 <li><a href="{{ route('kibi.dashboard') }}" class="hover:text-slate-700">Dashboard</a></li>
                 <li class="material-icons text-xs">chevron_right</li>

@@ -35,6 +35,50 @@ class MarketingController extends Controller
     }
 
     /**
+     * Mostrar página de Blog y Descargas (Pública)
+     */
+    public function blogDescargas(Request $request)
+    {
+        // Obtener artículos destacados (los 6 más recientes)
+        $articulosDestacados = Articulo::query()
+            ->where('status', 'publicado')
+            ->with('autor')
+            ->latest()
+            ->limit(6)
+            ->get();
+
+        $query = Articulo::query()
+            ->where('status', 'publicado')
+            ->with('autor')
+            ->latest();
+
+        // Filtro por categoría
+        if ($request->filled('categoria')) {
+            $query->where('categoria', 'LIKE', '%' . $request->get('categoria') . '%');
+        }
+
+        // Filtro por búsqueda de texto
+        if ($request->filled('search') || $request->filled('busqueda')) {
+            $busqueda = $request->input('search') ?: $request->input('busqueda');
+            $query->where(function($q) use ($busqueda) {
+                $q->where('titulo', 'LIKE', '%' . $busqueda . '%')
+                  ->orWhere('subtitulo', 'LIKE', '%' . $busqueda . '%')
+                  ->orWhere('contenido', 'LIKE', '%' . $busqueda . '%')
+                  ->orWhere('categoria', 'LIKE', '%' . $busqueda . '%');
+            });
+        }
+
+        $articulos = $query->paginate(9);
+        $categorias = self::getCategorias();
+
+        return view('KIBI.blog-descargas', [
+            'articulos' => $articulos,
+            'articulosDestacados' => $articulosDestacados,
+            'categorias' => $categorias,
+        ]);
+    }
+
+    /**
      * Mostrar catálogo de artículos de KIBI
      */
     public function catalogo(Request $request)
@@ -74,6 +118,19 @@ class MarketingController extends Controller
      */
     public function ver(Articulo $articulo)
     {
+        // Verificar que el artículo esté publicado (para usuarios no autenticados)
+        if (!auth('kibi')->check() && $articulo->status !== 'publicado') {
+            abort(404, 'Artículo no encontrado');
+        }
+
+        // Si el usuario está autenticado pero no es el autor ni admin, solo puede ver artículos publicados
+        if (auth('kibi')->check()) {
+            $user = auth('kibi')->user();
+            if ($articulo->status !== 'publicado' && $articulo->autor_id !== $user->id && !$user->isAdmin()) {
+                abort(404, 'Artículo no encontrado');
+            }
+        }
+
         $articulo->load('autor');
 
         // Parsear contenido para mostrar secciones
@@ -93,6 +150,29 @@ class MarketingController extends Controller
             ->get();
 
         return view('KIBI.admin.articulos.ver', compact('articulo', 'introHtml', 'sections', 'outroHtml', 'lecturaMin', 'articulosRelacionados'));
+    }
+
+    /**
+     * Descargar artículo como PDF
+     */
+    public function descargarPDF(Articulo $articulo)
+    {
+        $articulo->load('autor');
+        
+        // Parsear contenido
+        [$introHtml, $sections, $outroHtml] = $this->parseContenido($articulo->contenido);
+        
+        // Generar HTML para PDF
+        $html = view('KIBI.articulos.pdf', compact('articulo', 'introHtml', 'sections', 'outroHtml'))->render();
+        
+        // Usar la funcionalidad de impresión del navegador como PDF
+        // Esto es una solución simple que funciona sin librerías adicionales
+        return response()->streamDownload(function() use ($html) {
+            echo $html;
+        }, $articulo->slug . '.html', [
+            'Content-Type' => 'text/html',
+            'Content-Disposition' => 'attachment; filename="' . $articulo->slug . '.html"',
+        ]);
     }
 
     /**

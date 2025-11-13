@@ -1,4 +1,4 @@
-@extends('kibi.layouts.auth')
+@extends('KIBI.layouts.auth')
 
 @section('title', 'KIBI - Formulario de Contacto')
 

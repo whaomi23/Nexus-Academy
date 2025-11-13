@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'KIBI - Solución de Inteligencia de Negocios - SoftLinkIA')</title>
     <meta name="description" content="@yield('description', 'Transforma tus datos en decisiones inteligentes con KIBI Business Intelligence. La plataforma más avanzada para análisis de datos empresariales.')">
 
@@ -96,11 +97,55 @@
         /* Estilos modernos inspirados en Edifice */
         body {
             font-family: 'Piala', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        /* Responsive typography */
+        @media (max-width: 640px) {
+            body {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+        }
+
+        @media (min-width: 641px) and (max-width: 1024px) {
+            body {
+                font-size: 15px;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            body {
+                font-size: 16px;
+            }
         }
 
         h1, h2, h3, h4, h5, h6 {
             font-family: 'Piala', 'Poppins', sans-serif;
             font-weight: 600;
+            line-height: 1.2;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Responsive headings */
+        @media (max-width: 640px) {
+            h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.5rem; }
+            h3 { font-size: 1.25rem; }
+            h4 { font-size: 1.125rem; }
+            h5 { font-size: 1rem; }
+            h6 { font-size: 0.875rem; }
+        }
+
+        @media (min-width: 641px) and (max-width: 1024px) {
+            h1 { font-size: 2.25rem; }
+            h2 { font-size: 1.875rem; }
+            h3 { font-size: 1.5rem; }
         }
 
         /* Títulos principales con fuente outline para mayor impacto */
@@ -137,16 +182,45 @@
         /* Smooth scrolling */
         html {
             scroll-behavior: smooth;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
         }
 
-        /* Animaciones suaves */
-        * {
+        /* Container responsive */
+        .container-responsive {
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container-responsive {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container-responsive {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+
+        /* Animaciones suaves - solo en elementos interactivos */
+        a, button, .btn, .card, .hover-lift {
             transition: all 0.3s ease;
         }
 
-        /* Efectos hover mejorados */
-        .hover-lift:hover {
-            transform: translateY(-2px);
+        /* Efectos hover mejorados - solo en desktop */
+        @media (hover: hover) {
+            .hover-lift:hover {
+                transform: translateY(-2px);
+            }
         }
 
         /* Gradientes modernos */
@@ -176,8 +250,10 @@
             transition: left 0.5s;
         }
 
-        .btn-modern:hover::before {
-            left: 100%;
+        @media (hover: hover) {
+            .btn-modern:hover::before {
+                left: 100%;
+            }
         }
 
         /* Line clamp utilities */
@@ -201,13 +277,52 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+
+        /* Responsive images */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Responsive padding and margins */
+        @media (max-width: 640px) {
+            .px-4 { padding-left: 1rem; padding-right: 1rem; }
+            .px-6 { padding-left: 1rem; padding-right: 1rem; }
+            .px-8 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+            .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+            .py-20 { padding-top: 4rem; padding-bottom: 4rem; }
+        }
+
+        /* Prevent horizontal scroll */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Responsive text sizes */
+        @media (max-width: 640px) {
+            .text-xl { font-size: 1.125rem; }
+            .text-2xl { font-size: 1.25rem; }
+            .text-3xl { font-size: 1.5rem; }
+            .text-4xl { font-size: 1.875rem; }
+            .text-5xl { font-size: 2.25rem; }
+            .text-6xl { font-size: 2.5rem; }
+        }
+
+        /* Responsive spacing */
+        @media (max-width: 640px) {
+            .space-y-8 > * + * { margin-top: 1.5rem; }
+            .space-y-6 > * + * { margin-top: 1rem; }
+            .gap-12 { gap: 1.5rem; }
+            .gap-8 { gap: 1rem; }
+        }
     </style>
 
     @stack('styles')
 </head>
-<body class="bg-white text-gray-900">
+<body class="bg-white text-gray-900 overflow-x-hidden w-full max-w-full">
     <!-- Loader Component - Solo en home -->
-    @if(request()->is('soluciones/kibi'))
+    @if(request()->is('kibi'))
         @include('KIBI.home.components.loader')
     @endif
 

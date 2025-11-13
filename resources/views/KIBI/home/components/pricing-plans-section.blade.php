@@ -14,6 +14,35 @@
             <div class="absolute top-1/4 left-0 w-full h-px bg-white"></div>
             <div class="absolute bottom-1/4 left-0 w-full h-px bg-white"></div>
         </div>
+        
+        <!-- Imágenes decorativas flotantes -->
+        <!-- IZQUIERDA: 2 imágenes -->
+        <!-- Ciencias - Arriba izquierda -->
+        <div class="absolute top-24 left-4 md:left-8 lg:left-12 w-20 h-20 md:w-28 md:h-28 floating-decorative-image-pricing z-10" style="animation: float1-pricing 8s ease-in-out infinite, decorativeGlow-pricing 3s ease-in-out infinite, decorativePulse-pricing 4s ease-in-out infinite;">
+            <img src="/kibbi-images/ciencias.png" alt="Ciencias" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
+        
+        <!-- Español - Abajo izquierda -->
+        <div class="absolute bottom-24 left-4 md:left-8 lg:left-12 w-20 h-20 md:w-28 md:h-28 floating-decorative-image-pricing z-10" style="animation: float3-pricing 7s ease-in-out infinite, decorativeGlow-pricing 3.2s ease-in-out infinite, decorativePulse-pricing 4.2s ease-in-out infinite;">
+            <img src="/kibbi-images/espanol.png" alt="Español" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
+        
+        <!-- DERECHA: 2 imágenes -->
+        <!-- Historia - Arriba derecha -->
+        <div class="absolute top-24 right-4 md:right-8 lg:right-12 w-24 h-24 md:w-32 md:h-32 floating-decorative-image-pricing z-10" style="animation: float2-pricing 9s ease-in-out infinite, decorativeGlow-pricing 3.5s ease-in-out infinite, decorativePulse-pricing 4.5s ease-in-out infinite;">
+            <img src="/kibbi-images/historia.png" alt="Historia" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
+        
+        <!-- Geografía - Abajo derecha -->
+        <div class="absolute bottom-24 right-4 md:right-8 lg:right-12 w-20 h-20 md:w-28 md:h-28 floating-decorative-image-pricing z-10" style="animation: float4-pricing 8.5s ease-in-out infinite, decorativeGlow-pricing 3.3s ease-in-out infinite, decorativePulse-pricing 4.3s ease-in-out infinite;">
+            <img src="/kibbi-images/geografia.png" alt="Geografía" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
+        
+        <!-- CENTRO: 1 imagen entre las tarjetas -->
+        <!-- Foto - Centro entre tarjetas -->
+        <div class="absolute top-[48%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 md:w-28 md:h-28 floating-decorative-image-pricing z-10" style="animation: float5-pricing 7.5s ease-in-out infinite, decorativeGlow-pricing 3.4s ease-in-out infinite, decorativePulse-pricing 4.4s ease-in-out infinite;">
+            <img src="/kibbi-images/foto.png" alt="Fotografía" class="w-full h-full object-contain drop-shadow-lg">
+        </div>
     </div>
 
     <style>
@@ -521,21 +550,124 @@
                 display: none;
             }
         }
+
+        /* Animaciones para imágenes decorativas de planes */
+        @keyframes float1-pricing {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            33% { transform: translateY(-25px) translateX(15px) rotate(10deg); }
+            66% { transform: translateY(-10px) translateX(-12px) rotate(-8deg); }
+        }
+
+        @keyframes float2-pricing {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) translateX(-18px) rotate(-12deg); }
+        }
+
+        @keyframes float3-pricing {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) translateX(20px) rotate(8deg); }
+            75% { transform: translateY(-25px) translateX(-10px) rotate(-10deg); }
+        }
+
+        @keyframes float4-pricing {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            33% { transform: translateY(-22px) translateX(-14px) rotate(-9deg); }
+            66% { transform: translateY(-12px) translateX(16px) rotate(11deg); }
+        }
+
+        @keyframes float5-pricing {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            40% { transform: translateY(-24px) translateX(18px) rotate(12deg); }
+            80% { transform: translateY(-14px) translateX(-15px) rotate(-9deg); }
+        }
+
+        /* Animación de brillo/glow para planes */
+        @keyframes decorativeGlow-pricing {
+            0%, 100% { 
+                filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4)) brightness(1);
+            }
+            50% { 
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.7)) brightness(1.2);
+            }
+        }
+
+        /* Animación de parpadeo suave para planes */
+        @keyframes decorativePulse-pricing {
+            0%, 100% { 
+                opacity: 0.5;
+            }
+            50% { 
+                opacity: 0.75;
+            }
+        }
+
+        /* Rotación continua suave */
+        @keyframes decorativeRotate-pricing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .floating-decorative-image-pricing {
+            will-change: transform, filter, opacity;
+            transition: transform 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-decorative-image-pricing img {
+            animation: decorativeRotate-pricing 20s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+
+        .floating-decorative-image-pricing:hover {
+            transform: scale(1.15) !important;
+            animation: decorativeGlow-pricing 1s ease-in-out infinite, decorativePulse-pricing 1s ease-in-out infinite !important;
+        }
+        
+        .floating-decorative-image-pricing:hover img {
+            filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.9));
+        }
+        
+        /* Diferentes velocidades de rotación para cada imagen */
+        .floating-decorative-image-pricing:nth-of-type(1) img {
+            animation-duration: 25s;
+            animation-delay: 0s;
+        }
+        
+        .floating-decorative-image-pricing:nth-of-type(2) img {
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+        
+        .floating-decorative-image-pricing:nth-of-type(3) img {
+            animation-duration: 35s;
+            animation-delay: -10s;
+        }
+        
+        .floating-decorative-image-pricing:nth-of-type(4) img {
+            animation-duration: 28s;
+            animation-delay: -7s;
+        }
+        
+        .floating-decorative-image-pricing:nth-of-type(5) img {
+            animation-duration: 32s;
+            animation-delay: -12s;
+        }
     </style>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
         <!-- Título principal mejorado -->
-        <div class="mb-12">
-            <h1 class="text-white text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold uppercase mb-6 drop-shadow-2xl tracking-tight leading-tight" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);">
+        <div class="mb-12 fade-in-up">
+            <h1 class="text-white text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold uppercase mb-6 drop-shadow-2xl tracking-tight leading-tight" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); letter-spacing: 0.08em;">
                 CONOCE NUESTROS PLANES
             </h1>
-            <p class="mt-4 text-white text-lg sm:text-xl max-w-2xl mx-auto opacity-95 font-medium" style="font-family: 'Piala', sans-serif; font-style: italic; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">
+            <p class="mt-4 text-white text-lg sm:text-xl max-w-2xl mx-auto opacity-95 font-medium" style="font-family: 'Montserrat', sans-serif; font-weight: 500; font-style: normal; letter-spacing: 0.02em; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">
                 Revisa qué plan se adapta mejor a las necesidades de tu institución
             </p>
         </div>
 
         <!-- Tarjetas de planes -->
-        <div class="flex flex-col lg:flex-row justify-center items-start lg:items-stretch lg:space-x-4 space-y-8 lg:space-y-0 mt-16">
+        <div class="flex flex-col lg:flex-row justify-center items-start lg:items-stretch lg:space-x-4 space-y-8 lg:space-y-0 mt-16 fade-in-up delay-200">
             <!-- Plan Profesional -->
             <div class="flex flex-col items-center w-full lg:flex-1">
             <div class="atropos my-atropos-professional w-full">
@@ -557,7 +689,7 @@
                                 </div>
                                 
                                 <!-- Título del plan -->
-                                <h3 class="text-2xl font-bold text-white mb-2 uppercase tracking-tight drop-shadow-lg" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);" data-atropos-offset="10">
+                                <h3 class="text-2xl font-bold text-white mb-2 uppercase tracking-tight drop-shadow-lg" style="font-family: 'Piala', sans-serif; text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); letter-spacing: 0.08em;" data-atropos-offset="10">
                                     PROFESSIONAL
                                 </h3>
                                 <p class="text-white/90 text-sm font-medium" style="text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);" data-atropos-offset="7">
@@ -641,9 +773,9 @@
             </div>
             
             <!-- Botón CTA separado Professional -->
-            <button onclick="openContactModal(); return false;" class="plan-button w-full max-w-sm mt-6 py-3.5 bg-gradient-to-r from-[#018BB0] via-[#02AFC9] to-[#018BB0] bg-[length:200%_200%] text-white font-bold rounded-xl hover:from-[#02AFC9] hover:via-[#018BB0] hover:to-[#02AFC9] transition-all duration-500 shadow-xl hover:shadow-2xl relative z-10 uppercase tracking-wide text-sm" style="font-family: 'Piala', sans-serif; animation: buttonGradient 4s ease infinite;">
+            <button onclick="openContactModal(); return false;" class="plan-button w-full max-w-sm mt-6 py-3.5 bg-gradient-to-r from-[#018BB0] via-[#02AFC9] to-[#018BB0] bg-[length:200%_200%] text-white font-bold rounded-xl hover:from-[#02AFC9] hover:via-[#018BB0] hover:to-[#02AFC9] transition-all duration-500 shadow-xl hover:shadow-2xl relative z-10 uppercase tracking-wide text-sm" style="font-family: 'Piala', sans-serif; animation: buttonGradient 4s ease infinite; letter-spacing: 0.1em;">
                 <span class="relative z-10 flex items-center justify-center space-x-2">
-                    <span>COMENZAR AHORA</span>
+                    <span>QUIERO UNA DEMO</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                     </svg>
@@ -658,7 +790,7 @@
                     <div class="atropos-rotate">
                         <div class="atropos-inner plan-card ultimate-card-wrapper rounded-3xl relative" style="overflow: visible;">
                             <!-- Badge Premium ultra destacado -->
-                            <div class="absolute top-4 left-1/2 transform -translate-x-1/2 z-30" data-atropos-offset="20" style="pointer-events: none;">
+                            <div class="absolute top-4 right-4 z-30" data-atropos-offset="20" style="pointer-events: none;">
                                 <div class="ultimate-badge px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider whitespace-nowrap">
                                     ⭐ MÁS VENDIDO ⭐
                                 </div>
@@ -674,7 +806,7 @@
                                 </div>
                                 
                                 <!-- Título del plan con efecto shimmer mejorado -->
-                                <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight drop-shadow-2xl" style="font-family: 'Piala', sans-serif; background: linear-gradient(45deg, #fff, #F4C336, #FFD700, #F4C336, #fff); background-size: 300% 300%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: titleShimmer 4s ease-in-out infinite; text-shadow: 0 0 30px rgba(244, 195, 54, 0.5);" data-atropos-offset="12">
+                                <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight drop-shadow-2xl" style="font-family: 'Piala', sans-serif; background: linear-gradient(45deg, #fff, #F4C336, #FFD700, #F4C336, #fff); background-size: 300% 300%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: titleShimmer 4s ease-in-out infinite; text-shadow: 0 0 30px rgba(244, 195, 54, 0.5); letter-spacing: 0.08em;" data-atropos-offset="12">
                                     ULTIMATE
                                 </h3>
                                 <p class="text-white/90 text-sm font-medium" style="text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);" data-atropos-offset="9">
@@ -759,12 +891,9 @@
             </div>
             
             <!-- Botón CTA separado Ultimate -->
-            <button onclick="openContactModal(); return false;" class="ultimate-button plan-button w-full max-w-sm mt-6 py-4 text-white font-black rounded-xl transition-all duration-500 shadow-2xl hover:shadow-3xl relative z-10 uppercase text-sm tracking-wider" style="font-family: 'Piala', sans-serif;">
+            <button onclick="openContactModal(); return false;" class="ultimate-button plan-button w-full max-w-sm mt-6 py-4 text-white font-black rounded-xl transition-all duration-500 shadow-2xl hover:shadow-3xl relative z-10 uppercase text-sm tracking-wider" style="font-family: 'Piala', sans-serif; letter-spacing: 0.1em;">
                 <span class="relative z-10 flex items-center justify-center space-x-2">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path>
-                    </svg>
-                    <span>COMENZAR AHORA</span>
+                    <span>QUIERO UNA DEMO</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                     </svg>
@@ -778,7 +907,13 @@
 <!-- Inicializar Atropos para las tarjetas de planes -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        if (typeof Atropos !== 'undefined') {
+        // Función para detectar si es un dispositivo móvil
+        function isMobileDevice() {
+            return window.innerWidth < 1024 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        // Solo inicializar Atropos si NO es un dispositivo móvil
+        if (typeof Atropos !== 'undefined' && !isMobileDevice()) {
             // Inicializar Atropos para el plan Professional
             const professionalCard = document.querySelector('.my-atropos-professional');
             if (professionalCard) {
@@ -787,7 +922,7 @@
                     activeOffset: 50,
                     shadowScale: 1.08,
                     rotate: true,
-                    rotateTouch: true,
+                    rotateTouch: false, // Deshabilitar rotación táctil
                     rotateXMax: 20,
                     rotateYMax: 20
                 });
@@ -801,7 +936,7 @@
                     activeOffset: 60,
                     shadowScale: 1.15,
                     rotate: true,
-                    rotateTouch: true,
+                    rotateTouch: false, // Deshabilitar rotación táctil
                     rotateXMax: 25,
                     rotateYMax: 25
                 });

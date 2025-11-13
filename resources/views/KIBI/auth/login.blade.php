@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>KIBI Educación - Iniciar sesión</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -146,6 +147,17 @@
 
                                 @include('KIBI.auth.components.ui.errors')
 
+                                @if (session('error'))
+                                    <div class="mb-6 p-4 bg-gradient-to-r from-red-50 to-pink-50 border border-red-200 rounded-xl text-red-700 shadow-sm">
+                                        <div class="flex items-center">
+                                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                            </svg>
+                                            {{ session('error') }}
+                                        </div>
+                                    </div>
+                                @endif
+
                                 @if (session('status'))
                                     <div class="mb-6 p-4 bg-gradient-to-r from-emerald-50 to-green-50 border border-emerald-200 rounded-xl text-emerald-700 shadow-sm">
                                         <div class="flex items-center">
@@ -182,8 +194,8 @@
                                                 class="w-full pl-12 pr-12 py-4 bg-white/80 backdrop-blur-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 text-slate-900 placeholder-slate-400 transition-all duration-300 hover:bg-white hover:border-slate-300" />
                                             <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 transition-colors">
                                                 <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"></path>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1l22 22"></path>
                                                 </svg>
                                             </button>
                                         </div>
@@ -386,20 +398,40 @@
                     const isPassword = passwordInput.type === 'password';
                     passwordInput.type = isPassword ? 'text' : 'password';
                     
-                    if (isPassword) {
-                        eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>`;
-                    } else {
+                    // Ojo abierto = contraseña visible (type="text")
+                    // Ojo cerrado/tachado = contraseña oculta (type="password")
+                    if (passwordInput.type === 'text') {
+                        // Ojo abierto (contraseña visible) - icono completo
                         eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>`;
+                    } else {
+                        // Ojo cerrado/tachado (contraseña oculta) - icono completo y bien formado
+                        eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1l22 22"></path>`;
                     }
                 });
             }
 
+            // Actualizar token CSRF desde el meta tag si está disponible
+            function updateCsrfToken() {
+                const metaToken = document.querySelector('meta[name="csrf-token"]');
+                const formToken = document.querySelector('input[name="_token"]');
+                
+                if (metaToken && formToken) {
+                    formToken.value = metaToken.getAttribute('content');
+                }
+            }
+            
+            // Actualizar token CSRF periódicamente (cada 5 minutos)
+            setInterval(updateCsrfToken, 5 * 60 * 1000);
+            
             // Form submission with loading state
             const form = document.getElementById('loginForm');
             const loginBtn = document.getElementById('loginBtn');
             
             if (form && loginBtn) {
-                form.addEventListener('submit', function () {
+                form.addEventListener('submit', function (e) {
+                    // Asegurar que el token CSRF esté actualizado antes de enviar
+                    updateCsrfToken();
+                    
                     const spinner = document.getElementById('loadingSpinner');
                     const loginIcon = document.getElementById('loginIcon');
                     const buttonText = document.getElementById('buttonText');

@@ -18,10 +18,80 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Manejar error 419 (CSRF Token Mismatch) para rutas de kibi
+        $exceptions->render(function (\Illuminate\Session\TokenMismatchException $e, $request) {
+            // Verificar si es una ruta de kibi
+            $isKibiRoute = $request->is('kibi/*') || $request->is('kibi');
+            
+            if ($isKibiRoute) {
+                // Si es una petición POST al login, redirigir al login con mensaje
+                if ($request->is('kibi/login') && $request->isMethod('post')) {
+                    return redirect()->route('kibi.login')
+                        ->withInput($request->except('_token', 'password'))
+                        ->with('error', 'Tu sesión ha expirado. Por favor, intenta iniciar sesión nuevamente.');
+                }
+                
+                // Para otras rutas de kibi, redirigir al login
+                return redirect()->route('kibi.login')
+                    ->with('error', 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.');
+            }
+            
+            // Para otras rutas, usar el comportamiento predeterminado
+            return null;
+        });
+        
+        // También manejar HttpException 419 (por si se lanza como HttpException)
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpException $e, $request) {
+            if ($e->getStatusCode() === 419) {
+                $isKibiRoute = $request->is('kibi/*') || $request->is('kibi');
+                
+                if ($isKibiRoute) {
+                    if ($request->is('kibi/login') && $request->isMethod('post')) {
+                        return redirect()->route('kibi.login')
+                            ->withInput($request->except('_token', 'password'))
+                            ->with('error', 'Tu sesión ha expirado. Por favor, intenta iniciar sesión nuevamente.');
+                    }
+                    
+                    return redirect()->route('kibi.login')
+                        ->with('error', 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.');
+                }
+            }
+            
+            return null;
+        });
+        
         // Redirigir a kibi.login cuando el usuario no está autenticado en el guard kibi
         $exceptions->render(function (\Illuminate\Auth\AuthenticationException $e, $request) {
             // Verificar si es una ruta de kibi
             $isKibiRoute = $request->is('kibi/*') || $request->is('kibi');
+            
+            // Rutas públicas que NO requieren autenticación
+            $publicRoutes = [
+                'kibi', // Ruta raíz
+                'kibi/contacto',
+                'kibi/contacto/exito',
+                'kibi/contacto-formulario',
+                'kibi/subscriptions',
+                'kibi/login',
+                'kibi/register',
+                'kibi/forgot-password',
+                'kibi/reset-password',
+                'kibi/auth/google',
+                'kibi/auth/google/callback',
+                'kibi/nosotros',
+                'kibi/materias-educativas',
+                'kibi/caracteristicas-administrativas',
+                'kibi/blog-descargas',
+                'kibi/articulos',
+                'kibi/articulos/*', // Artículos individuales (lectura pública)
+            ];
+            
+            // Si es una ruta pública, no redirigir al login
+            foreach ($publicRoutes as $publicRoute) {
+                if ($request->is($publicRoute) || $request->is($publicRoute . '/*')) {
+                    return null; // Dejar que Laravel maneje la excepción normalmente
+                }
+            }
             
             // Verificar los guards que fallaron
             $guards = $e->guards();

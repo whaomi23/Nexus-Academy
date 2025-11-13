@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\KibiContact;
+use App\Models\Subscription;
 
 class KibiContactManagementController extends Controller
 {
@@ -21,10 +22,20 @@ class KibiContactManagementController extends Controller
                 ->count(),
             'pendientes' => KibiContact::whereIn('status', ['pendiente', 'nuevo'])->count(),
         ];
+
+        // Calcular estadísticas de suscripciones
+        $subscriptionStats = [
+            'total' => Subscription::count(),
+            'este_mes' => Subscription::whereMonth('created_at', now()->month)
+                ->whereYear('created_at', now()->year)
+                ->count(),
+            'con_promociones' => Subscription::where('promotional_messages_accepted', true)->count(),
+        ];
         
         // Retornar la vista del dashboard principal con estadísticas
         return view('KIBI.admin.dashboard', [
-            'contactStats' => $contactStats
+            'contactStats' => $contactStats,
+            'subscriptionStats' => $subscriptionStats
         ]);
     }
 
@@ -37,18 +48,65 @@ class KibiContactManagementController extends Controller
         
         // Filtros
         if ($request->filled('status')) {
-            $contactosQuery->where('status', $request->status);
+            // Si se filtra por 'nuevo', incluir también 'pendiente' (compatibilidad)
+            if ($request->status === 'nuevo') {
+                $contactosQuery->whereIn('status', ['nuevo', 'pendiente']);
+            } else {
+                $contactosQuery->where('status', $request->status);
+            }
+        } else {
+            // Por defecto, mostrar todos los contactos (sin filtro de status)
         }
 
         if ($request->filled('search')) {
-            $contactosQuery->where(function($q) use ($request) {
-                $q->where('nombre', 'like', '%' . $request->search . '%')
-                  ->orWhere('email', 'like', '%' . $request->search . '%')
-                  ->orWhere('institucion', 'like', '%' . $request->search . '%');
+            $searchTerm = '%' . $request->search . '%';
+            $contactosQuery->where(function($q) use ($searchTerm, $request) {
+                $q->where('nombre', 'like', $searchTerm)
+                  ->orWhere('email', 'like', $searchTerm)
+                  ->orWhere('telefono', 'like', $searchTerm)
+                  ->orWhere('asunto', 'like', $searchTerm)
+                  ->orWhereRaw("JSON_EXTRACT(informacion_adicional, '$.institucion') LIKE ?", [$searchTerm])
+                  ->orWhereRaw("JSON_EXTRACT(informacion_adicional, '$.puesto') LIKE ?", [$searchTerm])
+                  ->orWhereRaw("JSON_EXTRACT(informacion_adicional, '$.ciudad') LIKE ?", [$searchTerm])
+                  ->orWhereRaw("JSON_EXTRACT(informacion_adicional, '$.estado') LIKE ?", [$searchTerm]);
             });
         }
 
-        $contactos = $contactosQuery->latest()->paginate(15);
+        // Log para depuración - antes de la consulta
+        \Log::info('Consultando contactos', [
+            'total_before' => KibiContact::count(),
+            'nuevos_count' => KibiContact::where('status', 'nuevo')->count(),
+            'pendientes_count' => KibiContact::where('status', 'pendiente')->count(),
+            'filters' => $request->all(),
+            'query_sql' => $contactosQuery->toSql(),
+            'query_bindings' => $contactosQuery->getBindings(),
+        ]);
+
+        $contactos = $contactosQuery->latest()->paginate(10);
+        
+        // Log para depuración - después de la consulta
+        \Log::info('Contactos encontrados', [
+            'count' => $contactos->count(),
+            'total' => $contactos->total(),
+            'current_page' => $contactos->currentPage(),
+            'last_page' => $contactos->lastPage(),
+            'ids_encontrados' => $contactos->pluck('id')->toArray(),
+        ]);
+        
+        // Log de los primeros 3 contactos para verificar
+        if ($contactos->count() > 0) {
+            \Log::info('Primeros contactos encontrados', [
+                'contactos' => $contactos->take(3)->map(function($c) {
+                    return [
+                        'id' => $c->id,
+                        'nombre' => $c->nombre,
+                        'email' => $c->email,
+                        'status' => $c->status,
+                        'created_at' => $c->created_at,
+                    ];
+                })->toArray(),
+            ]);
+        }
 
         // Calcular estadísticas
         $stats = [
@@ -83,17 +141,73 @@ class KibiContactManagementController extends Controller
     public function updateStatus(Request $request, $contacto)
     {
         $validated = $request->validate([
-            'status' => ['required', 'in:pendiente,contactado,resuelto,rechazado'],
+            'status' => ['required', 'in:nuevo,pendiente,contactado,interesado,no_interesado,convertido,resuelto,rechazado'],
+            'notas' => ['nullable', 'string', 'max:5000'],
+            'demo_programada' => ['nullable', 'date'],
         ]);
 
         $contacto = KibiContact::findOrFail($contacto);
-        $contacto->update(['status' => $validated['status']]);
+        
+        $updateData = ['status' => $validated['status']];
+        
+        // Si se proporcionan notas, agregarlas al array de notas existente
+        if ($request->filled('notas') && trim($request->notas) !== '') {
+            $notasExistentes = $contacto->notas ?? [];
+            
+            // Si notas es un string (compatibilidad hacia atrás), convertirlo a array
+            if (is_string($notasExistentes) && !empty($notasExistentes)) {
+                $notasExistentes = [[
+                    'texto' => $notasExistentes,
+                    'fecha' => $contacto->created_at->toDateTimeString(),
+                    'usuario' => 'Sistema',
+                ]];
+            } elseif (!is_array($notasExistentes)) {
+                $notasExistentes = [];
+            }
+            
+            // Agregar nueva nota con timestamp
+            $nuevaNota = [
+                'texto' => trim($validated['notas']),
+                'fecha' => now()->toDateTimeString(),
+                'usuario' => auth('kibi')->user()->name ?? 'Sistema',
+            ];
+            
+            // Agregar la nueva nota al inicio del array
+            array_unshift($notasExistentes, $nuevaNota);
+            
+            $updateData['notas'] = $notasExistentes;
+        }
+        
+        // Si el status cambia a 'contactado' y no tiene contacted_at, actualizarlo
+        if ($validated['status'] === 'contactado' && !$contacto->contacted_at) {
+            $updateData['contacted_at'] = now();
+        }
+        
+        // Si se proporciona fecha de demo programada, actualizarla
+        if ($request->filled('demo_programada')) {
+            $updateData['demo_programada'] = $validated['demo_programada'];
+        }
+        
+        $contacto->update($updateData);
 
-        if ($request->expectsJson()) {
-            return response()->json(['success' => true, 'message' => 'Estado actualizado correctamente']);
+        $mensaje = 'Estado actualizado correctamente';
+        if ($request->filled('notas') && trim($request->notas) !== '') {
+            $mensaje = 'Estado actualizado y nota de seguimiento agregada correctamente';
+        }
+        if ($request->filled('demo_programada')) {
+            $fechaDemo = \Carbon\Carbon::parse($validated['demo_programada'])->setTimezone('America/Mexico_City')->format('d/m/Y H:i');
+            if ($request->filled('notas') && trim($request->notas) !== '') {
+                $mensaje = "Estado actualizado, nota agregada y demo programada para el {$fechaDemo}";
+            } else {
+                $mensaje = "Estado actualizado y demo programada para el {$fechaDemo}";
+            }
         }
 
-        return back()->with('success', 'Estado actualizado correctamente');
+        if ($request->expectsJson()) {
+            return response()->json(['success' => true, 'message' => $mensaje]);
+        }
+
+        return back()->with('success', $mensaje);
     }
 
     /**
@@ -122,7 +236,8 @@ class KibiContactManagementController extends Controller
         $contacto = KibiContact::findOrFail($contacto);
         $contacto->delete();
 
-        return back()->with('success', 'Contacto eliminado correctamente');
+        // Redirigir a la lista de contactos después de eliminar
+        return redirect()->route('kibi.contacts.index')->with('success', 'Contacto eliminado correctamente');
     }
 
     /**

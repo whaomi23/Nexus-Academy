@@ -181,6 +181,168 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
+    // Formulario de suscripción del footer
+    const subscriptionForm = document.getElementById('subscription-form');
+    if (subscriptionForm) {
+        subscriptionForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('subscription-email').value;
+            const submitButton = document.getElementById('subscription-btn');
+            const originalText = submitButton.textContent;
+            
+            // Validar email
+            if (!email || !email.includes('@')) {
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        title: 'Email inválido',
+                        text: 'Por favor, ingresa un email válido.',
+                        icon: 'warning',
+                        confirmButtonColor: '#018BB0',
+                        confirmButtonText: 'Entendido',
+                        customClass: {
+                            popup: 'rounded-2xl shadow-2xl'
+                        }
+                    });
+                }
+                return;
+            }
+            
+            // Mostrar SweetAlert preguntando por términos y promociones
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Confirmar Suscripción',
+                    html: `
+                        <div class="text-left space-y-4">
+                            <p class="text-gray-700 mb-4">Para completar tu suscripción, por favor confirma lo siguiente:</p>
+                            
+                            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                                <label class="flex items-start space-x-3 cursor-pointer">
+                                    <input type="checkbox" id="swal-terms" class="mt-1 w-5 h-5 text-[#018BB0] border-gray-300 rounded focus:ring-[#018BB0]">
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Acepto los términos y condiciones</p>
+                                        <p class="text-sm text-gray-600 mt-1">Al suscribirte, aceptas nuestros <a href="#" class="text-[#018BB0] hover:underline">términos y condiciones</a> de uso.</p>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="bg-gray-50 border-l-4 border-gray-400 p-4 rounded">
+                                <label class="flex items-start space-x-3 cursor-pointer">
+                                    <input type="checkbox" id="swal-promotional" class="mt-1 w-5 h-5 text-[#018BB0] border-gray-300 rounded focus:ring-[#018BB0]">
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Acepto recibir mensajes promocionales</p>
+                                        <p class="text-sm text-gray-600 mt-1">Recibirás ofertas especiales, novedades y contenido exclusivo (opcional).</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    `,
+                    icon: 'info',
+                    showCancelButton: true,
+                    confirmButtonText: 'Confirmar Suscripción',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonColor: '#018BB0',
+                    cancelButtonColor: '#6B7280',
+                    customClass: {
+                        popup: 'rounded-2xl shadow-2xl',
+                        title: 'text-2xl font-bold text-gray-800',
+                        htmlContainer: 'text-left',
+                        confirmButton: 'px-6 py-3 rounded-lg font-semibold',
+                        cancelButton: 'px-6 py-3 rounded-lg font-semibold'
+                    },
+                    preConfirm: () => {
+                        const termsAccepted = document.getElementById('swal-terms').checked;
+                        const promotionalAccepted = document.getElementById('swal-promotional').checked;
+                        
+                        if (!termsAccepted) {
+                            Swal.showValidationMessage('Debes aceptar los términos y condiciones para suscribirte.');
+                            return false;
+                        }
+                        
+                        return {
+                            terms_accepted: termsAccepted,
+                            promotional_messages_accepted: promotionalAccepted
+                        };
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed && result.value) {
+                        // Cambiar estado del botón
+                        submitButton.textContent = 'Suscribiendo...';
+                        submitButton.disabled = true;
+                        
+                        // Preparar datos para enviar
+                        const formData = new FormData();
+                        formData.append('email', email);
+                        formData.append('terms_accepted', '1');
+                        formData.append('promotional_messages_accepted', result.value.promotional_messages_accepted ? '1' : '0');
+                        formData.append('_token', document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || subscriptionForm.querySelector('input[name="_token"]').value);
+                        
+                        // Enviar petición AJAX
+                        fetch('/kibi/subscriptions', {
+                            method: 'POST',
+                            body: formData,
+                            headers: {
+                                'X-Requested-With': 'XMLHttpRequest',
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || formData.get('_token')
+                            }
+                        })
+                        .then(async response => {
+                            // Verificar si la respuesta es JSON
+                            const contentType = response.headers.get('content-type');
+                            if (!contentType || !contentType.includes('application/json')) {
+                                const text = await response.text();
+                                throw new Error('La respuesta del servidor no es válida. Por favor, intenta de nuevo.');
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            if (data.success) {
+                                // Mostrar SweetAlert de éxito
+                                Swal.fire({
+                                    title: '¡Suscripción exitosa!',
+                                    text: data.message,
+                                    icon: 'success',
+                                    confirmButtonColor: '#018BB0',
+                                    confirmButtonText: 'Perfecto',
+                                    customClass: {
+                                        popup: 'rounded-2xl shadow-2xl',
+                                        title: 'text-2xl font-bold text-gray-800',
+                                        content: 'text-gray-600',
+                                        confirmButton: 'px-6 py-3 rounded-lg font-semibold'
+                                    }
+                                });
+                                // Resetear formulario
+                                subscriptionForm.reset();
+                            } else {
+                                throw new Error(data.message || 'Error al procesar la suscripción');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error en suscripción:', error);
+                            // Mostrar error con SweetAlert
+                            Swal.fire({
+                                title: 'Error',
+                                text: error.message || 'Ocurrió un error al procesar tu suscripción. Por favor, intenta de nuevo.',
+                                icon: 'error',
+                                confirmButtonColor: '#EF4444',
+                                confirmButtonText: 'Entendido',
+                                customClass: {
+                                    popup: 'rounded-2xl shadow-2xl'
+                                }
+                            });
+                        })
+                        .finally(() => {
+                            // Restaurar botón
+                            submitButton.textContent = originalText;
+                            submitButton.disabled = false;
+                        });
+                    }
+                });
+            }
+        });
+    }
+    
     // Header flotante que aparece al hacer scroll hacia arriba
     let lastScrollTop = 0;
     let isScrollingUp = false;

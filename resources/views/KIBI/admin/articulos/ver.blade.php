@@ -90,6 +90,51 @@
     </div>
 @endsection
 
+@push('styles')
+<style>
+    .font-piala {
+        font-family: 'Piala', sans-serif !important;
+        font-style: italic;
+    }
+    
+    .font-gotham {
+        font-family: 'Gotham', sans-serif !important;
+    }
+    
+    /* Asegurar que los títulos dentro del contenido usen Piala */
+    #article-content h1,
+    #article-content h2,
+    #article-content h3,
+    #article-content h4,
+    #article-content h5,
+    #article-content h6 {
+        font-family: 'Piala', sans-serif !important;
+        font-style: italic;
+    }
+    
+    /* Asegurar que el contenido de párrafos use Gotham */
+    #article-content p,
+    #article-content li,
+    #article-content td,
+    #article-content span:not(.font-piala),
+    #article-content div:not(.font-piala) {
+        font-family: 'Gotham', sans-serif !important;
+    }
+    
+    /* Para las secciones parseadas */
+    article[id^="seccion"] h2 {
+        font-family: 'Piala', sans-serif !important;
+        font-style: italic;
+    }
+    
+    article[id^="seccion"] p,
+    article[id^="seccion"] li,
+    article[id^="seccion"] div {
+        font-family: 'Gotham', sans-serif !important;
+    }
+</style>
+@endpush
+
 @push('scripts')
     <script src="{{ asset('js/kibi/ver.js') }}"></script>
 @endpush

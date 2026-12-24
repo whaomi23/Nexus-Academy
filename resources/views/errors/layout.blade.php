@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Error') | KIBI</title>
+    <title>@yield('title', 'Error') | Nexus Academy</title>
     
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/kibbi-images/kibi-icono.ico">
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -17,11 +16,11 @@
             theme: {
                 extend: {
                     colors: {
-                        'kibi': {
-                            'primary': '#02AFC9',
-                            'secondary': '#6D9F3E',
-                            'accent': '#0087AD',
-                            'highlight': '#F5C234'
+                        'nexus_academy': {
+                            'primary': '#7C3AED',
+                            'secondary': '#FACC15',
+                            'accent': '#5B21B6',
+                            'highlight': '#FACC15'
                         }
                     }
                 }
@@ -38,10 +37,10 @@
     <style>
         @font-face {
             font-family: 'Piala';
-            src: url('/kibbi-fonts/Piala/Web-PS/Piala-Regular.woff2') format('woff2'),
-                 url('/kibbi-fonts/Piala/Web-TT/Piala-Regular.woff') format('woff'),
-                 url('/kibbi-fonts/Piala/OpenType-PS/Piala-Regular.otf') format('opentype'),
-                 url('/kibbi-fonts/Piala/OpenType-TT/Piala-Regular.ttf') format('truetype');
+            src: url('/nexus-academy-fonts/Piala/Web-PS/Piala-Regular.woff2') format('woff2'),
+                 url('/nexus-academy-fonts/Piala/Web-TT/Piala-Regular.woff') format('woff'),
+                 url('/nexus-academy-fonts/Piala/OpenType-PS/Piala-Regular.otf') format('opentype'),
+                 url('/nexus-academy-fonts/Piala/OpenType-TT/Piala-Regular.ttf') format('truetype');
             font-weight: 400;
             font-style: normal;
             font-display: swap;

@@ -17,8 +17,11 @@ return new class extends Migration
             ->where('tipo_solicitud', 'contacto')
             ->update(['tipo_solicitud' => 'demo']);
 
-        // Modificar el enum para cambiar 'contacto' por 'demo'
-        DB::statement("ALTER TABLE kibi_contacts MODIFY COLUMN tipo_solicitud ENUM('experiencia_vr', 'demo') NULL");
+        // En MySQL, sustituir los valores del ENUM. Otros motores usan columnas
+        // compatibles y ya permiten ambos valores como texto.
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement("ALTER TABLE kibi_contacts MODIFY COLUMN tipo_solicitud ENUM('experiencia_vr', 'demo') NULL");
+        }
     }
 
     /**
@@ -31,7 +34,8 @@ return new class extends Migration
             ->where('tipo_solicitud', 'demo')
             ->update(['tipo_solicitud' => 'contacto']);
 
-        // Revertir el enum a los valores originales
-        DB::statement("ALTER TABLE kibi_contacts MODIFY COLUMN tipo_solicitud ENUM('experiencia_vr', 'contacto') NULL");
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement("ALTER TABLE kibi_contacts MODIFY COLUMN tipo_solicitud ENUM('experiencia_vr', 'contacto') NULL");
+        }
     }
 };

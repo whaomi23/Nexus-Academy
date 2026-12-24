@@ -41,7 +41,7 @@ class SubscriptionWelcome extends Notification
         $appUrl = rtrim($appUrl, '/');
         
         // Convertir logos a base64
-        $kibiLogoPath = public_path('kibbi-images/kibi-logo.webp');
+        $kibiLogoPath = public_path('nexus-academy-images/kibi-logo.webp');
         $softlinkiaLogoPath = public_path('image/SoftLinkIA.png');
         
         $kibiLogoBase64 = '';
@@ -75,7 +75,7 @@ class SubscriptionWelcome extends Notification
             </div>
             
             <div style="margin-top: 35px; padding-top: 25px; border-top: 2px solid #e2e8f0; text-align: center;">
-                <a href="' . url('/kibi') . '" style="display: inline-block; background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px; margin-bottom: 20px;">Visitar KIBI</a>
+                <a href="' . url('/nexus-academy') . '" style="display: inline-block; background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px; margin-bottom: 20px;">Visitar Nexus Academy</a>
             </div>
             
             <div style="margin-top: 35px; padding-top: 25px; border-top: 2px solid #e2e8f0;">
@@ -92,13 +92,13 @@ class SubscriptionWelcome extends Notification
             'content' => $content,
             'email' => $notifiable->email,
             'app_url' => $appUrl,
-            'kibi_logo_url' => $kibiLogoBase64 ?: ($appUrl . '/kibbi-images/kibi-logo.webp'),
+            'kibi_logo_url' => $kibiLogoBase64 ?: ($appUrl . '/nexus-academy-images/kibi-logo.webp'),
             'softlinkia_logo_url' => $softlinkiaLogoBase64 ?: ($appUrl . '/image/SoftLinkIA.png'),
         ];
 
         return (new MailMessage)
             ->subject('¡Bienvenido a KIBI Educación!')
-            ->view('KIBI.emails.template-base', $emailData);
+            ->view('NexusAcademy.emails.template-base', $emailData);
     }
 
     /**

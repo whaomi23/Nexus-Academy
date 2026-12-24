@@ -14,25 +14,25 @@ return Application::configure(basePath: dirname(__DIR__))
         // Registrar middleware de roles
         $middleware->alias([
             'role' => \App\Http\Middleware\CheckRole::class,
-            'verified.kibi' => \App\Http\Middleware\EnsureEmailIsVerifiedKibi::class,
+            'verified.nexus_academy' => \App\Http\Middleware\EnsureEmailIsVerifiedNexusAcademy::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        // Manejar error 419 (CSRF Token Mismatch) para rutas de kibi
+        // Manejar error 419 (CSRF Token Mismatch) para rutas de Nexus Academy
         $exceptions->render(function (\Illuminate\Session\TokenMismatchException $e, $request) {
-            // Verificar si es una ruta de kibi
-            $isKibiRoute = $request->is('kibi/*') || $request->is('kibi');
+            // Verificar si es una ruta de Nexus Academy
+            $isNexusAcademyRoute = $request->is('nexus-academy/*') || $request->is('nexus-academy');
             
-            if ($isKibiRoute) {
+            if ($isNexusAcademyRoute) {
                 // Si es una petición POST al login, redirigir al login con mensaje
-                if ($request->is('kibi/login') && $request->isMethod('post')) {
-                    return redirect()->route('kibi.login')
+                if ($request->is('nexus-academy/login') && $request->isMethod('post')) {
+                    return redirect()->route('nexus_academy.login')
                         ->withInput($request->except('_token', 'password'))
                         ->with('error', 'Tu sesión ha expirado. Por favor, intenta iniciar sesión nuevamente.');
                 }
                 
-                // Para otras rutas de kibi, redirigir al login
-                return redirect()->route('kibi.login')
+                // Para otras rutas de Nexus Academy, redirigir al login
+                return redirect()->route('nexus_academy.login')
                     ->with('error', 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.');
             }
             
@@ -43,16 +43,16 @@ return Application::configure(basePath: dirname(__DIR__))
         // También manejar HttpException 419 (por si se lanza como HttpException)
         $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpException $e, $request) {
             if ($e->getStatusCode() === 419) {
-                $isKibiRoute = $request->is('kibi/*') || $request->is('kibi');
+                $isNexusAcademyRoute = $request->is('nexus-academy/*') || $request->is('nexus-academy');
                 
-                if ($isKibiRoute) {
-                    if ($request->is('kibi/login') && $request->isMethod('post')) {
-                        return redirect()->route('kibi.login')
+                if ($isNexusAcademyRoute) {
+                    if ($request->is('nexus-academy/login') && $request->isMethod('post')) {
+                        return redirect()->route('nexus_academy.login')
                             ->withInput($request->except('_token', 'password'))
                             ->with('error', 'Tu sesión ha expirado. Por favor, intenta iniciar sesión nuevamente.');
                     }
                     
-                    return redirect()->route('kibi.login')
+                    return redirect()->route('nexus_academy.login')
                         ->with('error', 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.');
                 }
             }
@@ -60,30 +60,30 @@ return Application::configure(basePath: dirname(__DIR__))
             return null;
         });
         
-        // Redirigir a kibi.login cuando el usuario no está autenticado en el guard kibi
+        // Redirigir a Nexus Academy login cuando el usuario no está autenticado en su guard
         $exceptions->render(function (\Illuminate\Auth\AuthenticationException $e, $request) {
-            // Verificar si es una ruta de kibi
-            $isKibiRoute = $request->is('kibi/*') || $request->is('kibi');
+            // Verificar si es una ruta de Nexus Academy
+            $isNexusAcademyRoute = $request->is('nexus-academy/*') || $request->is('nexus-academy');
             
             // Rutas públicas que NO requieren autenticación
             $publicRoutes = [
-                'kibi', // Ruta raíz
-                'kibi/contacto',
-                'kibi/contacto/exito',
-                'kibi/contacto-formulario',
-                'kibi/subscriptions',
-                'kibi/login',
-                'kibi/register',
-                'kibi/forgot-password',
-                'kibi/reset-password',
-                'kibi/auth/google',
-                'kibi/auth/google/callback',
-                'kibi/nosotros',
-                'kibi/materias-educativas',
-                'kibi/caracteristicas-administrativas',
-                'kibi/blog-descargas',
-                'kibi/articulos',
-                'kibi/articulos/*', // Artículos individuales (lectura pública)
+                'nexus-academy', // Ruta raíz
+                'nexus-academy/contacto',
+                'nexus-academy/contacto/exito',
+                'nexus-academy/contacto-formulario',
+                'nexus-academy/subscriptions',
+                'nexus-academy/login',
+                'nexus-academy/register',
+                'nexus-academy/forgot-password',
+                'nexus-academy/reset-password',
+                'nexus-academy/auth/google',
+                'nexus-academy/auth/google/callback',
+                'nexus-academy/nosotros',
+                'nexus-academy/materias-educativas',
+                'nexus-academy/caracteristicas-administrativas',
+                'nexus-academy/blog-descargas',
+                'nexus-academy/articulos',
+                'nexus-academy/articulos/*', // Artículos individuales (lectura pública)
             ];
             
             // Si es una ruta pública, no redirigir al login
@@ -95,23 +95,23 @@ return Application::configure(basePath: dirname(__DIR__))
             
             // Verificar los guards que fallaron
             $guards = $e->guards();
-            $isKibiGuard = in_array('kibi', $guards);
+            $isNexusAcademyGuard = in_array('nexus_academy', $guards);
             
-            // Si es una ruta de kibi o el guard es kibi, redirigir a kibi.login
-            if ($isKibiRoute || $isKibiGuard || (empty($guards) && $isKibiRoute)) {
+            // Si es una ruta de Nexus Academy o falla su guard, redirigir al login
+            if ($isNexusAcademyRoute || $isNexusAcademyGuard || (empty($guards) && $isNexusAcademyRoute)) {
                 // Usar reflection para modificar la ruta de redirección en la excepción
                 try {
                     $reflection = new \ReflectionClass($e);
                     if ($reflection->hasProperty('redirectTo')) {
                         $property = $reflection->getProperty('redirectTo');
                         $property->setAccessible(true);
-                        $property->setValue($e, route('kibi.login'));
+                        $property->setValue($e, route('nexus_academy.login'));
                     }
                 } catch (\Exception $reflectionException) {
                     // Si falla la reflexión, simplemente redirigir
                 }
                 
-                return redirect()->route('kibi.login')->with('error', 'Debes iniciar sesión para acceder a esta página.');
+                return redirect()->route('nexus_academy.login')->with('error', 'Debes iniciar sesión para acceder a esta página.');
             }
             
             // Para otras rutas, usar el comportamiento predeterminado

@@ -19,7 +19,7 @@ class UserController extends Controller
                 'experiencia_solicitud_marketing' => ['nullable', 'string', 'max:1000'],
             ]);
 
-            $user = auth('kibi')->user();
+            $user = auth('nexus_academy')->user();
             
             // Guardar el estado anterior para logging
             $solicitudAnterior = $user->solicitud_marketing;
@@ -87,7 +87,7 @@ class UserController extends Controller
             return back()->withErrors($e->errors())->withInput();
         } catch (\Exception $e) {
             Log::error('Error al solicitar rol de marketing', [
-                'usuario_id' => auth('kibi')->id(),
+                'usuario_id' => auth('nexus_academy')->id(),
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString(),
             ]);

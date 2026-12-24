@@ -106,7 +106,7 @@ class SubscriptionController extends Controller
             'sin_promociones' => Subscription::where('promotional_messages_accepted', false)->count(),
         ];
 
-        return view('KIBI.admin.dashboard.subscriptions.index', [
+        return view('NexusAcademy.admin.dashboard.subscriptions.index', [
             'subscriptions' => $subscriptions,
             'stats' => $stats,
         ]);
@@ -120,7 +120,7 @@ class SubscriptionController extends Controller
         $subscription = Subscription::findOrFail($subscription);
         $subscription->delete();
 
-        return redirect()->route('kibi.subscriptions.index')
+        return redirect()->route('nexus_academy.subscriptions.index')
             ->with('success', 'Suscripción eliminada exitosamente.');
     }
 
@@ -131,7 +131,7 @@ class SubscriptionController extends Controller
     {
         $subscription = Subscription::findOrFail($subscription);
         
-        return view('KIBI.admin.dashboard.subscriptions.send-email', [
+        return view('NexusAcademy.admin.dashboard.subscriptions.send-email', [
             'subscription' => $subscription,
         ]);
     }
@@ -161,7 +161,7 @@ class SubscriptionController extends Controller
             $appUrl = rtrim($appUrl, '/');
             
             // Convertir logos a base64
-            $kibiLogoPath = public_path('kibbi-images/kibi-logo.webp');
+            $kibiLogoPath = public_path('nexus-academy-images/kibi-logo.webp');
             $softlinkiaLogoPath = public_path('image/SoftLinkIA.png');
             
             $kibiLogoBase64 = '';
@@ -182,12 +182,12 @@ class SubscriptionController extends Controller
                 'content' => $defaultContent,
                 'email' => $subscription->email,
                 'app_url' => $appUrl,
-                'kibi_logo_url' => $kibiLogoBase64 ?: ($appUrl . '/kibbi-images/kibi-logo.webp'),
+                'kibi_logo_url' => $kibiLogoBase64 ?: ($appUrl . '/nexus-academy-images/kibi-logo.webp'),
                 'softlinkia_logo_url' => $softlinkiaLogoBase64 ?: ($appUrl . '/image/SoftLinkIA.png'),
             ];
 
             // Renderizar la vista del email completa
-            $htmlContent = view("KIBI.emails.{$template}", $emailData)->render();
+            $htmlContent = view("NexusAcademy.emails.{$template}", $emailData)->render();
 
             return response()->json([
                 'success' => true,
@@ -255,7 +255,7 @@ class SubscriptionController extends Controller
                 $appUrl = rtrim($appUrl, '/');
                 
                 // Convertir logos a base64
-                $kibiLogoPath = public_path('kibbi-images/kibi-logo.webp');
+                $kibiLogoPath = public_path('nexus-academy-images/kibi-logo.webp');
                 $softlinkiaLogoPath = public_path('image/SoftLinkIA.png');
                 
                 $kibiLogoBase64 = '';
@@ -274,7 +274,7 @@ class SubscriptionController extends Controller
                 // Reemplazar URLs de logos por base64 en el HTML
                 if ($kibiLogoBase64) {
                     $htmlContent = preg_replace(
-                        '/(<img[^>]*src=["\'])([^"\']*\/kibbi-images\/kibi-logo\.webp[^"\']*)(["\'][^>]*>)/i',
+                        '/(<img[^>]*src=["\'])([^"\']*\/nexus-academy-images\/kibi-logo\.webp[^"\']*)(["\'][^>]*>)/i',
                         '$1' . $kibiLogoBase64 . '$3',
                         $htmlContent
                     );
@@ -314,7 +314,7 @@ class SubscriptionController extends Controller
                 $appUrl = rtrim($appUrl, '/');
                 
                 // Convertir logos a base64
-                $kibiLogoPath = public_path('kibbi-images/kibi-logo.webp');
+                $kibiLogoPath = public_path('nexus-academy-images/kibi-logo.webp');
                 $softlinkiaLogoPath = public_path('image/SoftLinkIA.png');
                 
                 $kibiLogoBase64 = '';
@@ -335,12 +335,12 @@ class SubscriptionController extends Controller
                     'content' => $htmlContent,
                     'email' => $subscription->email,
                     'app_url' => $appUrl,
-                    'kibi_logo_url' => $kibiLogoBase64 ?: ($appUrl . '/kibbi-images/kibi-logo.webp'),
+                    'kibi_logo_url' => $kibiLogoBase64 ?: ($appUrl . '/nexus-academy-images/kibi-logo.webp'),
                     'softlinkia_logo_url' => $softlinkiaLogoBase64 ?: ($appUrl . '/image/SoftLinkIA.png'),
                 ];
 
                 // Renderizar la vista del email
-                $finalHtmlContent = view("KIBI.emails.{$template}", $emailData)->render();
+                $finalHtmlContent = view("NexusAcademy.emails.{$template}", $emailData)->render();
             }
 
             return response()->json([
@@ -404,7 +404,7 @@ class SubscriptionController extends Controller
                 $appUrl = rtrim($appUrl, '/');
                 
                 // Convertir logos a base64
-                $kibiLogoPath = public_path('kibbi-images/kibi-logo.webp');
+                $kibiLogoPath = public_path('nexus-academy-images/kibi-logo.webp');
                 $softlinkiaLogoPath = public_path('image/SoftLinkIA.png');
                 
                 $kibiLogoBase64 = '';
@@ -423,7 +423,7 @@ class SubscriptionController extends Controller
                 // Reemplazar URLs de logos por base64 en el HTML
                 if ($kibiLogoBase64) {
                     $htmlContent = preg_replace(
-                        '/(<img[^>]*src=["\'])([^"\']*\/kibbi-images\/kibi-logo\.webp[^"\']*)(["\'][^>]*>)/i',
+                        '/(<img[^>]*src=["\'])([^"\']*\/nexus-academy-images\/kibi-logo\.webp[^"\']*)(["\'][^>]*>)/i',
                         '$1' . $kibiLogoBase64 . '$3',
                         $htmlContent
                     );
@@ -469,7 +469,7 @@ class SubscriptionController extends Controller
                 $appUrl = rtrim($appUrl, '/');
                 
                 // Convertir logos a base64 para incrustarlos directamente en el email
-                $kibiLogoPath = public_path('kibbi-images/kibi-logo.webp');
+                $kibiLogoPath = public_path('nexus-academy-images/kibi-logo.webp');
                 $softlinkiaLogoPath = public_path('image/SoftLinkIA.png');
                 
                 $kibiLogoBase64 = '';
@@ -490,12 +490,12 @@ class SubscriptionController extends Controller
                     'content' => $htmlContent, // El contenido en HTML
                     'email' => $subscription->email,
                     'app_url' => $appUrl, // URL base absoluta sin barra final
-                    'kibi_logo_url' => $kibiLogoBase64 ?: ($appUrl . '/kibbi-images/kibi-logo.webp'),
+                    'kibi_logo_url' => $kibiLogoBase64 ?: ($appUrl . '/nexus-academy-images/kibi-logo.webp'),
                     'softlinkia_logo_url' => $softlinkiaLogoBase64 ?: ($appUrl . '/image/SoftLinkIA.png'),
                 ];
 
                 // Renderizar la vista del email según la plantilla
-                $finalHtmlContent = view("KIBI.emails.{$template}", $emailData)->render();
+                $finalHtmlContent = view("NexusAcademy.emails.{$template}", $emailData)->render();
             }
 
             // Enviar email usando Mail facade con la plantilla base
@@ -527,7 +527,7 @@ class SubscriptionController extends Controller
                 ]);
             }
 
-            return redirect()->route('kibi.subscriptions.index')
+            return redirect()->route('nexus_academy.subscriptions.index')
                 ->with('success', 'Correo enviado exitosamente.');
         } catch (\Exception $e) {
             \Log::error('Error al enviar correo a suscripción: ' . $e->getMessage());
@@ -597,7 +597,7 @@ class SubscriptionController extends Controller
             $appUrl = rtrim($appUrl, '/');
             
             // Convertir logos a base64
-            $kibiLogoPath = public_path('kibbi-images/kibi-logo.webp');
+            $kibiLogoPath = public_path('nexus-academy-images/kibi-logo.webp');
             $softlinkiaLogoPath = public_path('image/SoftLinkIA.png');
             
             $kibiLogoBase64 = '';
@@ -634,12 +634,12 @@ class SubscriptionController extends Controller
                         'content' => $htmlContent,
                         'email' => $subscription->email,
                         'app_url' => $appUrl,
-                        'kibi_logo_url' => $kibiLogoBase64 ?: ($appUrl . '/kibbi-images/kibi-logo.webp'),
+                        'kibi_logo_url' => $kibiLogoBase64 ?: ($appUrl . '/nexus-academy-images/kibi-logo.webp'),
                         'softlinkia_logo_url' => $softlinkiaLogoBase64 ?: ($appUrl . '/image/SoftLinkIA.png'),
                     ];
 
                     // Renderizar la vista del email
-                    $htmlContent = view("KIBI.emails.{$template}", $emailData)->render();
+                    $htmlContent = view("NexusAcademy.emails.{$template}", $emailData)->render();
 
                     // Enviar email
                     \Illuminate\Support\Facades\Mail::send([], [], function ($message) use ($subscription, $validated, $htmlContent) {

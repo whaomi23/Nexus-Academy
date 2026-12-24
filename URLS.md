@@ -32,71 +32,71 @@ http://127.0.0.1:8000
 ### Rutas Públicas de KIBI
 
 #### Página Principal
-- **Home KIBI** - `GET /kibi`
-  - URL: `http://127.0.0.1:8000/kibi`
+- **Home KIBI** - `GET /nexus-academy`
+  - URL: `http://127.0.0.1:8000/nexus-academy`
   - Descripción: Página principal del sistema KIBI
 
-- **Nosotros** - `GET /kibi/nosotros`
-  - URL: `http://127.0.0.1:8000/kibi/nosotros`
+- **Nosotros** - `GET /nexus-academy/nosotros`
+  - URL: `http://127.0.0.1:8000/nexus-academy/nosotros`
   - Descripción: Página sobre nosotros de KIBI
 
 #### Autenticación
-- **Login** - `GET /kibi/login`
-  - URL: `http://127.0.0.1:8000/kibi/login`
+- **Login** - `GET /nexus-academy/login`
+  - URL: `http://127.0.0.1:8000/nexus-academy/login`
   - Descripción: Formulario de inicio de sesión
 
-- **Login (POST)** - `POST /kibi/login`
-  - URL: `http://127.0.0.1:8000/kibi/login`
+- **Login (POST)** - `POST /nexus-academy/login`
+  - URL: `http://127.0.0.1:8000/nexus-academy/login`
   - Descripción: Procesar inicio de sesión
 
-- **Registro** - `GET /kibi/register`
-  - URL: `http://127.0.0.1:8000/kibi/register`
+- **Registro** - `GET /nexus-academy/register`
+  - URL: `http://127.0.0.1:8000/nexus-academy/register`
   - Descripción: Formulario de registro
 
-- **Registro (POST)** - `POST /kibi/register`
-  - URL: `http://127.0.0.1:8000/kibi/register`
+- **Registro (POST)** - `POST /nexus-academy/register`
+  - URL: `http://127.0.0.1:8000/nexus-academy/register`
   - Descripción: Procesar registro
 
-- **Olvidé mi Contraseña** - `GET /kibi/forgot-password`
-  - URL: `http://127.0.0.1:8000/kibi/forgot-password`
+- **Olvidé mi Contraseña** - `GET /nexus-academy/forgot-password`
+  - URL: `http://127.0.0.1:8000/nexus-academy/forgot-password`
   - Descripción: Solicitar recuperación de contraseña
 
-- **Olvidé mi Contraseña (POST)** - `POST /kibi/forgot-password`
-  - URL: `http://127.0.0.1:8000/kibi/forgot-password`
+- **Olvidé mi Contraseña (POST)** - `POST /nexus-academy/forgot-password`
+  - URL: `http://127.0.0.1:8000/nexus-academy/forgot-password`
   - Descripción: Enviar enlace de recuperación
 
-- **Restablecer Contraseña** - `GET /kibi/reset-password/{token}`
-  - URL: `http://127.0.0.1:8000/kibi/reset-password/{token}`
+- **Restablecer Contraseña** - `GET /nexus-academy/reset-password/{token}`
+  - URL: `http://127.0.0.1:8000/nexus-academy/reset-password/{token}`
   - Descripción: Formulario para restablecer contraseña
 
-- **Restablecer Contraseña (POST)** - `POST /kibi/reset-password`
-  - URL: `http://127.0.0.1:8000/kibi/reset-password`
+- **Restablecer Contraseña (POST)** - `POST /nexus-academy/reset-password`
+  - URL: `http://127.0.0.1:8000/nexus-academy/reset-password`
   - Descripción: Procesar restablecimiento de contraseña
 
 #### OAuth Google
-- **Login con Google** - `GET /kibi/auth/google`
-  - URL: `http://127.0.0.1:8000/kibi/auth/google`
+- **Login con Google** - `GET /nexus-academy/auth/google`
+  - URL: `http://127.0.0.1:8000/nexus-academy/auth/google`
   - Descripción: Redirige a Google OAuth
 
-- **Callback Google** - `GET /kibi/auth/google/callback`
-  - URL: `http://127.0.0.1:8000/kibi/auth/google/callback`
+- **Callback Google** - `GET /nexus-academy/auth/google/callback`
+  - URL: `http://127.0.0.1:8000/nexus-academy/auth/google/callback`
   - Descripción: Callback de Google OAuth
 
 #### Contacto
-- **Formulario de Contacto** - `GET /kibi/contacto`
-  - URL: `http://127.0.0.1:8000/kibi/contacto`
+- **Formulario de Contacto** - `GET /nexus-academy/contacto`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contacto`
   - Descripción: Formulario de contacto
 
-- **Contacto (POST)** - `POST /kibi/contacto`
-  - URL: `http://127.0.0.1:8000/kibi/contacto`
+- **Contacto (POST)** - `POST /nexus-academy/contacto`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contacto`
   - Descripción: Procesar formulario de contacto
 
-- **Contacto Exitoso** - `GET /kibi/contacto/exito`
-  - URL: `http://127.0.0.1:8000/kibi/contacto/exito`
+- **Contacto Exitoso** - `GET /nexus-academy/contacto/exito`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contacto/exito`
   - Descripción: Página de éxito después de enviar contacto
 
-- **Formulario de Contacto (Alternativo)** - `GET /kibi/contacto-formulario`
-  - URL: `http://127.0.0.1:8000/kibi/contacto-formulario`
+- **Formulario de Contacto (Alternativo)** - `GET /nexus-academy/contacto-formulario`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contacto-formulario`
   - Descripción: Vista alternativa del formulario de contacto
 
 ---
@@ -104,24 +104,24 @@ http://127.0.0.1:8000
 ## 🔐 Rutas Autenticadas (Requieren Login)
 
 ### Verificación de Email
-- **Verificar Email** - `GET /kibi/email/verify/{id}/{hash}`
-  - URL: `http://127.0.0.1:8000/kibi/email/verify/{id}/{hash}`
+- **Verificar Email** - `GET /nexus-academy/email/verify/{id}/{hash}`
+  - URL: `http://127.0.0.1:8000/nexus-academy/email/verify/{id}/{hash}`
   - Requiere: Autenticación
   - Descripción: Verificar email del usuario
 
-- **Email Verificación Requerida** - `GET /kibi/email/verification-required`
-  - URL: `http://127.0.0.1:8000/kibi/email/verification-required`
+- **Email Verificación Requerida** - `GET /nexus-academy/email/verification-required`
+  - URL: `http://127.0.0.1:8000/nexus-academy/email/verification-required`
   - Requiere: Autenticación
   - Descripción: Página que indica que se requiere verificación de email
 
-- **Reenviar Email de Verificación** - `POST /kibi/email/resend`
-  - URL: `http://127.0.0.1:8000/kibi/email/resend`
+- **Reenviar Email de Verificación** - `POST /nexus-academy/email/resend`
+  - URL: `http://127.0.0.1:8000/nexus-academy/email/resend`
   - Requiere: Autenticación
   - Descripción: Reenviar email de verificación
 
 ### Logout
-- **Cerrar Sesión** - `POST /kibi/logout`
-  - URL: `http://127.0.0.1:8000/kibi/logout`
+- **Cerrar Sesión** - `POST /nexus-academy/logout`
+  - URL: `http://127.0.0.1:8000/nexus-academy/logout`
   - Requiere: Autenticación
   - Descripción: Cerrar sesión del usuario
 
@@ -130,37 +130,37 @@ http://127.0.0.1:8000
 ## ✅ Rutas con Email Verificado (Requieren Verificación)
 
 ### Perfil de Usuario
-- **Ver Perfil** - `GET /kibi/profile`
-  - URL: `http://127.0.0.1:8000/kibi/profile`
+- **Ver Perfil** - `GET /nexus-academy/profile`
+  - URL: `http://127.0.0.1:8000/nexus-academy/profile`
   - Requiere: Autenticación + Email Verificado
   - Descripción: Ver perfil del usuario
 
-- **Editar Perfil** - `GET /kibi/profile/edit`
-  - URL: `http://127.0.0.1:8000/kibi/profile/edit`
+- **Editar Perfil** - `GET /nexus-academy/profile/edit`
+  - URL: `http://127.0.0.1:8000/nexus-academy/profile/edit`
   - Requiere: Autenticación + Email Verificado
   - Descripción: Editar perfil del usuario
 
 ### Dashboard
-- **Dashboard** - `GET /kibi/dashboard`
-  - URL: `http://127.0.0.1:8000/kibi/dashboard`
+- **Dashboard** - `GET /nexus-academy/dashboard`
+  - URL: `http://127.0.0.1:8000/nexus-academy/dashboard`
   - Requiere: Autenticación + Email Verificado
   - Descripción: Panel principal del usuario
 
 ### Artículos
-- **Catálogo de Artículos** - `GET /kibi/articulos`
-  - URL: `http://127.0.0.1:8000/kibi/articulos`
+- **Catálogo de Artículos** - `GET /nexus-academy/articulos`
+  - URL: `http://127.0.0.1:8000/nexus-academy/articulos`
   - Requiere: Autenticación + Email Verificado
   - Descripción: Ver catálogo de artículos
 
-- **Ver Artículo** - `GET /kibi/articulos/{slug}`
-  - URL: `http://127.0.0.1:8000/kibi/articulos/{slug}`
+- **Ver Artículo** - `GET /nexus-academy/articulos/{slug}`
+  - URL: `http://127.0.0.1:8000/nexus-academy/articulos/{slug}`
   - Requiere: Autenticación + Email Verificado
   - Descripción: Ver detalle de un artículo
-  - Ejemplo: `http://127.0.0.1:8000/kibi/articulos/mi-articulo`
+  - Ejemplo: `http://127.0.0.1:8000/nexus-academy/articulos/mi-articulo`
 
 ### Solicitudes
-- **Solicitar Rol Marketing** - `POST /kibi/solicitar-marketing`
-  - URL: `http://127.0.0.1:8000/kibi/solicitar-marketing`
+- **Solicitar Rol Marketing** - `POST /nexus-academy/solicitar-marketing`
+  - URL: `http://127.0.0.1:8000/nexus-academy/solicitar-marketing`
   - Requiere: Autenticación + Email Verificado
   - Descripción: Solicitar acceso al rol de marketing
 
@@ -169,138 +169,138 @@ http://127.0.0.1:8000
 ## 👥 Rutas para Marketing y Administradores
 
 ### Administración de Artículos
-- **Administración de Artículos** - `GET /kibi/articulos-admin`
-  - URL: `http://127.0.0.1:8000/kibi/articulos-admin`
+- **Administración de Artículos** - `GET /nexus-academy/articulos-admin`
+  - URL: `http://127.0.0.1:8000/nexus-academy/articulos-admin`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Panel de administración de artículos
 
-- **Crear Artículo (POST)** - `POST /kibi/articulos`
-  - URL: `http://127.0.0.1:8000/kibi/articulos`
+- **Crear Artículo (POST)** - `POST /nexus-academy/articulos`
+  - URL: `http://127.0.0.1:8000/nexus-academy/articulos`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Crear nuevo artículo
 
-- **Editar Artículo** - `GET /kibi/articulos/{articulo}/edit`
-  - URL: `http://127.0.0.1:8000/kibi/articulos/{articulo}/edit`
+- **Editar Artículo** - `GET /nexus-academy/articulos/{articulo}/edit`
+  - URL: `http://127.0.0.1:8000/nexus-academy/articulos/{articulo}/edit`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Formulario de edición de artículo
-  - Ejemplo: `http://127.0.0.1:8000/kibi/articulos/1/edit`
+  - Ejemplo: `http://127.0.0.1:8000/nexus-academy/articulos/1/edit`
 
-- **Actualizar Artículo** - `PUT /kibi/articulos/{articulo}`
-  - URL: `http://127.0.0.1:8000/kibi/articulos/{articulo}`
+- **Actualizar Artículo** - `PUT /nexus-academy/articulos/{articulo}`
+  - URL: `http://127.0.0.1:8000/nexus-academy/articulos/{articulo}`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Actualizar artículo existente
 
-- **Eliminar Artículo** - `DELETE /kibi/articulos/{articulo}`
-  - URL: `http://127.0.0.1:8000/kibi/articulos/{articulo}`
+- **Eliminar Artículo** - `DELETE /nexus-academy/articulos/{articulo}`
+  - URL: `http://127.0.0.1:8000/nexus-academy/articulos/{articulo}`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Eliminar artículo
 
-- **Subir Imagen** - `POST /kibi/articulos/upload-image`
-  - URL: `http://127.0.0.1:8000/kibi/articulos/upload-image`
+- **Subir Imagen** - `POST /nexus-academy/articulos/upload-image`
+  - URL: `http://127.0.0.1:8000/nexus-academy/articulos/upload-image`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Subir imagen para artículo
 
-- **Eliminar Imagen** - `POST /kibi/articulos/delete-image`
-  - URL: `http://127.0.0.1:8000/kibi/articulos/delete-image`
+- **Eliminar Imagen** - `POST /nexus-academy/articulos/delete-image`
+  - URL: `http://127.0.0.1:8000/nexus-academy/articulos/delete-image`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Eliminar imagen de artículo
 
 ### Gestión de Contactos
-- **Lista de Contactos** - `GET /kibi/contactos-solicitudes`
-  - URL: `http://127.0.0.1:8000/kibi/contactos-solicitudes`
+- **Lista de Contactos** - `GET /nexus-academy/contactos-solicitudes`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Ver todos los contactos y solicitudes
 
-- **Ver Contacto** - `GET /kibi/contactos-solicitudes/{contacto}`
-  - URL: `http://127.0.0.1:8000/kibi/contactos-solicitudes/{contacto}`
+- **Ver Contacto** - `GET /nexus-academy/contactos-solicitudes/{contacto}`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes/{contacto}`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Ver detalle de un contacto
-  - Ejemplo: `http://127.0.0.1:8000/kibi/contactos-solicitudes/1`
+  - Ejemplo: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes/1`
 
-- **Actualizar Status** - `POST /kibi/contactos-solicitudes/{contacto}/status`
-  - URL: `http://127.0.0.1:8000/kibi/contactos-solicitudes/{contacto}/status`
+- **Actualizar Status** - `POST /nexus-academy/contactos-solicitudes/{contacto}/status`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes/{contacto}/status`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Actualizar el status de un contacto
 
-- **Marcar como Contactado** - `POST /kibi/contactos-solicitudes/{contacto}/contacted`
-  - URL: `http://127.0.0.1:8000/kibi/contactos-solicitudes/{contacto}/contacted`
+- **Marcar como Contactado** - `POST /nexus-academy/contactos-solicitudes/{contacto}/contacted`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes/{contacto}/contacted`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Marcar contacto como contactado
 
-- **Eliminar Contacto** - `DELETE /kibi/contactos-solicitudes/{contacto}`
-  - URL: `http://127.0.0.1:8000/kibi/contactos-solicitudes/{contacto}`
+- **Eliminar Contacto** - `DELETE /nexus-academy/contactos-solicitudes/{contacto}`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes/{contacto}`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Eliminar contacto
 
-- **Exportar Contactos (CSV)** - `GET /kibi/contactos-solicitudes/export/csv`
-  - URL: `http://127.0.0.1:8000/kibi/contactos-solicitudes/export/csv`
+- **Exportar Contactos (CSV)** - `GET /nexus-academy/contactos-solicitudes/export/csv`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes/export/csv`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Exportar contactos a CSV
 
 ### Envío de Emails
-- **Enviar Email** - `GET /kibi/contactos-solicitudes/{contacto}/email`
-  - URL: `http://127.0.0.1:8000/kibi/contactos-solicitudes/{contacto}/email`
+- **Enviar Email** - `GET /nexus-academy/contactos-solicitudes/{contacto}/email`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes/{contacto}/email`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Formulario para enviar email a contacto
-  - Ejemplo: `http://127.0.0.1:8000/kibi/contactos-solicitudes/1/email`
+  - Ejemplo: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes/1/email`
 
-- **Enviar Email (POST)** - `POST /kibi/contactos-solicitudes/{contacto}/email`
-  - URL: `http://127.0.0.1:8000/kibi/contactos-solicitudes/{contacto}/email`
+- **Enviar Email (POST)** - `POST /nexus-academy/contactos-solicitudes/{contacto}/email`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes/{contacto}/email`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Procesar envío de email
 
 ### Envío de WhatsApp
-- **Enviar WhatsApp** - `GET /kibi/contactos-solicitudes/{contacto}/whatsapp`
-  - URL: `http://127.0.0.1:8000/kibi/contactos-solicitudes/{contacto}/whatsapp`
+- **Enviar WhatsApp** - `GET /nexus-academy/contactos-solicitudes/{contacto}/whatsapp`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes/{contacto}/whatsapp`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Formulario para enviar WhatsApp a contacto
-  - Ejemplo: `http://127.0.0.1:8000/kibi/contactos-solicitudes/1/whatsapp`
+  - Ejemplo: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes/1/whatsapp`
 
-- **Enviar WhatsApp (POST)** - `POST /kibi/contactos-solicitudes/{contacto}/whatsapp`
-  - URL: `http://127.0.0.1:8000/kibi/contactos-solicitudes/{contacto}/whatsapp`
+- **Enviar WhatsApp (POST)** - `POST /nexus-academy/contactos-solicitudes/{contacto}/whatsapp`
+  - URL: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes/{contacto}/whatsapp`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Procesar envío de WhatsApp
 
 ### Gestión de Usuarios
-- **Lista de Usuarios** - `GET /kibi/usuarios`
-  - URL: `http://127.0.0.1:8000/kibi/usuarios`
+- **Lista de Usuarios** - `GET /nexus-academy/usuarios`
+  - URL: `http://127.0.0.1:8000/nexus-academy/usuarios`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Ver todos los usuarios
 
-- **Ver Usuario** - `GET /kibi/usuarios/{usuario}`
-  - URL: `http://127.0.0.1:8000/kibi/usuarios/{usuario}`
+- **Ver Usuario** - `GET /nexus-academy/usuarios/{usuario}`
+  - URL: `http://127.0.0.1:8000/nexus-academy/usuarios/{usuario}`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Ver detalle de un usuario
-  - Ejemplo: `http://127.0.0.1:8000/kibi/usuarios/1`
+  - Ejemplo: `http://127.0.0.1:8000/nexus-academy/usuarios/1`
 
-- **Solicitud Marketing de Usuario** - `GET /kibi/usuarios/{usuario}/solicitud-marketing`
-  - URL: `http://127.0.0.1:8000/kibi/usuarios/{usuario}/solicitud-marketing`
+- **Solicitud Marketing de Usuario** - `GET /nexus-academy/usuarios/{usuario}/solicitud-marketing`
+  - URL: `http://127.0.0.1:8000/nexus-academy/usuarios/{usuario}/solicitud-marketing`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Ver solicitud de marketing de un usuario
 
-- **Actualizar Rol** - `POST /kibi/usuarios/{usuario}/actualizar-rol`
-  - URL: `http://127.0.0.1:8000/kibi/usuarios/{usuario}/actualizar-rol`
+- **Actualizar Rol** - `POST /nexus-academy/usuarios/{usuario}/actualizar-rol`
+  - URL: `http://127.0.0.1:8000/nexus-academy/usuarios/{usuario}/actualizar-rol`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Actualizar rol de usuario
 
-- **Cambiar Estado** - `POST /kibi/usuarios/{usuario}/toggle-estado`
-  - URL: `http://127.0.0.1:8000/kibi/usuarios/{usuario}/toggle-estado`
+- **Cambiar Estado** - `POST /nexus-academy/usuarios/{usuario}/toggle-estado`
+  - URL: `http://127.0.0.1:8000/nexus-academy/usuarios/{usuario}/toggle-estado`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Activar/desactivar usuario
 
 ### Solicitudes de Marketing
-- **Solicitudes de Marketing** - `GET /kibi/solicitudes-marketing`
-  - URL: `http://127.0.0.1:8000/kibi/solicitudes-marketing`
+- **Solicitudes de Marketing** - `GET /nexus-academy/solicitudes-marketing`
+  - URL: `http://127.0.0.1:8000/nexus-academy/solicitudes-marketing`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Ver todas las solicitudes de rol marketing
 
-- **Aprobar Solicitud** - `POST /kibi/solicitudes-marketing/{usuario}/aprobar`
-  - URL: `http://127.0.0.1:8000/kibi/solicitudes-marketing/{usuario}/aprobar`
+- **Aprobar Solicitud** - `POST /nexus-academy/solicitudes-marketing/{usuario}/aprobar`
+  - URL: `http://127.0.0.1:8000/nexus-academy/solicitudes-marketing/{usuario}/aprobar`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Aprobar solicitud de marketing
 
-- **Rechazar Solicitud** - `POST /kibi/solicitudes-marketing/{usuario}/rechazar`
-  - URL: `http://127.0.0.1:8000/kibi/solicitudes-marketing/{usuario}/rechazar`
+- **Rechazar Solicitud** - `POST /nexus-academy/solicitudes-marketing/{usuario}/rechazar`
+  - URL: `http://127.0.0.1:8000/nexus-academy/solicitudes-marketing/{usuario}/rechazar`
   - Requiere: Autenticación + Email Verificado + Rol Marketing/Admin
   - Descripción: Rechazar solicitud de marketing
 
@@ -353,15 +353,15 @@ http://127.0.0.1:8000
 ## 🚀 URLs Más Utilizadas
 
 ### Para Usuarios Nuevos:
-1. **Registro**: `http://127.0.0.1:8000/kibi/register`
-2. **Login**: `http://127.0.0.1:8000/kibi/login`
-3. **Dashboard**: `http://127.0.0.1:8000/kibi/dashboard`
+1. **Registro**: `http://127.0.0.1:8000/nexus-academy/register`
+2. **Login**: `http://127.0.0.1:8000/nexus-academy/login`
+3. **Dashboard**: `http://127.0.0.1:8000/nexus-academy/dashboard`
 
 ### Para Marketing/Admin:
-1. **Gestión de Contactos**: `http://127.0.0.1:8000/kibi/contactos-solicitudes`
-2. **Administración de Artículos**: `http://127.0.0.1:8000/kibi/articulos-admin`
-3. **Gestión de Usuarios**: `http://127.0.0.1:8000/kibi/usuarios`
-4. **Solicitudes de Marketing**: `http://127.0.0.1:8000/kibi/solicitudes-marketing`
+1. **Gestión de Contactos**: `http://127.0.0.1:8000/nexus-academy/contactos-solicitudes`
+2. **Administración de Artículos**: `http://127.0.0.1:8000/nexus-academy/articulos-admin`
+3. **Gestión de Usuarios**: `http://127.0.0.1:8000/nexus-academy/usuarios`
+4. **Solicitudes de Marketing**: `http://127.0.0.1:8000/nexus-academy/solicitudes-marketing`
 
 ---
 

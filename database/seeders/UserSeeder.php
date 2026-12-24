@@ -44,7 +44,7 @@ class UserSeeder extends Seeder
             'apellido_materno' => 'KIBI',
             'email' => 'empleado@kibi.com',
             'password' => Hash::make('password'),
-            'rol' => 'empleado',
+            'rol' => 'usuario',
             'status' => 'activo',
             'email_verified_at' => now(),
         ]);

@@ -40,7 +40,7 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-        'kibi' => [
+        'nexus_academy' => [
             'driver' => 'session',
             'provider' => 'users',
         ],

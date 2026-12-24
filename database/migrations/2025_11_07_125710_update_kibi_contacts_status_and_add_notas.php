@@ -19,9 +19,11 @@ return new class extends Migration
             });
         }
 
-        // Actualizar el enum de status para incluir todos los valores
-        // MySQL no permite modificar directamente un enum, así que usamos DB::statement
-        DB::statement("ALTER TABLE kibi_contacts MODIFY COLUMN status ENUM('nuevo', 'pendiente', 'contactado', 'interesado', 'no_interesado', 'convertido', 'resuelto', 'rechazado') DEFAULT 'nuevo'");
+        // SQLite y PostgreSQL son compatibles con el esquema existente para este
+        // cambio. MySQL requiere modificar el ENUM explícitamente.
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement("ALTER TABLE kibi_contacts MODIFY COLUMN status ENUM('nuevo', 'pendiente', 'contactado', 'interesado', 'no_interesado', 'convertido', 'resuelto', 'rechazado') DEFAULT 'nuevo'");
+        }
     }
 
     /**
@@ -29,8 +31,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        // Revertir el enum a los valores originales
-        DB::statement("ALTER TABLE kibi_contacts MODIFY COLUMN status ENUM('pendiente', 'contactado', 'resuelto', 'rechazado') DEFAULT 'pendiente'");
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement("ALTER TABLE kibi_contacts MODIFY COLUMN status ENUM('pendiente', 'contactado', 'resuelto', 'rechazado') DEFAULT 'pendiente'");
+        }
 
         // Eliminar campo notas
         if (Schema::hasColumn('kibi_contacts', 'notas')) {

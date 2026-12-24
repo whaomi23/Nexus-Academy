@@ -16,17 +16,17 @@ class CheckRole
      */
     public function handle(Request $request, Closure $next, ...$roles): Response
     {
-        $user = auth('kibi')->user();
+        $user = auth('nexus_academy')->user();
 
         // Si no hay usuario autenticado, redirigir al login
         if (!$user) {
-            return redirect()->route('kibi.login')->with('error', 'Debes iniciar sesión para acceder a esta página.');
+            return redirect()->route('nexus_academy.login')->with('error', 'Debes iniciar sesión para acceder a esta página.');
         }
 
         // Si el usuario está inactivo, no permitir acceso
         if (!$user->isActivo()) {
-            Auth::guard('kibi')->logout();
-            return redirect()->route('kibi.login')->with('error', 'Tu cuenta está inactiva. Contacta al administrador.');
+            Auth::guard('nexus_academy')->logout();
+            return redirect()->route('nexus_academy.login')->with('error', 'Tu cuenta está inactiva. Contacta al administrador.');
         }
 
         // Si no se especificaron roles, permitir acceso a cualquier usuario autenticado

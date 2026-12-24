@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>500 - Error del servidor | KIBI</title>
+    <title>500 - Error del servidor | Nexus Academy</title>
     
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/kibbi-images/kibi-icono.ico">
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -17,11 +16,11 @@
             theme: {
                 extend: {
                     colors: {
-                        'kibi': {
-                            'primary': '#02AFC9',
-                            'secondary': '#6D9F3E',
-                            'accent': '#0087AD',
-                            'highlight': '#F5C234'
+                        'nexus_academy': {
+                            'primary': '#7C3AED',
+                            'secondary': '#FACC15',
+                            'accent': '#5B21B6',
+                            'highlight': '#FACC15'
                         }
                     }
                 }
@@ -38,10 +37,10 @@
     <style>
         @font-face {
             font-family: 'Piala';
-            src: url('/kibbi-fonts/Piala/Web-PS/Piala-Regular.woff2') format('woff2'),
-                 url('/kibbi-fonts/Piala/Web-TT/Piala-Regular.woff') format('woff'),
-                 url('/kibbi-fonts/Piala/OpenType-PS/Piala-Regular.otf') format('opentype'),
-                 url('/kibbi-fonts/Piala/OpenType-TT/Piala-Regular.ttf') format('truetype');
+            src: url('/nexus-academy-fonts/Piala/Web-PS/Piala-Regular.woff2') format('woff2'),
+                 url('/nexus-academy-fonts/Piala/Web-TT/Piala-Regular.woff') format('woff'),
+                 url('/nexus-academy-fonts/Piala/OpenType-PS/Piala-Regular.otf') format('opentype'),
+                 url('/nexus-academy-fonts/Piala/OpenType-TT/Piala-Regular.ttf') format('truetype');
             font-weight: 400;
             font-style: normal;
             font-display: swap;
@@ -54,9 +53,9 @@
 </head>
 <body class="bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen flex items-center justify-center">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <!-- Logo KIBI -->
+        <!-- Logo Nexus Academy -->
         <div class="mb-8">
-            <img src="/kibbi-images/kibi-logo.webp" alt="KIBI Logo" class="h-20 md:h-24 w-auto mx-auto">
+            <span class="w-20 h-20 mx-auto rounded-[1.75rem] bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] text-white flex items-center justify-center text-4xl font-black shadow-xl">N</span>
         </div>
         
         <!-- Código de error -->
@@ -76,7 +75,7 @@
         
         <!-- Botones de acción -->
         <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a href="{{ route('kibi.home') }}" 
+            <a href="{{ route('nexus_academy.home') }}" 
                class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-kibi-primary to-kibi-accent hover:from-kibi-accent hover:to-kibi-primary text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>

@@ -90,6 +90,7 @@ class User extends Authenticatable implements MustVerifyEmail
         $roles = [
             'administrador' => 'Administrador',
             'marketing' => 'Marketing',
+            'usuario' => 'Empleado',
             'empleado' => 'Empleado',
         ];
 
@@ -117,7 +118,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function isEmpleado()
     {
-        return $this->rol === 'empleado' || empty($this->rol);
+        return in_array($this->rol, ['usuario', 'empleado'], true) || empty($this->rol);
     }
 
     /**
@@ -141,6 +142,6 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function sendEmailVerificationNotification()
     {
-        $this->notify(new \App\Notifications\VerifyEmailKibi);
+        $this->notify(new \App\Notifications\VerifyEmailNexusAcademy);
     }
 }

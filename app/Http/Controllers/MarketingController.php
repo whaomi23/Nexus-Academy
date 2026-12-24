@@ -71,7 +71,7 @@ class MarketingController extends Controller
         $articulos = $query->paginate(9);
         $categorias = self::getCategorias();
 
-        return view('KIBI.blog-descargas', [
+        return view('NexusAcademy.blog-descargas', [
             'articulos' => $articulos,
             'articulosDestacados' => $articulosDestacados,
             'categorias' => $categorias,
@@ -107,7 +107,7 @@ class MarketingController extends Controller
         $articulos = $query->paginate(9);
         $categorias = self::getCategorias();
 
-        return view('KIBI.admin.articulos.catalogo', [
+        return view('NexusAcademy.admin.articulos.catalogo', [
             'articulos' => $articulos,
             'categorias' => $categorias,
         ]);
@@ -119,13 +119,13 @@ class MarketingController extends Controller
     public function ver(Articulo $articulo)
     {
         // Verificar que el artículo esté publicado (para usuarios no autenticados)
-        if (!auth('kibi')->check() && $articulo->status !== 'publicado') {
+        if (!auth('nexus_academy')->check() && $articulo->status !== 'publicado') {
             abort(404, 'Artículo no encontrado');
         }
 
         // Si el usuario está autenticado pero no es el autor ni admin, solo puede ver artículos publicados
-        if (auth('kibi')->check()) {
-            $user = auth('kibi')->user();
+        if (auth('nexus_academy')->check()) {
+            $user = auth('nexus_academy')->user();
             if ($articulo->status !== 'publicado' && $articulo->autor_id !== $user->id && !$user->isAdmin()) {
                 abort(404, 'Artículo no encontrado');
             }
@@ -149,7 +149,7 @@ class MarketingController extends Controller
             ->limit(5)
             ->get();
 
-        return view('KIBI.admin.articulos.ver', compact('articulo', 'introHtml', 'sections', 'outroHtml', 'lecturaMin', 'articulosRelacionados'));
+        return view('NexusAcademy.admin.articulos.ver', compact('articulo', 'introHtml', 'sections', 'outroHtml', 'lecturaMin', 'articulosRelacionados'));
     }
 
     /**
@@ -163,7 +163,7 @@ class MarketingController extends Controller
         [$introHtml, $sections, $outroHtml] = $this->parseContenido($articulo->contenido);
         
         // Generar HTML para PDF
-        $html = view('KIBI.articulos.pdf', compact('articulo', 'introHtml', 'sections', 'outroHtml'))->render();
+        $html = view('NexusAcademy.articulos.pdf', compact('articulo', 'introHtml', 'sections', 'outroHtml'))->render();
         
         // Usar la funcionalidad de impresión del navegador como PDF
         // Esto es una solución simple que funciona sin librerías adicionales
@@ -180,7 +180,7 @@ class MarketingController extends Controller
      */
     public function adminIndex(Request $request)
     {
-        $query = Articulo::where('autor_id', auth('kibi')->id())
+        $query = Articulo::where('autor_id', auth('nexus_academy')->id())
             ->with(['autor'])
             ->latest();
 
@@ -229,7 +229,7 @@ class MarketingController extends Controller
 
         $nivelesDificultad = Articulo::getNivelesDificultad();
 
-        return view('KIBI.admin.articulos.index', compact('articulos', 'categorias', 'categoriasDisponibles', 'nivelesDificultad'));
+        return view('NexusAcademy.admin.articulos.index', compact('articulos', 'categorias', 'categoriasDisponibles', 'nivelesDificultad'));
     }
 
     /**
@@ -249,14 +249,14 @@ class MarketingController extends Controller
             'status'            => 'required|in:publicado,borrador,archivado',
         ]);
 
-        $validated['autor_id'] = auth('kibi')->id();
+        $validated['autor_id'] = auth('nexus_academy')->id();
 
         // Convertir categorías múltiples a una cadena separada por comas
         $validated['categoria'] = implode(', ', $validated['categorias']);
         unset($validated['categorias']);
 
         // Definir carpeta base para almacenar imágenes del artículo
-        $autorId = (int) ($validated['autor_id'] ?? auth('kibi')->id());
+        $autorId = (int) ($validated['autor_id'] ?? auth('nexus_academy')->id());
         $categoriaPrincipal = trim(explode(',', $validated['categoria'])[0] ?? 'general');
         $categoriaSlug = Str::slug($categoriaPrincipal ?: 'general');
         $tituloSlug = Str::slug($request->input('titulo', 'articulo'));
@@ -288,7 +288,7 @@ class MarketingController extends Controller
         }
 
         return redirect()
-            ->route('kibi.articulos.admin')
+            ->route('nexus_academy.articulos.admin')
             ->with('success', 'Artículo creado correctamente.');
     }
 
@@ -298,7 +298,7 @@ class MarketingController extends Controller
     public function edit(Articulo $articulo)
     {
         // Verificar que el usuario sea el autor del artículo
-        if ($articulo->autor_id !== auth('kibi')->id()) {
+        if ($articulo->autor_id !== auth('nexus_academy')->id()) {
             abort(403, 'No tienes permisos para editar este artículo.');
         }
 
@@ -317,7 +317,7 @@ class MarketingController extends Controller
         }
 
         // Fallback para peticiones no-AJAX
-        return view('KIBI.admin.articulos.edit', [
+        return view('NexusAcademy.admin.articulos.edit', [
             'articulo' => $articulo,
             'categorias' => self::getCategorias(),
         ]);
@@ -329,7 +329,7 @@ class MarketingController extends Controller
     public function update(Request $request, Articulo $articulo)
     {
         // Verificar que el usuario sea el autor del artículo
-        if ($articulo->autor_id !== auth('kibi')->id()) {
+        if ($articulo->autor_id !== auth('nexus_academy')->id()) {
             abort(403, 'No tienes permisos para editar este artículo.');
         }
 
@@ -388,7 +388,7 @@ class MarketingController extends Controller
         }
 
         return redirect()
-            ->route('kibi.articulos.admin')
+            ->route('nexus_academy.articulos.admin')
             ->with('success', 'Artículo actualizado correctamente.');
     }
 
@@ -398,7 +398,7 @@ class MarketingController extends Controller
     public function destroy(Articulo $articulo)
     {
         // Verificar que el usuario sea el autor del artículo
-        if ($articulo->autor_id !== auth('kibi')->id()) {
+        if ($articulo->autor_id !== auth('nexus_academy')->id()) {
             abort(403, 'No tienes permisos para eliminar este artículo.');
         }
 
@@ -423,7 +423,7 @@ class MarketingController extends Controller
         }
 
         return redirect()
-            ->route('kibi.articulos.admin')
+            ->route('nexus_academy.articulos.admin')
             ->with('success', 'Artículo eliminado correctamente.');
     }
 
@@ -440,7 +440,7 @@ class MarketingController extends Controller
             'titulo' => 'nullable|string|max:255',
         ]);
 
-        $autorId = auth('kibi')->id();
+        $autorId = auth('nexus_academy')->id();
         $articulo = null;
 
         // Intentar encontrar el artículo por ID o slug
@@ -464,7 +464,7 @@ class MarketingController extends Controller
         // Si se encontró el artículo, usar su estructura
         if ($articulo) {
             // Verificar que el usuario tenga permisos sobre este artículo
-            if ($articulo->autor_id !== $autorId && !auth('kibi')->user()->isAdmin()) {
+            if ($articulo->autor_id !== $autorId && !auth('nexus_academy')->user()->isAdmin()) {
                 return response()->json([
                     'success' => false,
                     'error' => 'No tienes permisos para subir imágenes a este artículo'
@@ -517,7 +517,7 @@ class MarketingController extends Controller
             'articulo_id' => 'nullable|integer|exists:articulos,id',
         ]);
 
-        $autorId = auth('kibi')->id();
+        $autorId = auth('nexus_academy')->id();
         $imageUrl = $request->image_url;
 
         // Extraer la ruta del archivo desde la URL
@@ -534,7 +534,7 @@ class MarketingController extends Controller
             // Si hay un artículo específico, verificar permisos
             if ($request->has('articulo_id') && $request->articulo_id) {
                 $articulo = Articulo::findOrFail($request->articulo_id);
-                if ($articulo->autor_id !== $autorId && !auth('kibi')->user()->isAdmin()) {
+                if ($articulo->autor_id !== $autorId && !auth('nexus_academy')->user()->isAdmin()) {
                     return response()->json(['error' => 'No tienes permisos para eliminar esta imagen'], 403);
                 }
             } else {

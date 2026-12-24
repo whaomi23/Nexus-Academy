@@ -102,30 +102,29 @@ routes/web.php -> middleware -> app/Http/Controllers
 
 ## Arquitectura de la base de datos
 
-La base de datos es relacional. Laravel Eloquent gestiona las consultas y las migraciones de `database/migrations` versionan el esquema. La conexión se selecciona con `DB_CONNECTION` en `.env`; el proyecto incluye configuración de Laravel para PostgreSQL, SQLite, MySQL, MariaDB y SQL Server.
+La base de datos es relacional. Laravel Eloquent gestiona las consultas y las migraciones de `database/migrations` versionan el esquema. La conexión se selecciona con `DB_CONNECTION` en `.env`; el proyecto incluye configuración de Laravel para PostgreSQL, SQLite, MySQL, MariaDB y SQL Server. El siguiente diagrama usa nombres funcionales de Nexus Academy para facilitar su lectura.
 
 ```mermaid
 erDiagram
-    USERS ||--o{ ARTICULOS : "autor_id"
-    USERS {
+    NEXUS_USERS ||--o{ NEXUS_ARTICLES : author
+    NEXUS_USERS {
         bigint id PK
         string email UK
         string rol
         string status
     }
-    ARTICULOS {
+    NEXUS_ARTICLES {
         bigint id PK
-        bigint autor_id FK
         string slug UK
         string status
     }
-    KIBI_CONTACTS {
+    NEXUS_CONTACTS {
         bigint id PK
         string email
         string status
         timestamp contacted_at
     }
-    SUBSCRIPTIONS {
+    NEXUS_SUBSCRIPTIONS {
         bigint id PK
         string email UK
         boolean terms_accepted
@@ -133,11 +132,13 @@ erDiagram
     }
 ```
 
-- **`users`:** cuentas, datos de perfil, verificación, roles y estado.
-- **`articulos`:** contenido, slug, estado editorial y referencia al usuario autor.
-- **`kibi_contacts`:** solicitudes públicas y datos para su seguimiento. El nombre de esta tabla se conserva por compatibilidad con el esquema existente.
-- **`subscriptions`:** correo único, consentimientos y fecha del último envío.
+- **Usuarios:** cuentas, datos de perfil, verificación, roles y estado.
+- **Artículos:** contenido, slug, estado editorial y relación con su autor.
+- **Contactos Nexus Academy:** solicitudes públicas y datos para su seguimiento.
+- **Suscripciones Nexus Academy:** correo único, consentimientos y fecha del último envío.
 - **Tablas de soporte Laravel:** sesiones, tokens de restablecimiento, caché y trabajos en cola, según la configuración.
+
+Las etiquetas del diagrama describen los módulos funcionales; las tablas y columnas concretas están definidas en las migraciones.
 
 La configuración de base de datos y las credenciales se mantienen en el archivo local `.env`, que no debe subirse al repositorio.
 
